@@ -15,6 +15,7 @@ namespace KMUTT.ARNav
                  "Its +Y axis points OUT of the wall (towards the viewer), +Z points to the TOP of the poster.")]
         public Transform markerInMap;
         public int floorLevel = 10;
+        [HideInInspector] public AnchorSign sign;   // set when the target was collected from an AnchorSign
     }
 
     /// <summary>
@@ -34,6 +35,17 @@ namespace KMUTT.ARNav
 
         public List<CalibrationTarget> targets = new List<CalibrationTarget>();
 
+        [Header("Virtual anchors (room signs / directory boards)")]
+        [Tooltip("Add every AnchorSign under the BuildingMap as a target automatically.")]
+        public bool useAnchorSigns = true;
+        [Tooltip("Once aligned, a recognised sign is only trusted if it is within this distance of where the map expects it. " +
+                 "Protects against look-alike signs (e.g. the three 'Classroom' signs 1114-1116).")]
+        public float gateDistance = 4f;
+        [Tooltip("If a sign keeps being seen far from its expected place for this many frames, trust it anyway (the first alignment was wrong).")]
+        public int mismatchFramesToOverride = 45;
+        [Tooltip("Frames averaged when correcting drift from a sign while already aligned.")]
+        public int samplesToRelock = 8;
+
         [Header("Image calibration quality")]
         [Tooltip("Keep the map upright (gravity from AR) and take only heading from the image. Strongly recommended.")]
         public bool yawOnly = true;
@@ -51,6 +63,12 @@ namespace KMUTT.ARNav
         public int LastAlignedFloor { get; private set; } = int.MinValue;
         public event Action<int> Aligned;              // floor level of the target used
         public event Action<float> CalibrationProgress; // 0..1 while collecting samples
+        /// <summary>A sign was recognised and accepted (after gating). Use it for "You are at Room 1114".</summary>
+        public event Action<CalibrationTarget> SignRecognized;
+        public CalibrationTarget LastSign { get; private set; }
+
+        readonly Dictionary<CalibrationTarget, int> mismatchFrames = new Dictionary<CalibrationTarget, int>();
+        readonly Dictionary<CalibrationTarget, float> lastAnnounced = new Dictionary<CalibrationTarget, float>();
 
         ARAnchor currentAnchor;
         CalibrationTarget collectingFor;
@@ -63,6 +81,18 @@ namespace KMUTT.ARNav
             imageManager = FindFirstObjectByType<ARTrackedImageManager>();
             planeManager = FindFirstObjectByType<ARPlaneManager>();
             arCamera = Camera.main;
+        }
+
+        void Awake()
+        {
+            if (!useAnchorSigns || map == null) return;
+            foreach (var sign in map.GetComponentsInChildren<AnchorSign>(true))
+            {
+                if (string.IsNullOrEmpty(sign.referenceImageName)) continue;
+                if (targets.Exists(t => t.referenceImageName == sign.referenceImageName)) continue;
+                targets.Add(new CalibrationTarget { referenceImageName = sign.referenceImageName, markerInMap = sign.transform, floorLevel = sign.floorLevel, sign = sign });
+            }
+            Debug.Log($"[MapAligner] {targets.Count} anchor targets");
         }
 
         void OnEnable()
@@ -88,14 +118,30 @@ namespace KMUTT.ARNav
             if (target == null || target.markerInMap == null) return;
             if (arCamera != null && Vector3.Distance(arCamera.transform.position, img.transform.position) > maxScanDistance) return;
 
+            // Gating: once aligned, a sign must appear roughly where the map says it is.
+            if (IsAligned)
+            {
+                float err = Vector3.Distance(target.markerInMap.position, img.transform.position);
+                if (err > gateDistance)
+                {
+                    mismatchFrames.TryGetValue(target, out int m);
+                    mismatchFrames[target] = ++m;
+                    if (m < mismatchFramesToOverride) return;      // probably a look-alike sign
+                    Debug.LogWarning($"[MapAligner] {target.referenceImageName} seen {err:F1} m from expected for {m} frames - re-aligning");
+                }
+                else mismatchFrames[target] = 0;
+            }
+
             if (collectingFor != target) { collectingFor = target; posSamples.Clear(); fwdSum = Vector3.zero; }
 
-            ComputeMapPose(target.markerInMap, img.transform.position, img.transform.rotation, out var pos, out var rot);
+            Quaternion markerRot = target.sign != null ? target.sign.ImageRotation : target.markerInMap.rotation;
+            ComputeMapPose(target.markerInMap.position, markerRot, img.transform.position, img.transform.rotation, out var pos, out var rot);
             posSamples.Add(pos);
             fwdSum += rot * Vector3.forward;
-            CalibrationProgress?.Invoke(Mathf.Clamp01(posSamples.Count / (float)samplesToLock));
+            int needed = IsAligned ? samplesToRelock : samplesToLock;
+            if (!IsAligned) CalibrationProgress?.Invoke(Mathf.Clamp01(posSamples.Count / (float)needed));
 
-            if (posSamples.Count < samplesToLock) return;
+            if (posSamples.Count < needed) return;
 
             // Average: mean position, mean heading (vector mean avoids 359°/1° wrap issues)
             Vector3 mean = Vector3.zero;
@@ -105,21 +151,28 @@ namespace KMUTT.ARNav
             Quaternion meanRot = Quaternion.LookRotation(fwd.normalized, Vector3.up);
 
             posSamples.Clear(); fwdSum = Vector3.zero; collectingFor = null;
+            mismatchFrames[target] = 0;
 
-            if (IsAligned && Vector3.Distance(mean, map.transform.position) < minCorrection &&
-                Quaternion.Angle(meanRot, map.transform.rotation) < 1f)
-                return;
+            bool smallChange = IsAligned && Vector3.Distance(mean, map.transform.position) < minCorrection &&
+                               Quaternion.Angle(meanRot, map.transform.rotation) < 1f;
+            if (!smallChange) ApplyPose(mean, meanRot, target.floorLevel);
 
-            ApplyPose(mean, meanRot, target.floorLevel);
+            LastSign = target;
+            lastAnnounced.TryGetValue(target, out float last);
+            if (Time.time - last > 8f || last == 0f)
+            {
+                lastAnnounced[target] = Time.time;
+                SignRecognized?.Invoke(target);
+            }
         }
 
         /// <summary>Pose the map root must take so that markerInMap coincides with the observed image pose.</summary>
-        void ComputeMapPose(Transform marker, Vector3 imgPos, Quaternion imgRot, out Vector3 mapPos, out Quaternion mapRot)
+        void ComputeMapPose(Vector3 markerWorldPos, Quaternion markerWorldRot, Vector3 imgPos, Quaternion imgRot, out Vector3 mapPos, out Quaternion mapRot)
         {
             Transform root = map.transform;
             // Marker pose expressed in map space (independent of where the map currently is)
-            Vector3 mLocalPos = root.InverseTransformPoint(marker.position);
-            Quaternion mLocalRot = Quaternion.Inverse(root.rotation) * marker.rotation;
+            Vector3 mLocalPos = root.InverseTransformPoint(markerWorldPos);
+            Quaternion mLocalRot = Quaternion.Inverse(root.rotation) * markerWorldRot;
 
             mapRot = imgRot * Quaternion.Inverse(mLocalRot);
             if (yawOnly)

@@ -2,7 +2,7 @@
 
 > **Who this is for:** teammates on both the **AR team** and the **app team**.
 > **What it covers:** what the map/navigation part does, what's finished, how to run it, and how your part connects to it.
-> **Last updated:** 18 Nov 2026
+> **Last updated:** 3 Dec 2026
 
 ---
 
@@ -21,9 +21,9 @@ via stairs or lifts. My part is the **digital map of the building** and the **na
 | Building geometry (walls), both floors | ✅ Done | Traced from the official plans |
 | Real-world scale | ✅ Done | Measured on the 1:450 fire-evacuation poster (see §5) |
 | Floors aligned on top of each other | ✅ Done | Matched via stair and lift positions |
-| Walkable network (1,505 nodes) | ✅ Done | All nodes connected, nothing isolated |
+| Walkable network (1,509 nodes) | ✅ Done | All nodes connected, nothing isolated |
 | Stairs (4) and lift banks (2), linked between floors | ✅ Done | `StairNW`, `StairW`, `StairE`, `StairSE`, `LiftW`, `LiftE` |
-| Destinations (20 rooms) | ✅ Done | 10 on Floor 11, 10 on Floor 10, all verified on site (see §6) |
+| Destinations (24) | ✅ Done | 14 on Floor 11, 10 on Floor 10, names from room signs (see §6) |
 | A* pathfinding, including multi-floor and step-free mode | ✅ Code done | Tested offline; needs a device test |
 | Poster calibration, AR markers, occlusion | ✅ Code done | Needs posters printed and placed |
 | Tested on a phone in the building | ⏳ Not yet | Next milestone |
@@ -99,20 +99,24 @@ Assets/KMUTT_ARNav/
 | `F11_ROOM_1115` | Room 1115 – Classroom | south |
 | `F11_ROOM_1114` | Room 1114 – Classroom | south |
 | `F11_ROOM_1113` | Room 1113 – Computer Laboratory | south |
-| `F11_ROOM_1112` | Room 1112 – Computer Laboratory | south |
+| `F11_ROOM_1112` | Room 1112 – Computer Laboratory & Lab Server Room | south |
 | `F11_ROOM_1121` | Room 1121 – Classroom | north |
 | `F11_ROOM_1120` | Room 1120 – Network Laboratory | north |
 | `F11_ROOM_1119` | Room 1119 – Electronics and Circuits Laboratory | north |
 | `F11_ROOM_1118` | Room 1118 – Embedded Systems Laboratory | north |
 | `F11_ROOM_1117` | Room 1117 – Graduate Common Room | north, west end |
+| `F11_ROOM_1111_2` | Room 1111/2 – ACTs Lab | south, west end *(position to confirm)* |
+| `F11_ROOM_1111_1` | Room 1111/1 – iNENG Lab | west wing *(position to confirm)* |
+| `F11_ROOM_1101` | Room 1101 – MCL Lab | east wing *(position to confirm)* |
+| `F11_ROOM_1102` | Room 1102 – Undergraduate Common Room | east wing *(position to confirm)* |
 
-Not yet verified (walkable, no destination): the narrow rooms at the far west of the south row and far east of the north row, and the rooms in the east/west wings.
+All names are from the room signs. The positions of 1101, 1102, 1111/1 and 1111/2 are best guesses (see `room_destinations_check.png`).
 
 **Floor 10** (from the on-site video tour):
 
 | nodeId | Name |
 |---|---|
-| `F10_ROOM_1052` | Room 1052 – Teachers Lounge |
+| `F10_ROOM_1052` | Room 1052 – CPE Department Office (destination = service window next to the door, facing the Department Hall) |
 | `F10_DEPARTMENT_HALL` | Department Hall |
 | `F10_ROOM_1017` | Room 1017 – Senior Project Room |
 | `F10_ROOM_1016` | Room 1016 – Hardware House Office |
@@ -126,6 +130,16 @@ Not yet verified (walkable, no destination): the narrow rooms at the far west of
 Floor 11 IDs follow the same pattern: `F11_ROOM_1114` etc.
 
 ---
+
+## Virtual anchors (room signs)
+
+The app uses the **existing room signs** (above each door) and the **floor directory boards** at the lift lobby as image anchors.
+When the camera recognises one, the app (1) re-aligns the map to the building, which corrects drift, (2) knows the user's floor and position,
+and (3) announces *"You are at Room 1114 – Classroom. Go straight 12 m, then turn left"*.
+
+* 25 anchors: 23 room signs + 2 directory boards (`Data/virtual_anchors_map.png`).
+* Look-alike signs (e.g. the three "Classroom" signs) are only trusted if they appear within 4 m of where the map expects them.
+* Reference photos go in `Assets/KMUTT_ARNav/AnchorImages` (see the README there for file names).
 
 ## 7. The JSON format (short version)
 

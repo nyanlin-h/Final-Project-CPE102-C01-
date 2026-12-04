@@ -60,7 +60,7 @@ namespace KMUTT.ARNav
             if (showWallsToggle) showWallsToggle.onValueChanged.AddListener(v => controller.map.ShowDebugWalls = v);
             if (alignHereButton) alignHereButton.onClick.AddListener(() => aligner.AlignStandingOnNode(debugStartNode));
 
-            if (instructionText) instructionText.text = "Scan a KMUTT AR poster, then choose a destination";
+            if (instructionText) instructionText.text = "Point your camera at a room sign, then choose a destination";
         }
 
         void Update()

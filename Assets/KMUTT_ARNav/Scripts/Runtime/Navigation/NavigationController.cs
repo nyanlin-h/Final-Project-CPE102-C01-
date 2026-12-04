@@ -68,8 +68,76 @@ namespace KMUTT.ARNav
             Debug.Log($"[Nav] Graph: {Graph.Count} nodes, {Graph.Destinations().Count} destinations");
         }
 
-        void OnEnable() { if (aligner != null) aligner.Aligned += OnAligned; }
-        void OnDisable() { if (aligner != null) aligner.Aligned -= OnAligned; }
+        void OnEnable()
+        {
+            if (aligner == null) return;
+            aligner.Aligned += OnAligned;
+            aligner.SignRecognized += OnSignRecognized;
+        }
+
+        void OnDisable()
+        {
+            if (aligner == null) return;
+            aligner.Aligned -= OnAligned;
+            aligner.SignRecognized -= OnSignRecognized;
+        }
+
+        [Header("Virtual anchors")]
+        [Tooltip("Fired when a sign is recognised: text like 'You are at Room 1114 - Classroom'.")]
+        public UnityEvent<string> onLocated;
+        public float turnAngleThreshold = 35f;
+
+        /// <summary>A room sign / directory board was recognised: tell the user where they are and what to do next.</summary>
+        void OnSignRecognized(CalibrationTarget t)
+        {
+            CurrentFloor = t.floorLevel;
+            string where = t.sign != null && !string.IsNullOrEmpty(t.sign.label) ? t.sign.label : t.referenceImageName;
+            if (t.sign != null && t.sign.kind == AnchorKind.FloorDirectory) where = $"Floor {t.floorLevel} lift lobby";
+            onLocated?.Invoke($"You are at {where}");
+
+            if (Destination == null || State == NavState.Arrived) { Say($"You are at {where}"); return; }
+            if (t.sign != null && t.sign.linkedNodeId == Destination.nodeId)
+            {
+                SetState(NavState.Arrived); visualizer.Hide();
+                Say($"You have arrived at {Destination.Label}");
+                return;
+            }
+            // OnAligned has already re-planned from here; describe the next step.
+            Say($"You are at {where}. {NextManeuver()}");
+        }
+
+        /// <summary>Plain-language next step from the user's position on the active route.</summary>
+        public string NextManeuver()
+        {
+            if (activePolyline == null || activePolyline.Count < 2 || arCamera == null) return "";
+            Vector3 user = UserMap();
+            float s = Polyline.Project(activePolyline, user, out _, out _);
+
+            // walk along the polyline to the first vertex after the user with a real turn
+            float acc = 0f;
+            for (int i = 0; i < activePolyline.Count - 1; i++)
+            {
+                Vector3 a = activePolyline[i], b = activePolyline[i + 1];
+                float len = Vector3.Distance(a, b);
+                if (acc + len > s && i + 2 < activePolyline.Count)
+                {
+                    Vector3 d1 = b - a, d2 = activePolyline[i + 2] - b; d1.y = 0; d2.y = 0;
+                    float ang = Vector3.SignedAngle(d1, d2, Vector3.up);
+                    if (Mathf.Abs(ang) > turnAngleThreshold)
+                    {
+                        float dist = acc + len - s;
+                        string dir = ang > 0 ? "right" : "left";
+                        return dist < 2f ? $"Turn {dir} now" : $"Go straight {dist:0} m, then turn {dir}";
+                    }
+                }
+                acc += len;
+            }
+            bool last = route != null && segmentIndex == route.segments.Count - 1;
+            float rest = Polyline.Length(activePolyline) - s;
+            if (last) return $"{Destination.Label} is {rest:0} m ahead";
+            var seg = route.segments[segmentIndex];
+            return $"Go straight {rest:0} m to the {(seg.exitTransition == EdgeKind.Elevator ? "lift" : "stairs")}";
+        }
 
         public List<NavNode> GetDestinations()
         {
@@ -87,7 +155,7 @@ namespace KMUTT.ARNav
             if (destination == null) { Debug.LogWarning("[Nav] Unknown destination"); return; }
             Destination = destination;
             destIndex = Graph.IndexOf(destination);
-            if (aligner != null && !aligner.IsAligned) { SetState(NavState.NeedsCalibration); Say("Scan the nearest KMUTT AR poster to start"); return; }
+            if (aligner != null && !aligner.IsAligned) { SetState(NavState.NeedsCalibration); Say("Point your camera at the nearest room sign to start"); return; }
             Replan();
         }
 

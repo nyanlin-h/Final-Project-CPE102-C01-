@@ -45,6 +45,23 @@ namespace KMUTT.ARNav
     [Serializable]
     public class MapLink { public int a; public int b; }
 
+    /// <summary>A physical sign used as a virtual anchor (room sign above a door, or a floor directory board).</summary>
+    [Serializable]
+    public class MapAnchor
+    {
+        public string anchorId;            // SIGN_F11_1114, DIR_F11_EAST
+        public string referenceImageName;  // must match the XRReferenceImageLibrary entry, e.g. sign_1114
+        public string kind;                // RoomSign | FloorDirectory
+        public int floor;
+        public string linkedNodeId;        // room / lift node this sign belongs to
+        public string label;
+        public Vector3 position;           // sign centre, map space
+        public Vector3 normal;             // direction the sign faces (out of the wall)
+        public float widthMeters;          // printed width of the sign
+        public float imageRollDegrees;     // 90 for vertical signs
+        public bool confirmed;             // position checked on site
+    }
+
     [Serializable]
     public class MapData
     {
@@ -54,6 +71,7 @@ namespace KMUTT.ARNav
         public List<MapFloorData> floors = new List<MapFloorData>();
         public List<MapNode> nodes = new List<MapNode>();
         public List<MapLink> links = new List<MapLink>();
+        public List<MapAnchor> anchors = new List<MapAnchor>();
 
         public static MapData FromJson(string json) => JsonUtility.FromJson<MapData>(json);
     }

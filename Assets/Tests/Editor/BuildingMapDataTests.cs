@@ -21,6 +21,8 @@ namespace KMUTT.ARNav.Tests
             "F10_ROOM_1013", "F10_ROOM_1015", "F10_ROOM_1012", "F10_ROOM_1002", "F10_ROOM_1001",
             "F11_ROOM_1112", "F11_ROOM_1113", "F11_ROOM_1114", "F11_ROOM_1115", "F11_ROOM_1116",
             "F11_ROOM_1117", "F11_ROOM_1118", "F11_ROOM_1119", "F11_ROOM_1120", "F11_ROOM_1121",
+            // Added 5 Dec 2026 from room signs; positions still to confirm on site (README §6)
+            "F11_ROOM_1101", "F11_ROOM_1102", "F11_ROOM_1111_1", "F11_ROOM_1111_2",
         };
 
         static readonly string[] StairGroups = { "StairNW", "StairW", "StairE", "StairSE" };

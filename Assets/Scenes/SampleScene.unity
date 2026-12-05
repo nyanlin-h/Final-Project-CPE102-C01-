@@ -23270,6 +23270,8 @@ GameObject:
   - component: {fileID: 593237649}
   - component: {fileID: 593237648}
   - component: {fileID: 593237650}
+  - component: {fileID: 593237651}
+  - component: {fileID: 593237652}
   m_Layer: 0
   m_Name: XR Origin
   m_TagString: Untagged
@@ -23328,6 +23330,39 @@ MonoBehaviour:
   m_SerializedLibrary: {fileID: 11400000, guid: 86518b961f491594a858181c79c1614e, type: 2}
   m_MaxNumberOfMovingImages: 0
   m_TrackedImagePrefab: {fileID: 0}
+--- !u!114 &593237651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593237647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1760703bbd54c04488a8d10600262ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_PlanePrefab: {fileID: 0}
+  m_DetectionMode: 1
+--- !u!114 &593237652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593237647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728ad7fae8e460a4ba41265c7308d757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_AnchorPrefab: {fileID: 0}
 --- !u!1 &594563038
 GameObject:
   m_ObjectHideFlags: 0
@@ -39133,7 +39168,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   map: {fileID: 1654113839}
   imageManager: {fileID: 593237650}
-  planeManager: {fileID: 0}
+  planeManager: {fileID: 593237651}
   arCamera: {fileID: 194960364}
   targets:
   - referenceImageName: KMUTT_F10_A

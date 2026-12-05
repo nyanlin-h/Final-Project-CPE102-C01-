@@ -1351,59 +1351,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &33457609
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 33457610}
-  - component: {fileID: 33457611}
-  m_Layer: 0
-  m_Name: SIGN_F11_1115
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &33457610
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33457609}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 66.761, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &33457611
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33457609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1115
-  referenceImageName: sign_1115
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1115
-  label: Room 1115 - Classroom
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &36453340
 GameObject:
   m_ObjectHideFlags: 0
@@ -8808,6 +8755,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &234770162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 234770163}
+  - component: {fileID: 234770164}
+  m_Layer: 0
+  m_Name: Poster_F11_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &234770163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234770162}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 45.45, y: 1.5, z: 20.475}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922593098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &234770164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234770162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F11_C
+  referenceImageName: KMUTT_F11_C
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: 
+  label: Floor 11 middle of the main corridor
+  widthMeters: 0.21
+  confirmed: 0
+  imageRollDegrees: 0
 --- !u!1 &239700614
 GameObject:
   m_ObjectHideFlags: 0
@@ -11220,59 +11220,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &286704401
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 286704402}
-  - component: {fileID: 286704403}
-  m_Layer: 0
-  m_Name: SIGN_F11_1101
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &286704402
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 286704401}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 79.437, y: 2.3000002, z: 33.633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &286704403
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 286704401}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1101
-  referenceImageName: sign_1101
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1101
-  label: Room 1101 - MCL Lab
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &288303125
 GameObject:
   m_ObjectHideFlags: 0
@@ -11441,59 +11388,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &294792202
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 294792203}
-  - component: {fileID: 294792204}
-  m_Layer: 0
-  m_Name: WIN_F10_1052
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &294792203
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 294792202}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 78.628, y: 1.3, z: 20.024}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &294792204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 294792202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: WIN_F10_1052
-  referenceImageName: window_1052
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1052
-  label: Room 1052 - CPE Department Office (staff counter window)
-  widthMeters: 2.4
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &294825397
 GameObject:
   m_ObjectHideFlags: 0
@@ -12837,59 +12731,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &334491227
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 334491228}
-  - component: {fileID: 334491229}
-  m_Layer: 0
-  m_Name: DIR_F10_EAST
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &334491228
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 334491227}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 87.567, y: 1.5, z: 16.473}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &334491229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 334491227}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: DIR_F10_EAST
-  referenceImageName: directory_f10
-  kind: 1
-  floorLevel: 10
-  linkedNodeId: F10_LIFTE
-  label: 10th Floor directory (Stair B)
-  widthMeters: 0.45
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &337847525
 GameObject:
   m_ObjectHideFlags: 0
@@ -16042,59 +15883,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &421623700
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 421623701}
-  - component: {fileID: 421623702}
-  m_Layer: 0
-  m_Name: SIGN_F10_1001
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &421623701
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 421623700}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 14.998, y: 2.3, z: 6.464}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &421623702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 421623700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1001
-  referenceImageName: sign_1001
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1001
-  label: Room 1001 - G3MS Lab
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &423860759
 GameObject:
   m_ObjectHideFlags: 0
@@ -21866,59 +21654,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &557262672
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 557262673}
-  - component: {fileID: 557262674}
-  m_Layer: 0
-  m_Name: SIGN_F11_1120
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &557262673
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 557262672}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 56.156, y: 2.3000002, z: 25.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &557262674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 557262672}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1120
-  referenceImageName: sign_1120
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1120
-  label: Room 1120 - Network Laboratory
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &557592375
 GameObject:
   m_ObjectHideFlags: 0
@@ -22817,59 +22552,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &585996345
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 585996346}
-  - component: {fileID: 585996347}
-  m_Layer: 0
-  m_Name: SIGN_F11_1111_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &585996346
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585996345}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 15.705, y: 2.3000002, z: 11.716}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &585996347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585996345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1111_1
-  referenceImageName: sign_1111_1
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1111_1
-  label: Room 1111/1 - iNENG Lab
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &586088176
 GameObject:
   m_ObjectHideFlags: 0
@@ -23038,59 +22720,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &587842830
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 587842831}
-  - component: {fileID: 587842832}
-  m_Layer: 0
-  m_Name: SIGN_F10_1015
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &587842831
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 587842830}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.035399288, y: 0.7062202, z: 0.70622015, w: -0.035399288}
-  m_LocalPosition: {x: 35.012, y: 2.3, z: 9.746}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &587842832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 587842830}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1015
-  referenceImageName: sign_1015
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1015
-  label: Room 1015 - Planning and Administration Office
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &588467733
 GameObject:
   m_ObjectHideFlags: 0
@@ -24316,59 +23945,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &610774957
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 610774958}
-  - component: {fileID: 610774959}
-  m_Layer: 0
-  m_Name: SIGN_F11_1102
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &610774958
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 610774957}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.49447075, y: 0.5054688, z: 0.5054687, w: 0.49447075}
-  m_LocalPosition: {x: 79.437, y: 2.3000002, z: 36.561}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &610774959
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 610774957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1102
-  referenceImageName: sign_1102
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1102
-  label: Room 1102 - Undergraduate Common Room
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &611954553
 GameObject:
   m_ObjectHideFlags: 0
@@ -24815,7 +24391,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &626817286
+--- !u!1 &625861168
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -24823,49 +24399,49 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 626817287}
-  - component: {fileID: 626817288}
+  - component: {fileID: 625861169}
+  - component: {fileID: 625861170}
   m_Layer: 0
-  m_Name: SIGN_F10_1016
+  m_Name: Poster_F11_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &626817287
+--- !u!4 &625861169
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626817286}
+  m_GameObject: {fileID: 625861168}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 43.026, y: 2.3, z: 20.25}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 11.817, y: 1.5, z: 25.679}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1305138388}
+  m_Father: {fileID: 1922593098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &626817288
+--- !u!114 &625861170
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626817286}
+  m_GameObject: {fileID: 625861168}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1016
-  referenceImageName: sign_1016
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1016
-  label: Room 1016 - Hardware House Office
-  widthMeters: 0.48
+  anchorId: Poster_F11_B
+  referenceImageName: KMUTT_F11_B
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: F11_LIFTW
+  label: Floor 11 west lift lobby
+  widthMeters: 0.21
   confirmed: 0
   imageRollDegrees: 0
 --- !u!1 &626914096
@@ -25880,6 +25456,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &660063268
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 660063269}
+  - component: {fileID: 660063270}
+  m_Layer: 0
+  m_Name: Poster_F10_B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &660063269
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660063268}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
+  m_LocalPosition: {x: 12.26, y: 1.5, z: 27.876}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &660063270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660063268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_B
+  referenceImageName: KMUTT_F10_B
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: F10_LIFTW
+  label: Floor 10 west lift lobby
+  widthMeters: 0.21
+  confirmed: 0
+  imageRollDegrees: 0
 --- !u!1 &660835538
 GameObject:
   m_ObjectHideFlags: 0
@@ -27113,59 +26742,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &697614255
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 697614256}
-  - component: {fileID: 697614257}
-  m_Layer: 0
-  m_Name: SIGN_F10_1014
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &697614256
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 697614255}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 46.056, y: 2.3, z: 10.352}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &697614257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 697614255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1014
-  referenceImageName: sign_1014
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1014
-  label: Room 1014 - Hardware House Workshop
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &699060013
 GameObject:
   m_ObjectHideFlags: 0
@@ -32803,59 +32379,6 @@ Transform:
   - {fileID: 194960359}
   m_Father: {fileID: 593237649}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &830901036
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 830901037}
-  - component: {fileID: 830901038}
-  m_Layer: 0
-  m_Name: SIGN_F10_1013
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &830901037
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 830901036}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 29.694, y: 2.3, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &830901038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 830901036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1013
-  referenceImageName: sign_1013
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1013
-  label: Room 1013 - ESIC Lab
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &831652635
 GameObject:
   m_ObjectHideFlags: 0
@@ -33241,59 +32764,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &840472384
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 840472385}
-  - component: {fileID: 840472386}
-  m_Layer: 0
-  m_Name: SIGN_F11_1121
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &840472385
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 840472384}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 66.862, y: 2.3000002, z: 25.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &840472386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 840472384}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1121
-  referenceImageName: sign_1121
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1121
-  label: Room 1121 - Classroom
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &840996355
 GameObject:
   m_ObjectHideFlags: 0
@@ -33464,59 +32934,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &846901598
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 846901599}
-  - component: {fileID: 846901600}
-  m_Layer: 0
-  m_Name: DIR_F11_EAST
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &846901599
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 846901598}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 87.264, y: 1.5, z: 18.594}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &846901600
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 846901598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: DIR_F11_EAST
-  referenceImageName: directory_f11
-  kind: 1
-  floorLevel: 11
-  linkedNodeId: F11_LIFTE
-  label: 11th Floor directory (Stair B)
-  widthMeters: 0.45
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &847938676
 GameObject:
   m_ObjectHideFlags: 0
@@ -35707,59 +35124,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &900912504
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 900912505}
-  - component: {fileID: 900912506}
-  m_Layer: 0
-  m_Name: SIGN_F11_1119
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &900912505
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900912504}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 45.45, y: 2.3000002, z: 25.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900912506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900912504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1119
-  referenceImageName: sign_1119
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1119
-  label: Room 1119 - Electronics and Circuits Laboratory
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &901873958
 GameObject:
   m_ObjectHideFlags: 0
@@ -39169,6 +38533,7 @@ MonoBehaviour:
   map: {fileID: 1654113839}
   imageManager: {fileID: 593237650}
   planeManager: {fileID: 593237651}
+  anchorManager: {fileID: 0}
   arCamera: {fileID: 194960364}
   targets:
   - referenceImageName: KMUTT_F10_A
@@ -40384,6 +39749,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1017275481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1017275482}
+  - component: {fileID: 1017275483}
+  m_Layer: 0
+  m_Name: Poster_F11_A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1017275482
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017275481}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 87.264, y: 1.5, z: 18.964}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922593098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1017275483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017275481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F11_A
+  referenceImageName: KMUTT_F11_A
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: F11_LIFTE
+  label: Floor 11 east lift lobby
+  widthMeters: 0.21
+  confirmed: 0
+  imageRollDegrees: 0
 --- !u!1 &1017856313
 GameObject:
   m_ObjectHideFlags: 0
@@ -47478,59 +46896,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1174027643
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1174027644}
-  - component: {fileID: 1174027645}
-  m_Layer: 0
-  m_Name: SIGN_F11_1111_2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1174027644
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1174027643}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 22.321, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1174027645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1174027643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1111_2
-  referenceImageName: sign_1111_2
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1111_2
-  label: Room 1111/2 - ACTs Lab
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1174967638
 GameObject:
   m_ObjectHideFlags: 0
@@ -48767,6 +48132,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1198386891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1198386892}
+  - component: {fileID: 1198386893}
+  m_Layer: 0
+  m_Name: Poster_F10_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1198386892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198386891}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 45.147, y: 1.5, z: 20.474}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1198386893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198386891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_C
+  referenceImageName: KMUTT_F10_C
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: 
+  label: Floor 10 middle of the main corridor
+  widthMeters: 0.21
+  confirmed: 0
+  imageRollDegrees: 0
 --- !u!1 &1199200519
 GameObject:
   m_ObjectHideFlags: 0
@@ -49666,59 +49084,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1209071894
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1209071895}
-  - component: {fileID: 1209071896}
-  m_Layer: 0
-  m_Name: SIGN_F10_1017
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1209071895
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209071894}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 52.318, y: 2.3, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1209071896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209071894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1017
-  referenceImageName: sign_1017
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1017
-  label: Room 1017 - Senior Project Room
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1209137529
 GameObject:
   m_ObjectHideFlags: 0
@@ -53257,59 +52622,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1283787798
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1283787799}
-  - component: {fileID: 1283787800}
-  m_Layer: 0
-  m_Name: SIGN_F11_1112
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1283787799
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1283787798}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 31.411, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1283787800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1283787798}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1112
-  referenceImageName: sign_1112
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1112
-  label: Room 1112 - Computer Laboratory & Lab Server Room
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1283884447
 GameObject:
   m_ObjectHideFlags: 0
@@ -54069,16 +53381,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1209071895}
-  - {fileID: 626817287}
-  - {fileID: 697614256}
-  - {fileID: 830901037}
-  - {fileID: 587842831}
-  - {fileID: 1333294989}
-  - {fileID: 1334501388}
-  - {fileID: 421623701}
-  - {fileID: 334491228}
-  - {fileID: 294792203}
+  - {fileID: 1430393132}
+  - {fileID: 660063269}
+  - {fileID: 1198386892}
   m_Father: {fileID: 1734511438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1306383934
@@ -55375,59 +54680,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1333294988
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1333294989}
-  - component: {fileID: 1333294990}
-  m_Layer: 0
-  m_Name: SIGN_F10_1012
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1333294989
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333294988}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 21.311, y: 2.3, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1333294990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333294988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1012
-  referenceImageName: sign_1012
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1012
-  label: "Room 1012 - A\xB2 Lab"
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1334050360
 GameObject:
   m_ObjectHideFlags: 0
@@ -55484,59 +54736,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1334501387
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1334501388}
-  - component: {fileID: 1334501389}
-  m_Layer: 0
-  m_Name: SIGN_F10_1002
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1334501388
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1334501387}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 14.998, y: 2.3, z: 11.514}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1334501389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1334501387}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F10_1002
-  referenceImageName: sign_1002
-  kind: 0
-  floorLevel: 10
-  linkedNodeId: F10_ROOM_1002
-  label: Room 1002 - G3MS & CI Labs
-  widthMeters: 0.12
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1336448503
 GameObject:
   m_ObjectHideFlags: 0
@@ -59381,6 +58580,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1430393131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1430393132}
+  - component: {fileID: 1430393133}
+  m_Layer: 0
+  m_Name: Poster_F10_A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1430393132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430393131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
+  m_LocalPosition: {x: 85.917, y: 1.5, z: 17.473}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1430393133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430393131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_A
+  referenceImageName: KMUTT_F10_A
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: F10_LIFTE
+  label: Floor 10 east lift lobby
+  widthMeters: 0.21
+  confirmed: 0
+  imageRollDegrees: 0
 --- !u!1 &1430441438
 GameObject:
   m_ObjectHideFlags: 0
@@ -67937,59 +67189,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1551493294
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1551493295}
-  - component: {fileID: 1551493296}
-  m_Layer: 0
-  m_Name: SIGN_F11_1117
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1551493295
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1551493294}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 22.22, y: 2.3000002, z: 25.099}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1551493296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1551493294}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1117
-  referenceImageName: sign_1117
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1117
-  label: Room 1117 - Graduate Common Room
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1551724461
 GameObject:
   m_ObjectHideFlags: 0
@@ -74278,59 +73477,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1711266908
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1711266909}
-  - component: {fileID: 1711266910}
-  m_Layer: 0
-  m_Name: SIGN_F11_1116
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1711266909
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1711266908}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 72.72, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1711266910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1711266908}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1116
-  referenceImageName: sign_1116
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1116
-  label: Room 1116 - Classroom
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1712876512
 GameObject:
   m_ObjectHideFlags: 0
@@ -80559,59 +79705,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1866406379
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1866406380}
-  - component: {fileID: 1866406381}
-  m_Layer: 0
-  m_Name: SIGN_F11_1113
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1866406380
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866406379}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 42.117, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1866406381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866406379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1113
-  referenceImageName: sign_1113
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1113
-  label: Room 1113 - Computer Laboratory
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1870686017
 GameObject:
   m_ObjectHideFlags: 0
@@ -82714,21 +81807,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1711266909}
-  - {fileID: 33457610}
-  - {fileID: 1999290108}
-  - {fileID: 1866406380}
-  - {fileID: 1283787799}
-  - {fileID: 840472385}
-  - {fileID: 557262673}
-  - {fileID: 900912505}
-  - {fileID: 2068887164}
-  - {fileID: 1551493295}
-  - {fileID: 1174027644}
-  - {fileID: 585996346}
-  - {fileID: 286704402}
-  - {fileID: 610774958}
-  - {fileID: 846901599}
+  - {fileID: 1017275482}
+  - {fileID: 625861169}
+  - {fileID: 234770163}
   m_Father: {fileID: 631671976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1922725193
@@ -86161,59 +85242,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1999290107
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1999290108}
-  - component: {fileID: 1999290109}
-  m_Layer: 0
-  m_Name: SIGN_F11_1114
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1999290108
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999290107}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 52.924, y: 2.3000002, z: 20.25}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1999290109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999290107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1114
-  referenceImageName: sign_1114
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1114
-  label: Room 1114 - Classroom
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &2001786235
 GameObject:
   m_ObjectHideFlags: 0
@@ -89236,59 +88264,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2068887163
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2068887164}
-  - component: {fileID: 2068887165}
-  m_Layer: 0
-  m_Name: SIGN_F11_1118
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2068887164
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068887163}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 34.744, y: 2.3000002, z: 25.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2068887165
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068887163}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: SIGN_F11_1118
-  referenceImageName: sign_1118
-  kind: 0
-  floorLevel: 11
-  linkedNodeId: F11_ROOM_1118
-  label: Room 1118 - Embedded Systems Laboratory
-  widthMeters: 0.48
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &2071152720
 GameObject:
   m_ObjectHideFlags: 0

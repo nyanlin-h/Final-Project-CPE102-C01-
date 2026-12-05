@@ -31,6 +31,8 @@ namespace KMUTT.ARNav
         public ARTrackedImageManager imageManager;
         [Tooltip("Optional: used to find the real floor height for manual alignment.")]
         public ARPlaneManager planeManager;
+        [Tooltip("Creates the ARAnchor that keeps the map in place. Found automatically on XR Origin if left empty.")]
+        public ARAnchorManager anchorManager;
         public Camera arCamera;
 
         public List<CalibrationTarget> targets = new List<CalibrationTarget>();
@@ -80,16 +82,21 @@ namespace KMUTT.ARNav
             map = FindFirstObjectByType<BuildingMap>();
             imageManager = FindFirstObjectByType<ARTrackedImageManager>();
             planeManager = FindFirstObjectByType<ARPlaneManager>();
+            anchorManager = FindFirstObjectByType<ARAnchorManager>();
             arCamera = Camera.main;
         }
 
         void Awake()
         {
+            if (anchorManager == null) anchorManager = FindFirstObjectByType<ARAnchorManager>();
             if (!useAnchorSigns || map == null) return;
             foreach (var sign in map.GetComponentsInChildren<AnchorSign>(true))
             {
                 if (string.IsNullOrEmpty(sign.referenceImageName)) continue;
-                if (targets.Exists(t => t.referenceImageName == sign.referenceImageName)) continue;
+                // An imported anchor (from the JSON) wins over a hand-made target with the same image name,
+                // e.g. the old placeholder Poster_F10_A objects in the Targets list.
+                var existing = targets.Find(t => t.referenceImageName == sign.referenceImageName);
+                if (existing != null) { existing.markerInMap = sign.transform; existing.floorLevel = sign.floorLevel; existing.sign = sign; continue; }
                 targets.Add(new CalibrationTarget { referenceImageName = sign.referenceImageName, markerInMap = sign.transform, floorLevel = sign.floorLevel, sign = sign });
             }
             Debug.Log($"[MapAligner] {targets.Count} anchor targets");
@@ -225,22 +232,18 @@ namespace KMUTT.ARNav
             return float.IsNegativeInfinity(best) ? camY - fallbackEyeHeight : best;
         }
 
+        int poseVersion;   // bumps on every new alignment so a slow anchor request from an older one is discarded
+
         void ApplyPose(Vector3 pos, Quaternion rot, int floorLevel)
         {
             Transform root = map.transform;
 
-            // Detach from the previous anchor before destroying it
+            // Detach from the previous anchor before removing it
             root.SetParent(null, true);
-            if (currentAnchor != null) Destroy(currentAnchor.gameObject);
+            RemoveCurrentAnchor();
 
-            var anchorGO = new GameObject($"BuildingMapAnchor (F{floorLevel})");
-            anchorGO.transform.SetPositionAndRotation(pos, rot);
-            // Adding ARAnchor as a component registers it with the ARAnchorManager (must exist on XR Origin).
-            currentAnchor = anchorGO.AddComponent<ARAnchor>();
-
-            root.SetParent(anchorGO.transform, false);
-            root.localPosition = Vector3.zero;
-            root.localRotation = Quaternion.identity;
+            // Move the map now so it is usable this frame; the ARAnchor is attached when ARCore/ARKit confirms it.
+            root.SetPositionAndRotation(pos, rot);
             root.localScale = Vector3.one;
 
             Physics.SyncTransforms();   // wall colliders moved; keep raycasts/smoothing correct this frame
@@ -248,14 +251,53 @@ namespace KMUTT.ARNav
             LastAlignedFloor = floorLevel;
             Aligned?.Invoke(floorLevel);
             Debug.Log($"[MapAligner] Map aligned via floor {floorLevel} at {pos}, yaw {rot.eulerAngles.y:F1}°");
+
+            AttachAnchorAsync(new Pose(pos, rot), floorLevel, ++poseVersion);
+        }
+
+        /// <summary>AR Foundation 6 way of creating an anchor (replaces AddComponent&lt;ARAnchor&gt;, which is deprecated).</summary>
+        async void AttachAnchorAsync(Pose pose, int floorLevel, int version)
+        {
+            if (anchorManager == null) anchorManager = FindFirstObjectByType<ARAnchorManager>();
+            if (anchorManager == null || anchorManager.subsystem == null || !anchorManager.subsystem.running)
+            {
+                // Editor / no AR: the map still works, it just is not pinned by ARCore/ARKit.
+                Debug.LogWarning("[MapAligner] No running ARAnchorManager - map placed without an ARAnchor.");
+                return;
+            }
+
+            var result = await anchorManager.TryAddAnchorAsync(pose);
+            if (this == null) return;
+            if (!result.status.IsSuccess())
+            {
+                Debug.LogWarning($"[MapAligner] TryAddAnchorAsync failed - map placed without an ARAnchor.");
+                return;
+            }
+            ARAnchor anchor = result.value;
+            if (version != poseVersion || !IsAligned)
+            {
+                // A newer alignment (or a reset) happened while we were waiting
+                anchorManager.TryRemoveAnchor(anchor);
+                return;
+            }
+            anchor.gameObject.name = $"BuildingMapAnchor (F{floorLevel})";
+            currentAnchor = anchor;
+            map.transform.SetParent(anchor.transform, true);   // keep the world pose the map already has
+        }
+
+        void RemoveCurrentAnchor()
+        {
+            if (currentAnchor == null) return;
+            if (anchorManager == null || !anchorManager.TryRemoveAnchor(currentAnchor)) Destroy(currentAnchor.gameObject);
+            currentAnchor = null;
         }
 
         public void ResetAlignment()
         {
             IsAligned = false;
+            poseVersion++;
             map.transform.SetParent(null, true);
-            if (currentAnchor != null) Destroy(currentAnchor.gameObject);
-            currentAnchor = null;
+            RemoveCurrentAnchor();
         }
     }
 }

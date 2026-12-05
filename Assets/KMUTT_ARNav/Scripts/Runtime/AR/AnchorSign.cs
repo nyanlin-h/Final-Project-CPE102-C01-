@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace KMUTT.ARNav
 {
-    public enum AnchorKind { RoomSign, FloorDirectory }
+    public enum AnchorKind { RoomSign, FloorDirectory, Poster }
 
     /// <summary>
-    /// A real sign in the building that the phone can recognise (virtual anchor).
+    /// A real image in the building that the phone can recognise (virtual anchor): a printed calibration poster, or a sign.
     /// Transform convention (same as calibration posters): +Y = out of the wall toward the viewer, +Z = top of the sign.
     /// </summary>
     public class AnchorSign : MonoBehaviour
@@ -32,9 +32,9 @@ namespace KMUTT.ARNav
 #if UNITY_EDITOR
         void OnDrawGizmos()
         {
-            Gizmos.color = kind == AnchorKind.FloorDirectory ? new Color(1f, 0.6f, 0.1f) : new Color(0.1f, 0.8f, 1f);
+            Gizmos.color = kind == AnchorKind.Poster ? new Color(1f, 0.2f, 0.3f) : kind == AnchorKind.FloorDirectory ? new Color(1f, 0.6f, 0.1f) : new Color(0.1f, 0.8f, 1f);
             Gizmos.matrix = Matrix4x4.TRS(transform.position, ImageRotation, Vector3.one);
-            float h = kind == AnchorKind.FloorDirectory ? widthMeters * 1.5f : widthMeters * 0.3f;
+            float h = kind == AnchorKind.FloorDirectory ? widthMeters * 1.5f : kind == AnchorKind.Poster ? widthMeters * 1.414f : widthMeters * 0.3f;
             Gizmos.DrawCube(Vector3.zero, new Vector3(widthMeters, 0.02f, h));
             Gizmos.DrawLine(Vector3.zero, Vector3.up * 0.6f);   // facing direction
             Gizmos.matrix = Matrix4x4.identity;

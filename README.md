@@ -132,15 +132,24 @@ Floor 11 IDs follow the same pattern: `F11_ROOM_1114` etc.
 
 ---
 
-## Virtual anchors (room signs)
+## Virtual anchors (printed posters)
 
-The app uses the **existing room signs** (above each door) and the **floor directory boards** at the lift lobby as image anchors.
-When the camera recognises one, the app (1) re-aligns the map to the building, which corrects drift, (2) knows the user's floor and position,
-and (3) announces *"You are at Room 1114 – Classroom. Go straight 12 m, then turn left"*.
+The app re-aligns itself when the camera sees one of **6 printed A4 posters** (3 per floor). When it recognises one, the app
+(1) re-aligns the map to the building, which corrects drift, (2) knows the user's floor and position,
+and (3) announces *"You are at Floor 10 east lift lobby. Go straight 12 m, then turn left"*. Between posters, ARCore/ARKit tracking carries the user.
 
-* 25 anchors: 23 room signs + 2 directory boards (`Data/virtual_anchors_map.png`).
-* Look-alike signs (e.g. the three "Classroom" signs) are only trusted if they appear within 4 m of where the map expects them.
-* Reference photos go in `Assets/KMUTT_ARNav/AnchorImages` (see the README there for file names).
+| Poster | Image name | Where (estimated - confirm on site) |
+|---|---|---|
+| `Poster_F10_A` / `Poster_F11_A` | `KMUTT_F10_A` / `KMUTT_F11_A` | East lift lobby |
+| `Poster_F10_B` / `Poster_F11_B` | `KMUTT_F10_B` / `KMUTT_F11_B` | West lift lobby |
+| `Poster_F10_C` / `Poster_F11_C` | `KMUTT_F10_C` / `KMUTT_F11_C` | Middle of the main corridor |
+
+* Positions are in the JSON `anchors` list, picture: `Data/poster_positions.png`. Centre 1.5 m above the floor, on the nearest wall.
+  After measuring the real spots, move the poster objects under `Floor_xx/Anchors` (or edit the JSON and press **Import Poster Anchors**).
+* Images and `KMUTT_PosterLibrary` are in `Assets/App/Posters` (see `DEVICE_BUILD_STATUS.md`). Print at 100% on A4 (0.21 × 0.297 m).
+* **Room signs are not used.** ARCore rejected all of them ("not enough keypoints": flat blue areas, near-identical layout, glossy glass),
+  and one bad image makes the whole ARCore image build fail. Every new image must score ≥ 75 in `arcoreimg eval-img`.
+* The anchor is created with `ARAnchorManager.TryAddAnchorAsync` (AR Foundation 6).
 
 ## 7. The JSON format (short version)
 

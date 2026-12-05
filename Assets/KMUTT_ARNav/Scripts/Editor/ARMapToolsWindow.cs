@@ -23,7 +23,6 @@ namespace KMUTT.ARNav.EditorTools
         public const string WallLayerName = "ARNavWalls";
 
         TextAsset mapJson;
-        UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary refLibrary;
         bool perimeterWalls = true;
         float perimeterThickness = 0.1f;
         float gridSpacing = 1.0f;
@@ -60,15 +59,11 @@ namespace KMUTT.ARNav.EditorTools
             {
                 Header("2 · Waypoints from floor plans (recommended)");
                 if (GUILayout.Button("Import Plan Waypoints (rooms, stairs, lifts)", GUILayout.Height(28)) && mapJson) ImportPlanWaypoints(map, mapJson);
-                Header("2a · Virtual anchors (room signs + floor directories)");
-                if (GUILayout.Button("Import Virtual Anchors", GUILayout.Height(24)) && mapJson) ImportAnchors(map, mapJson);
-                refLibrary = (UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary)EditorGUILayout.ObjectField("Reference Image Library", refLibrary, typeof(UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary), false);
-                EditorGUILayout.HelpBox("Put one front-on photo per sign in Assets/KMUTT_ARNav/AnchorImages, named exactly like the anchor's referenceImageName (e.g. sign_1114.jpg).", MessageType.None);
-                if (GUILayout.Button("Fill Reference Image Library from AnchorImages"))
-                {
-                    var lib = refLibrary != null ? refLibrary : FindLibrary();
-                    if (lib != null) { refLibrary = lib; FillLibrary(map, lib); }
-                }
+                Header("2a · Virtual anchors (printed calibration posters)");
+                if (GUILayout.Button("Import Poster Anchors", GUILayout.Height(24)) && mapJson) ImportAnchors(map, mapJson);
+                EditorGUILayout.HelpBox("Anchors come from the JSON \"anchors\" list (6 A4 posters: KMUTT_F10_A/B/C, KMUTT_F11_A/B/C). " +
+                    "The images and KMUTT_PosterLibrary live in Assets/App/Posters. Room signs are not used: ARCore rejects them. " +
+                    "Any new image must score 75 or more in arcoreimg eval-img, or the whole ARCore image build fails.", MessageType.None);
                 EditorGUILayout.Space(4);
                 if (GUILayout.Button("Clear ALL Waypoints (both floors)") &&
                     EditorUtility.DisplayDialog("Clear all waypoints?", "Deletes every NavNode under BuildingMap (rooms, stairs, lifts, corridor points, hand-placed nodes). Use before a clean re-import.", "Delete all", "Cancel"))
@@ -401,83 +396,14 @@ namespace KMUTT.ARNav.EditorTools
                 s.anchorId = d.anchorId; s.referenceImageName = d.referenceImageName; s.floorLevel = d.floor;
                 s.linkedNodeId = d.linkedNodeId; s.label = d.label; s.widthMeters = d.widthMeters; s.confirmed = d.confirmed;
                 s.imageRollDegrees = d.imageRollDegrees;
-                s.kind = d.kind == "FloorDirectory" ? AnchorKind.FloorDirectory : AnchorKind.RoomSign;
+                s.kind = d.kind == "Poster" ? AnchorKind.Poster : d.kind == "FloorDirectory" ? AnchorKind.FloorDirectory : AnchorKind.RoomSign;
                 if (old.TryGetValue(d.anchorId, out var o)) { s.imageRollDegrees = o.roll; s.confirmed |= o.ok; s.widthMeters = o.width; }
                 n++;
             }
             EditorSceneManager.MarkSceneDirty(map.gameObject.scene);
-            Debug.Log($"[KMUTT] Imported {n} virtual anchors");
+            Debug.Log($"[KMUTT] Imported {n} anchors (old anchors removed)");
         }
 
-        /// <summary>Finds a usable reference image library: the selected one, else any loadable asset named KMUTT_SignLibrary,
-        /// else creates a fresh one at Assets/KMUTT_ARNav/KMUTT_SignLibrary.asset (the old asset may be broken and not load).</summary>
-        static UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary FindLibrary()
-        {
-            if (Selection.activeObject is UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary sel) return sel;
-            foreach (var g in AssetDatabase.FindAssets("KMUTT_SignLibrary"))
-            {
-                var path = AssetDatabase.GUIDToAssetPath(g);
-                var lib = AssetDatabase.LoadAssetAtPath<UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary>(path);
-                if (lib != null) return lib;
-                var main = AssetDatabase.LoadMainAssetAtPath(path);
-                Debug.LogWarning($"[KMUTT] {path} is not loadable as XRReferenceImageLibrary (it loads as {(main == null ? "nothing" : main.GetType().FullName)}). A new library will be created.");
-            }
-            string newPath = Root + "/KMUTT_SignLibrary.asset";
-            if (AssetDatabase.LoadMainAssetAtPath(newPath) != null) newPath = AssetDatabase.GenerateUniqueAssetPath(newPath);
-            var created = ScriptableObject.CreateInstance<UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary>();
-            AssetDatabase.CreateAsset(created, newPath);
-            AssetDatabase.SaveAssets();
-            Debug.Log("[KMUTT] Created new reference image library at " + newPath);
-            return created;
-        }
-
-        /// <summary>Puts the library into every AR Tracked Image Manager in the open scene (no drag-and-drop needed).</summary>
-        static int AssignToTrackedImageManagers(UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary lib)
-        {
-            int n = 0;
-            foreach (var m in Object.FindObjectsByType<UnityEngine.XR.ARFoundation.ARTrackedImageManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                var so = new SerializedObject(m);
-                var prop = so.FindProperty("m_SerializedLibrary");
-                if (prop == null) continue;
-                prop.objectReferenceValue = lib;
-                so.ApplyModifiedProperties();
-                EditorUtility.SetDirty(m);
-                n++;
-            }
-            if (n > 0) EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-            return n;
-        }
-
-        /// <summary>Rebuilds the XR Reference Image Library from Assets/KMUTT_ARNav/AnchorImages/&lt;referenceImageName&gt;.(png|jpg).</summary>
-        static void FillLibrary(BuildingMap map, UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary lib)
-        {
-            const string dir = Root + "/AnchorImages";
-            EnsureFolder(dir);
-            while (lib.count > 0) UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.RemoveAt(lib, lib.count - 1);
-            var missing = new List<string>();
-            int added = 0;
-            foreach (var a in map.GetComponentsInChildren<AnchorSign>(true))
-            {
-                Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{dir}/{a.referenceImageName}.png")
-                             ?? AssetDatabase.LoadAssetAtPath<Texture2D>($"{dir}/{a.referenceImageName}.jpg");
-                if (tex == null) { missing.Add(a.referenceImageName); continue; }
-                UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.Add(lib);
-                int i = lib.count - 1;
-                UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.SetName(lib, i, a.referenceImageName);
-                UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.SetTexture(lib, i, tex, false);
-                UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.SetSpecifySize(lib, i, true);
-                UnityEditor.XR.ARSubsystems.XRReferenceImageLibraryExtensions.SetSize(lib, i, new Vector2(a.widthMeters, a.widthMeters * tex.height / Mathf.Max(1f, tex.width)));
-                added++;
-            }
-            EditorUtility.SetDirty(lib);
-            AssetDatabase.SaveAssets();
-            int mgrs = AssignToTrackedImageManagers(lib);
-            string msg = $"Added {added} images to {AssetDatabase.GetAssetPath(lib)}." + (missing.Count > 0 ? $"\nMissing {missing.Count}: " + string.Join(", ", missing) : "")
-                       + (mgrs > 0 ? $"\nAssigned to {mgrs} AR Tracked Image Manager(s). Save the scene (Ctrl+S)." : "\nNo AR Tracked Image Manager found in the open scene. Add one to XR Origin, then press the button again.");
-            Debug.Log("[KMUTT] Reference library: " + msg);
-            EditorUtility.DisplayDialog("Reference Image Library", msg, "OK");
-        }
 
         static void ClearAllWaypoints(BuildingMap map)
         {

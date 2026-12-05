@@ -2,7 +2,7 @@
  "source": "KMUTT CPE floor plans (F10 department plan, F11 evacuation plan), traced",
  "units": "meters",
  "metersPerPixel": 0.101,
- "note": "Scale is an estimate; F10 plan is schematic and was fitted onto the F11 CAD plan using the stair/lift cores.",
+ "note": "Scale is an estimate; F10 plan is schematic and was fitted onto the F11 CAD plan using the stair/lift cores. | anchors: 6 printed A4 calibration posters (positions estimated, confirm on site).",
  "floors": [
   {
    "name": "Floor_10",
@@ -31851,554 +31851,130 @@
  ],
  "anchors": [
   {
-   "anchorId": "SIGN_F10_1017",
-   "referenceImageName": "sign_1017",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1017",
-   "label": "Room 1017 - Senior Project Room",
-   "position": {
-    "x": 52.318,
-    "y": 2.3,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.81
-  },
-  {
-   "anchorId": "SIGN_F10_1016",
-   "referenceImageName": "sign_1016",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1016",
-   "label": "Room 1016 - Hardware House Office",
-   "position": {
-    "x": 43.026,
-    "y": 2.3,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.81
-  },
-  {
-   "anchorId": "SIGN_F10_1014",
-   "referenceImageName": "sign_1014",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1014",
-   "label": "Room 1014 - Hardware House Workshop",
-   "position": {
-    "x": 46.056,
-    "y": 2.3,
-    "z": 10.352
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.71
-  },
-  {
-   "anchorId": "SIGN_F10_1013",
-   "referenceImageName": "sign_1013",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1013",
-   "label": "Room 1013 - ESIC Lab",
-   "position": {
-    "x": 29.694,
-    "y": 2.3,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.81
-  },
-  {
-   "anchorId": "SIGN_F10_1015",
-   "referenceImageName": "sign_1015",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1015",
-   "label": "Room 1015 - Planning and Administration Office",
-   "position": {
-    "x": 35.012,
-    "y": 2.3,
-    "z": 9.746
-   },
-   "normal": {
-    "x": 0.1,
-    "y": 0.0,
-    "z": 0.995
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.11
-  },
-  {
-   "anchorId": "SIGN_F10_1012",
-   "referenceImageName": "sign_1012",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1012",
-   "label": "Room 1012 - A² Lab",
-   "position": {
-    "x": 21.311,
-    "y": 2.3,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.81
-  },
-  {
-   "anchorId": "SIGN_F10_1002",
-   "referenceImageName": "sign_1002",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1002",
-   "label": "Room 1002 - G3MS & CI Labs",
-   "position": {
-    "x": 14.998,
-    "y": 2.3,
-    "z": 11.514
-   },
-   "normal": {
-    "x": 1.0,
-    "y": 0.0,
-    "z": 0.0
-   },
-   "widthMeters": 0.12,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.81
-  },
-  {
-   "anchorId": "SIGN_F10_1001",
-   "referenceImageName": "sign_1001",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1001",
-   "label": "Room 1001 - G3MS Lab",
-   "position": {
-    "x": 14.998,
-    "y": 2.3,
-    "z": 6.464
-   },
-   "normal": {
-    "x": 1.0,
-    "y": 0.0,
-    "z": 0.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.71
-  },
-  {
-   "anchorId": "SIGN_F11_1116",
-   "referenceImageName": "sign_1116",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1116",
-   "label": "Room 1116 - Classroom",
-   "position": {
-    "x": 72.72,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.11
-  },
-  {
-   "anchorId": "SIGN_F11_1115",
-   "referenceImageName": "sign_1115",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1115",
-   "label": "Room 1115 - Classroom",
-   "position": {
-    "x": 66.761,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.71
-  },
-  {
-   "anchorId": "SIGN_F11_1114",
-   "referenceImageName": "sign_1114",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1114",
-   "label": "Room 1114 - Classroom",
-   "position": {
-    "x": 52.924,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.11
-  },
-  {
-   "anchorId": "SIGN_F11_1113",
-   "referenceImageName": "sign_1113",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1113",
-   "label": "Room 1113 - Computer Laboratory",
-   "position": {
-    "x": 42.117,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.21
-  },
-  {
-   "anchorId": "SIGN_F11_1112",
-   "referenceImageName": "sign_1112",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1112",
-   "label": "Room 1112 - Computer Laboratory & Lab Server Room",
-   "position": {
-    "x": 31.411,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.21
-  },
-  {
-   "anchorId": "SIGN_F11_1121",
-   "referenceImageName": "sign_1121",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1121",
-   "label": "Room 1121 - Classroom",
-   "position": {
-    "x": 66.862,
-    "y": 5.8,
-    "z": 25.2
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": -1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1120",
-   "referenceImageName": "sign_1120",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1120",
-   "label": "Room 1120 - Network Laboratory",
-   "position": {
-    "x": 56.156,
-    "y": 5.8,
-    "z": 25.2
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": -1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1119",
-   "referenceImageName": "sign_1119",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1119",
-   "label": "Room 1119 - Electronics and Circuits Laboratory",
-   "position": {
-    "x": 45.45,
-    "y": 5.8,
-    "z": 25.2
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": -1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1118",
-   "referenceImageName": "sign_1118",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1118",
-   "label": "Room 1118 - Embedded Systems Laboratory",
-   "position": {
-    "x": 34.744,
-    "y": 5.8,
-    "z": 25.2
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": -1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1117",
-   "referenceImageName": "sign_1117",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1117",
-   "label": "Room 1117 - Graduate Common Room",
-   "position": {
-    "x": 22.22,
-    "y": 5.8,
-    "z": 25.099
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": -1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.21
-  },
-  {
-   "anchorId": "SIGN_F11_1111_2",
-   "referenceImageName": "sign_1111_2",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1111_2",
-   "label": "Room 1111/2 - ACTs Lab",
-   "position": {
-    "x": 22.321,
-    "y": 5.8,
-    "z": 20.25
-   },
-   "normal": {
-    "x": 0.0,
-    "y": 0.0,
-    "z": 1.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 1.21
-  },
-  {
-   "anchorId": "SIGN_F11_1111_1",
-   "referenceImageName": "sign_1111_1",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1111_1",
-   "label": "Room 1111/1 - iNENG Lab",
-   "position": {
-    "x": 15.705,
-    "y": 5.8,
-    "z": 11.716
-   },
-   "normal": {
-    "x": 1.0,
-    "y": 0.0,
-    "z": 0.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1101",
-   "referenceImageName": "sign_1101",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1101",
-   "label": "Room 1101 - MCL Lab",
-   "position": {
-    "x": 79.437,
-    "y": 5.8,
-    "z": 33.633
-   },
-   "normal": {
-    "x": -1.0,
-    "y": 0.0,
-    "z": 0.0
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.5
-  },
-  {
-   "anchorId": "SIGN_F11_1102",
-   "referenceImageName": "sign_1102",
-   "kind": "RoomSign",
-   "floor": 11,
-   "linkedNodeId": "F11_ROOM_1102",
-   "label": "Room 1102 - Undergraduate Common Room",
-   "position": {
-    "x": 79.437,
-    "y": 5.8,
-    "z": 36.561
-   },
-   "normal": {
-    "x": -1.0,
-    "y": 0.0,
-    "z": 0.022
-   },
-   "widthMeters": 0.48,
-   "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0.4
-  },
-  {
-   "anchorId": "DIR_F10_EAST",
-   "referenceImageName": "directory_f10",
-   "kind": "FloorDirectory",
+   "anchorId": "Poster_F10_A",
+   "referenceImageName": "KMUTT_F10_A",
+   "kind": "Poster",
    "floor": 10,
    "linkedNodeId": "F10_LIFTE",
-   "label": "10th Floor directory (Stair B)",
+   "label": "Floor 10 east lift lobby",
    "position": {
-    "x": 87.567,
+    "x": 85.917,
     "y": 1.5,
-    "z": 16.473
+    "z": 17.473
+   },
+   "normal": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "widthMeters": 0.21,
+   "imageRollDegrees": 0.0,
+   "confirmed": false
+  },
+  {
+   "anchorId": "Poster_F10_B",
+   "referenceImageName": "KMUTT_F10_B",
+   "kind": "Poster",
+   "floor": 10,
+   "linkedNodeId": "F10_LIFTW",
+   "label": "Floor 10 west lift lobby",
+   "position": {
+    "x": 12.26,
+    "y": 1.5,
+    "z": 27.876
    },
    "normal": {
     "x": -1.0,
     "y": 0.0,
     "z": 0.0
    },
-   "widthMeters": 0.45,
+   "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0
+   "confirmed": false
   },
   {
-   "anchorId": "DIR_F11_EAST",
-   "referenceImageName": "directory_f11",
-   "kind": "FloorDirectory",
+   "anchorId": "Poster_F10_C",
+   "referenceImageName": "KMUTT_F10_C",
+   "kind": "Poster",
+   "floor": 10,
+   "linkedNodeId": "",
+   "label": "Floor 10 middle of the main corridor",
+   "position": {
+    "x": 45.147,
+    "y": 1.5,
+    "z": 20.474
+   },
+   "normal": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "widthMeters": 0.21,
+   "imageRollDegrees": 0.0,
+   "confirmed": false
+  },
+  {
+   "anchorId": "Poster_F11_A",
+   "referenceImageName": "KMUTT_F11_A",
+   "kind": "Poster",
    "floor": 11,
    "linkedNodeId": "F11_LIFTE",
-   "label": "11th Floor directory (Stair B)",
+   "label": "Floor 11 east lift lobby",
    "position": {
     "x": 87.264,
     "y": 5.0,
-    "z": 18.594
+    "z": 18.964
    },
    "normal": {
-    "x": -1.0,
+    "x": 0.0,
     "y": 0.0,
-    "z": 0.0
+    "z": 1.0
    },
-   "widthMeters": 0.45,
+   "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0
+   "confirmed": false
   },
   {
-   "anchorId": "WIN_F10_1052",
-   "referenceImageName": "window_1052",
-   "kind": "RoomSign",
-   "floor": 10,
-   "linkedNodeId": "F10_ROOM_1052",
-   "label": "Room 1052 - CPE Department Office (staff counter window)",
+   "anchorId": "Poster_F11_B",
+   "referenceImageName": "KMUTT_F11_B",
+   "kind": "Poster",
+   "floor": 11,
+   "linkedNodeId": "F11_LIFTW",
+   "label": "Floor 11 west lift lobby",
    "position": {
-    "x": 78.628,
-    "y": 1.3,
-    "z": 20.024
+    "x": 11.817,
+    "y": 5.0,
+    "z": 25.679
    },
    "normal": {
-    "x": 1.0,
+    "x": 0.0,
     "y": 0.0,
-    "z": 0.0
+    "z": -1.0
    },
-   "widthMeters": 2.4,
+   "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false,
-   "doorClearance": 0
+   "confirmed": false
+  },
+  {
+   "anchorId": "Poster_F11_C",
+   "referenceImageName": "KMUTT_F11_C",
+   "kind": "Poster",
+   "floor": 11,
+   "linkedNodeId": "",
+   "label": "Floor 11 middle of the main corridor",
+   "position": {
+    "x": 45.45,
+    "y": 5.0,
+    "z": 20.475
+   },
+   "normal": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "widthMeters": 0.21,
+   "imageRollDegrees": 0.0,
+   "confirmed": false
   }
  ]
 }

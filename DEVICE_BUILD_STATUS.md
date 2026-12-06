@@ -1,8 +1,8 @@
 # Running on a real phone: status, findings and next steps
 
 > **Who this is for:** teammates, and any AI assistant helping them. Read this before touching the AR / build setup.
-> **Branch:** `feature/ar-anchor-plane-managers`
-> **Last updated:** 5 Dec 2026
+> **Branch:** `main` (phone setup from PR #3; poster anchors from commit `9adb3e4`)
+> **Last updated:** 6 Dec 2026
 > **Map / navigation docs:** see `README.md`. This file only covers getting the app running on a phone.
 
 ---
@@ -14,18 +14,22 @@
 | Android development build (IL2CPP, ARM64) | ✅ Works | Builds in Unity 6000.0.85f1 and installs with `adb` |
 | AR camera feed on the phone | ✅ Works | Needed the AR Background Renderer Feature (§4.2) |
 | ARCore session and tracking | ✅ Works | Tested on an OPPO/OnePlus phone (model CPH2797) |
-| Poster detection → map alignment | ✅ Works | `KMUTT_F10_A` shown on a monitor gives "Aligned: yes (floor 10, from image)" |
+| Poster detection → map alignment | ✅ Works | All 6 posters (`KMUTT_F10_A/B/C`, `KMUTT_F11_A/B/C`) shown on a monitor align the map to the right floor and lobby/corridor (tested 6 Dec) |
+| Map pinned with an ARAnchor | ✅ Works | `MapAligner` now uses `ARAnchorManager.TryAddAnchorAsync` (commit `9adb3e4`) |
 | Manual alignment and navigation through the debug panel | ✅ Runs | Not yet checked against the real corridors |
 | On-site test in the building | ⏳ Not yet | Next milestone (§7) |
-| Poster positions in the map | ⏳ Placeholders | `Poster_F10_A` and `Poster_F11_A` sit at map origin height 1.5 m / 5 m, not where the real posters will hang |
-| Room-sign image tracking (`KMUTT_SignLibrary`) | ❌ Cannot work | ARCore rejects the sign photos (§3.1) |
+| Poster positions in the map | ⏳ Estimated | All 6 markers exist (A = east lift lobby, B = west lift lobby, C = middle of the main corridor, 1.5 m above the floor), but the spots are guesses until the real ones are measured (§7) |
+| Permission to hang posters | ⏳ Not yet | Needed from the department before anything goes on the walls |
+| Room-sign image tracking | ❌ Dropped | ARCore rejects the sign photos (§3.1). `KMUTT_SignLibrary` was deleted in `9adb3e4` |
 | iOS | ⚠️ Settings only | Player settings and the ARKit loader are set up, but nobody on the team has a Mac, so it is untested |
 | Real app UI | ⏳ Waiting | Will come from a designer (Figma). Until then the debug panel (§5) stands in for it |
 | Backend / API | ⏳ Separate work | Handled by another teammate, not on this branch |
 
 ---
 
-## 2. What changed on this branch
+## 2. What changed
+
+### 2.1 Phone setup (PR #3)
 
 | Change | Where | Why |
 |---|---|---|
@@ -37,7 +41,18 @@
 | Player settings | `ProjectSettings/ProjectSettings.asset` | App ID `com.kmutt.arnav` (Android and iOS); Android min SDK 24 (ARCore needs it); Android graphics API OpenGLES3 only; iOS camera permission text; `UNITY_XR_ARKIT_LOADER_ENABLED` define for iOS |
 | `DeviceDebugPanel` | `Assets/DevTools/DeviceDebugPanel/` | Temporary on-phone UI for testing (§5). Compiled only into development builds and the Editor. Delete it once the real UI lands |
 
-Nothing under `Assets/KMUTT_ARNav/` was edited (README §4: that folder belongs to the AR/map team).
+PR #3 edited nothing under `Assets/KMUTT_ARNav/` (README §4: that folder belongs to the AR/map team).
+
+### 2.2 Poster anchors (map team, commit `9adb3e4`)
+
+| Change | Where |
+|---|---|
+| The 25 room-sign/directory anchors replaced by the 6 poster anchors (kind `Poster`) | `Assets/KMUTT_ARNav/Data/kmutt_cpe_floors.json` (`anchors` list), imported into `SampleScene.unity` under `Floor_xx/Anchors` |
+| Picture of the estimated poster spots | `Assets/KMUTT_ARNav/Data/poster_positions.png` |
+| `KMUTT_SignLibrary` deleted | `Assets/KMUTT_ARNav/` |
+| Anchor created with `TryAddAnchorAsync`; the map moves at once and is parented to the anchor when ARCore confirms it | `Scripts/Runtime/AR/MapAligner.cs` |
+| **Import Poster Anchors** button | `Scripts/Editor/ARMapToolsWindow.cs` |
+| Poster table and rules | `README.md`, "Virtual anchors (printed posters)" |
 
 ---
 
@@ -55,7 +70,7 @@ Nothing under `Assets/KMUTT_ARNav/` was edited (README §4: that folder belongs 
 - Files: `Assets/App/Posters/KMUTT_F10_A/B/C.jpg` and `KMUTT_F11_A/B/C.jpg` (1240×1754 px, A4 at 150 dpi).
 - `make_posters.py` in the same folder regenerates them byte-for-byte. Seeds: F10-A 1000, F10-B 1001, F10-C 2002, F11-A 1003, F11-B 1004, F11-C 1005.
 - `KMUTT_PosterLibrary.asset` lists all six with a physical size of 0.21 × 0.297 m. **Print at 100% scale on A4**, otherwise the map will be placed at the wrong distance.
-- `MapAligner` (in the scene) already expects the names `KMUTT_F10_A` → `Poster_F10_A` and `KMUTT_F11_A` → `Poster_F11_A`. B and C have no marker in the map yet.
+- Each image name maps to a marker: `KMUTT_F10_A` → `Poster_F10_A`, and so on for all six.
 - Posters need the department's permission before they go on the walls.
 
 ### 3.3 OCR fallback, if posters are not allowed
@@ -68,14 +83,13 @@ This was tested offline only. No OCR code is in the project.
 - OCR only tells you *which* sign it is, not where. The 3D pose would have to come from a raycast onto a vertical AR plane, so `ARPlaneManager` would also need vertical detection.
 - On a phone this would mean ML Kit text recognition (Android) or Unity Inference Engine with an OCR model, fed from `ARCameraManager.TryAcquireLatestCpuImage`.
 
-### 3.4 Poster library only builds because of folder order
+### 3.4 One bad image library empties the others
 
-ARCore's build step (`ARCoreImageLibraryBuildProcessor`) processes every `XRReferenceImageLibrary` in the project in turn and **stops at the first one that throws**.
+ARCore's build step (`ARCoreImageLibraryBuildProcessor`) processes every `XRReferenceImageLibrary` in the project in turn and **stops at the first one that throws**. Libraries after it get no data, and the phone shows a "no data" error.
 
-- `Assets/App/Posters/…` comes before `Assets/KMUTT_ARNav/KMUTT_SignLibrary.asset`, so the poster library gets its data before the sign library fails.
-- When the posters were under `Assets/KMUTT_ARNav/Posters/` they came after the sign library, ended up empty (0.5 KB in the build report instead of 42.7 KB), and the phone showed a "no data" error.
-- **The proper fix is for the map team to remove or fix `KMUTT_SignLibrary`.** Until then, any new image library must sit in a folder that sorts before `Assets/KMUTT_ARNav/`.
-- To check a build, search the Editor log for `PosterLibrary.asset` in the build size report: about 40 KB means good, under 1 KB means empty.
+- This used to bite us: while `KMUTT_SignLibrary` existed, the poster library only built because `Assets/App/` sorts before `Assets/KMUTT_ARNav/`. The sign library is gone now (`9adb3e4`), so folder order no longer matters.
+- It will happen again if anyone adds a library with an image that scores too low. Check every new image with `arcoreimg eval-img` first (score ≥ 75).
+- To check a build, search the Editor log for `PosterLibrary.asset` in the build size report: about 42.7 KB means good, under 1 KB means empty.
 
 ---
 
@@ -87,7 +101,7 @@ ARCore's build step (`ARCoreImageLibraryBuildProcessor`) processes every `XRRefe
 2. File → Build Profiles → **Android** → Switch Platform.
 3. Tick **Development Build**. This is what turns on the debug panel.
 4. Build to `Builds/Android/KMUTT_ARNav.apk`. `Builds/` is ignored by git.
-5. In the log, check for `Error building XRReferenceImageLibrary`. Today only the sign library error is expected (§3.4).
+5. In the log, check that there is no `Error building XRReferenceImageLibrary` and that `KMUTT_PosterLibrary.asset` is about 42.7 KB in the size report (§3.4).
 
 The first IL2CPP build is heavy. On a 16 GB machine with other apps open, one build crashed the whole PC, so close browsers, Discord, Spotify and so on first. Later builds are fast (about 20–60 s).
 
@@ -107,7 +121,7 @@ The first IL2CPP build is heavy. On a 16 GB machine with other apps open, one bu
 4. If you get `INSTALL_FAILED_VERIFICATION_FAILURE`, the phone showed a confirmation popup that nobody tapped. Watch the phone and run the command again.
 5. You can also send the APK to the phone and open it there. Allow "install unknown apps" and tap "Install anyway" if Play Protect warns.
 6. The phone needs **Google Play Services for AR** (ARCore) from the Play Store.
-7. Phone logs: `adb logcat -c` before opening the app, then `adb logcat -d | grep -i unity` afterwards.
+7. Phone logs: `adb logcat -c` before opening the app, then `adb logcat -d | grep -i unity` afterwards. Some phones keep only 256 KiB of log, so the app's lines disappear within minutes. Run `adb logcat -G 16M` first, or save the log while testing: `adb logcat -s Unity:V > phone.log`. Look for `[MapAligner] Map aligned via floor …`.
 
 ---
 
@@ -129,31 +143,51 @@ It only uses `NavigationController` and `MapAligner`'s public API (`AlignStandin
 
 ## 6. Known risks and open issues
 
-1. **Map drift or the map not staying in place.** `MapAligner.ApplyPose` creates the anchor with `AddComponent<ARAnchor>()`. AR Foundation 6 warns about this and recommends `ARAnchorManager.TryAddAnchorAsync`. If the map slides around on site, check this first. That file belongs to the map team.
-2. **Poster markers are placeholders.** Measure where each poster will actually hang, then move `Poster_F10_A` and `Poster_F11_A` and add markers for B and C. Marker axes: +Y points out of the wall towards the viewer, +Z points to the top of the poster.
-3. **`KMUTT_SignLibrary` breaks the ARCore build step** (§3.4). It is not used by the scene any more.
-4. **iOS has never been built.** That needs a Mac with Xcode.
-5. **The repo's own posters** are placeholders designed to be easy for ARCore to track. They can be redesigned (for example with branding), but every new design should be checked with `arcoreimg eval-img` (score ≥ 75) before printing.
+1. **Poster positions are estimates.** If a poster hangs somewhere other than its marker, the map will be placed wrongly by that same offset. Marker axes: +Y points out of the wall towards the viewer, +Z points to the top of the poster.
+2. **Printing scale matters.** The library says each poster is 0.21 m wide. If it is printed with "fit to page" or margins, the map will be placed at the wrong distance. Measure a print with a ruler: it must be 21.0 cm wide.
+3. **Drift between posters is unknown.** Between posters only ARCore tracking carries the user. Long corridors, plain walls or bad light may make the arrows slide.
+4. **Only tested on a monitor.** Glare from printed posters under corridor lights, or the posters being too far or at an angle, has not been tested yet.
+5. **iOS has never been built.** That needs a Mac with Xcode.
+6. **The repo's own posters** are placeholders designed to be easy for ARCore to track. They can be redesigned (for example with branding), but every new design should be checked with `arcoreimg eval-img` (score ≥ 75) before printing, and the library rebuilt.
 
 ---
 
 ## 7. Next steps
 
-- [ ] On-site test with manual alignment (debug panel): do the walls and arrows line up on both floors, and how much does the map drift over about 50 m?
-- [ ] Get permission for the posters, choose where they hang, measure those spots, and update the markers in the map.
-- [ ] On-site poster test: scan, then navigate, including a floor change.
-- [ ] Map team: decide what to do with `KMUTT_SignLibrary` (remove it, or move it out of `Assets/`).
-- [ ] Map team: consider `TryAddAnchorAsync` if anchors misbehave.
-- [ ] When the Figma UI arrives, build it in `Assets/App/` against README §9, then delete `Assets/DevTools/DeviceDebugPanel/`.
-- [ ] Optional: OCR fallback (§3.3) if posters are not allowed.
+Done since 5 Dec: markers for all 6 posters, `KMUTT_SignLibrary` removed, `TryAddAnchorAsync`, and all 6 posters checked on the phone (from a monitor).
+
+### 7.1 Needs permission or a decision first
+
+- [ ] **Ask the department for permission** to put 6 A4 posters on the walls of floors 10 and 11 (3 per floor).
+- [ ] **Agree the exact spots** with them. The current plan is the east lift lobby, the west lift lobby and the middle of the main corridor on each floor (`Data/poster_positions.png`). Spots should have even light, no glass in front, and be visible from the corridor.
+
+### 7.2 Can be done now, without permission
+
+- [ ] **On-site test with manual alignment** (debug panel, §5) on both floors: do the walls and arrows line up with the real corridors, and how far does the map drift over about 50 m?
+- [ ] **Quick poster test on site** with the poster shown on a phone/tablet screen or a print held in the hand: check detection distance and angle, and glare from the corridor lights.
+- [ ] **Test print**: print one poster at 100% on A4 and check that it is 21.0 cm wide.
+
+### 7.3 After permission
+
+- [ ] Print all 6 at 100% on A4 (matte paper if possible, to avoid glare) and put them up at the agreed spots, centre 1.5 m above the floor.
+- [ ] Measure each real position (distance from a known corner, door or lift, and height) and the direction the wall faces.
+- [ ] Map team: put the measurements into the JSON `anchors` list, set `"confirmed": true`, press **Import Poster Anchors**, and commit.
+- [ ] Rebuild and run the full on-site test: scan a poster, navigate to a room, including a floor change (F10 ↔ F11) and walking past the other posters.
+
+### 7.4 Separate work
+
+- [ ] Real UI from the Figma design: build it in `Assets/App/` against README §9, then delete `Assets/DevTools/DeviceDebugPanel/`.
+- [ ] Backend / API integration.
 - [ ] iOS build once someone has access to a Mac.
+- [ ] Optional: OCR fallback (§3.3), only if posters are not allowed.
 
 ---
 
 ## 8. Notes for AI assistants working in this repo
 
-- `Assets/KMUTT_ARNav/` belongs to the map team. Do not edit, move or delete anything there without explicit permission, and that includes `KMUTT_SignLibrary`. App-side assets go in `Assets/App/`, dev-only tools in `Assets/DevTools/`.
+- `Assets/KMUTT_ARNav/` belongs to the map team. Do not edit, move or delete anything there without explicit permission. App-side assets go in `Assets/App/`, dev-only tools in `Assets/DevTools/`.
 - Use only `NavigationController` and `MapAligner`'s public API (README §9).
 - A Unity build reporting "Success" does **not** mean the image libraries were built. Check the log (§3.4).
+- Poster positions live in the JSON `anchors` list (map team). Change them there and re-import; do not hand-edit only the scene objects, or the next import will overwrite them.
 - Do not commit the build noise listed in §4.2, nor `Library/`, `Temp/`, `Logs/`, `UserSettings/` or `Builds/`. Teammates may have local-only changes in `Packages/manifest.json`, `Packages/packages-lock.json` and `ProjectSettings.asset` (for example `runInBackground` or Linux graphics APIs). Stage specific paths and hunks, never `git add .`.
 - Don't edit `SampleScene.unity` while someone else is editing it.

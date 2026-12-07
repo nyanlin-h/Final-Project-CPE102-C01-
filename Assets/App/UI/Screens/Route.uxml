@@ -1,0 +1,69 @@
+<!-- Figma: set_route_step_1 (216:1365, not calibrated yet) and set_route_step_2 (216:1202, calibrated + search).
+     RouteScreen.cs switches between them with the "step1" / "step2" classes on the root. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="route-root" class="screen screen--light">
+        <ui:VisualElement class="abs" style="left: 16px; top: 60px; width: 361px; height: 40px;">
+            <ui:Label text="Set Route" class="abs w700" style="left: 0; right: 0; top: 0; bottom: 0; font-size: 18px; letter-spacing: -0.35px; -unity-text-align: middle-center;" />
+            <ui:VisualElement name="route-back" class="abs row center tap" style="left: 0; top: 0; width: 40px; height: 40px;">
+                <ui:VisualElement class="i-icon-back-arrow" />
+            </ui:VisualElement>
+            <ui:VisualElement name="route-liftonly" class="abs row center lift-chip lift-chip--on tap" style="right: 0; top: 0; width: 99px; height: 40px;">
+                <ui:VisualElement class="i-icon-elevator-small" />
+                <ui:Label text="Lift Only" class="w600" style="font-size: 11px; margin-left: 5px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs row card" style="left: 20px; top: 110px; width: 353px; height: 138px; padding: 14px; align-items: flex-start;">
+            <ui:VisualElement class="i-route-connector" />
+            <ui:VisualElement class="col" style="width: 295px; margin-left: 10px;">
+                <!-- step 1 origin: waiting for a scan -->
+                <ui:VisualElement name="origin-pending" class="row route-field" style="background-color: #FFF7ED; border-width: 1.5px; border-color: #E84E0F; padding-left: 10px; padding-right: 7px;">
+                    <ui:Label name="origin-pending-label" text="Near CB4 / S2 • Scan poster for floor" class="grow w500 ellipsis" style="font-size: 11.1px;" />
+                    <ui:VisualElement name="origin-scan" class="row center grad tap" style="width: 64px; height: 30px; border-radius: 15px;">
+                        <ui:VisualElement class="i-icon-camera-scan" />
+                        <ui:Label text="Scan" class="w700 c-white" style="font-size: 10px; margin-left: 4px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <!-- step 2 origin: verified -->
+                <ui:VisualElement name="origin-verified" class="row route-field" style="background-color: #F0FDF4; border-width: 1px; border-color: #86EFAC; padding-left: 9px; padding-right: 12px;">
+                    <ui:Label text="✓" class="w700" style="font-size: 14px; color: #15803D; width: 19px;" />
+                    <ui:Label name="origin-verified-label" text="CB4 / S2 • Fl. 10 (Lift lobby)" class="grow w700 ellipsis" style="font-size: 11.5px;" />
+                    <ui:Label name="origin-rescan" text="Rescan" class="w600 tap" style="font-size: 10.5px; color: #15803D; margin-left: 8px;" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="dest-disabled" class="row route-field" style="background-color: #F8F9FA; border-width: 1px; border-color: #E5E7EB; padding-left: 10px; margin-top: 10px;">
+                    <ui:Label text="Choose destination (after scan)...." class="w400" style="font-size: 11.2px; color: #9CA3AF;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="dest-active" class="row route-field" style="background-color: #FFFFFF; border-width: 1.5px; border-color: #E84E0F; padding-left: 9.5px; padding-right: 12px; margin-top: 10px;">
+                    <ui:VisualElement class="grow" style="height: 100%; justify-content: center;">
+                        <ui:TextField name="dest-search" class="field" />
+                        <ui:Label name="dest-search-ph" text="Search room number or name" class="placeholder w500" style="font-size: 12px; color: #9CA3AF;" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="dest-clear" text="✕" class="w500 c-muted tap" style="font-size: 13px; margin-left: 8px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- step 1 -->
+        <ui:VisualElement name="step1-help" class="abs card" style="left: 20px; top: 264px; width: 353px; height: 116px;">
+            <ui:VisualElement class="abs row center" style="left: 16px; top: 20px; width: 44px; height: 44px; border-radius: 13px; background-color: #FFF7ED;">
+                <ui:VisualElement class="i-icon-ar-location-scan" />
+            </ui:VisualElement>
+            <ui:Label text="Indoor GPS cannot detect floor levels. Scan a KMUTT calibration poster (lift lobby or corridor) first." class="abs work wrap" style="left: 76px; top: 20px; width: 261px; font-size: 13px; color: #5F596D; -unity-text-align: upper-left;" />
+        </ui:VisualElement>
+
+        <!-- step 2 -->
+        <ui:VisualElement name="step2-filters" class="abs row" style="left: 20px; top: 264px; width: 353px; height: 32px;">
+            <ui:VisualElement name="filter-recent" class="chip chip--on tap" style="width: 76px;"><ui:Label text="Recent" /></ui:VisualElement>
+            <ui:VisualElement name="filter-popular" class="chip tap" style="width: 157px; margin-left: 8px;"><ui:Label text="Popular on Campus" /></ui:VisualElement>
+            <ui:VisualElement name="filter-saved" class="chip tap" style="width: 72px; margin-left: 8px;"><ui:Label text="Saved" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:ScrollView name="step2-list" class="abs" style="left: 20px; top: 309px; width: 353px; bottom: 96px;" />
+        <ui:Label name="step2-empty" text="" class="abs w500 c-muted wrap hidden" style="left: 40px; right: 40px; top: 330px; font-size: 12px; -unity-text-align: middle-center;" />
+
+        <ui:VisualElement name="route-mappicker" class="abs row center tap map-picker">
+            <ui:VisualElement class="i-icon-map-pin" />
+            <ui:Label text="Choose on Campus Map" class="w600" style="font-size: 12px; margin-left: 8px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

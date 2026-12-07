@@ -1,0 +1,70 @@
+<!-- Figma: unified_route_room_preview (216:1419).
+     The isometric cutaway at the top is the designer's example illustration (static image).
+     Room facts that need the backend (access, occupancy, facilities, schedule) are hidden until IRoomInfoSource provides them. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="preview-root" class="screen screen--light">
+        <ui:VisualElement class="abs i-route-preview-illustration" style="left: 0; top: 0; background-color: #F5F6F5;" />
+
+        <ui:VisualElement class="abs" style="left: 16px; top: 60px; width: 361px; height: 40px;">
+            <ui:VisualElement name="preview-back" class="abs circle-btn tap" style="left: 0; top: 0;">
+                <ui:VisualElement class="i-icon-back-round" />
+            </ui:VisualElement>
+            <ui:VisualElement class="abs row" style="right: 0; top: 0; height: 40px; padding: 4px; border-radius: 20px; background-color: #FFFFFF;">
+                <ui:VisualElement name="floor-a" class="floor-pill floor-pill--on"><ui:Label name="floor-a-label" text="Fl. 11" /></ui:VisualElement>
+                <ui:VisualElement name="floor-b" class="floor-pill" style="margin-left: 2px;"><ui:Label name="floor-b-label" text="Fl. 10" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs" style="left: 0; right: 0; top: 358px; bottom: 0; background-color: #FFFFFF; border-top-left-radius: 32px; border-top-right-radius: 32px;">
+            <ui:VisualElement class="abs col" style="left: 20px; top: 32px; width: 353px; bottom: 96px;">
+                <ui:VisualElement class="row" style="height: 28px; justify-content: space-between;">
+                    <ui:VisualElement class="row center" style="width: 164px; height: 28px; border-radius: 14px; background-color: #F0ECF8;">
+                        <ui:Label name="preview-location" text="CB4 / S2 • Floor 11" class="w600" style="font-size: 10.5px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="preview-access" class="row center" style="width: 158px; height: 28px; border-radius: 14px; background-color: #FFF2DE;">
+                        <ui:Label name="preview-access-label" text="Student ID Required" class="w600" style="font-size: 10.5px; color: #5B3B62;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="preview-title" text="Room 1114 — Classroom" class="w700 ellipsis" style="font-size: 20px; height: 27px; margin-top: 18px;" />
+                <ui:Label name="preview-subtitle" text="Computer Engineering Dept." class="work c-muted ellipsis" style="font-size: 13px; margin-top: 18px;" />
+
+                <ui:VisualElement class="row" style="height: 32px; margin-top: 15px;">
+                    <ui:Label name="preview-minutes" text="2 min" class="w700" style="font-size: 20px;" />
+                    <ui:VisualElement class="row center" style="height: 26px; padding: 0 14px; border-radius: 13px; background-color: #FFF1E7; margin-left: 10px;">
+                        <ui:Label name="preview-distance" text="63 m • Indoor + Lift" class="w600" style="font-size: 10px; color: #B83B08;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="preview-occupancy" class="row center" style="height: 26px; padding: 0 14px; border-radius: 13px; background-color: #EAF8EF; margin-left: 10px;">
+                        <ui:Label name="preview-occupancy-label" text="Quiet • 25% Full" class="w600" style="font-size: 10px; color: #187447;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="preview-facilities" class="row" style="height: 56px; margin-top: 10px;" />
+
+                <ui:VisualElement name="preview-schedule" class="row" style="height: 62px; margin-top: 10px; padding: 0 12px; border-radius: 14px; background-color: #F0FDF4;">
+                    <ui:VisualElement class="i-status-dot-green" />
+                    <ui:VisualElement class="grow col" style="margin-left: 8px;">
+                        <ui:Label name="schedule-now" text="Free Now until 16:00" class="w700" style="font-size: 12px; height: 16px;" />
+                        <ui:Label name="schedule-next" text="Next: Senior Project Briefing at 16:00" class="work" style="font-size: 9px; color: #527561; letter-spacing: -0.18px; margin-top: 4px;" />
+                    </ui:VisualElement>
+                    <ui:Label text="Full Schedule ›" class="w600" style="font-size: 9.5px; color: #17824C;" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="row" style="height: 44px; margin-top: 10px; padding: 0 12px; border-radius: 14px; background-color: #F8F9FA;">
+                    <ui:VisualElement class="row center" style="width: 18px; height: 18px;"><ui:VisualElement class="i-icon-lift-access" /></ui:VisualElement>
+                    <ui:Label text="Step-Free Route (Use Lift Only)" class="grow w500" style="font-size: 11px; margin-left: 8px;" />
+                    <ui:VisualElement name="preview-stepfree" class="switch switch--on tap"><ui:VisualElement class="switch__thumb" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="abs row" style="left: 16px; right: 16px; bottom: 24px; height: 56px;">
+                <ui:VisualElement name="preview-2d" class="row center tap" style="width: 120px; height: 56px; border-radius: 18px; background-color: #FFFFFF; border-width: 1px; border-color: #E4E0EB;">
+                    <ui:Label text="2D Floor Plan" class="w700" style="font-size: 12px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="preview-start" class="grow row center grad tap" style="height: 56px; border-radius: 18px; margin-left: 14px; padding: 0 8px;">
+                    <ui:VisualElement class="i-icon-ar-camera" />
+                    <ui:Label name="preview-start-label" text="Start AR Nav (63 m)" class="w700 c-white" style="font-size: 12px; margin-left: 7px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

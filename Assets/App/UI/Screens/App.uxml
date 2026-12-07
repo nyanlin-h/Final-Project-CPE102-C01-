@@ -1,0 +1,49 @@
+<!-- Root of the KMUTT Navigator UI (UI Toolkit). AppUI.cs shows one screen at a time. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="Welcome" src="Welcome.uxml" />
+    <ui:Template name="Hub" src="Hub.uxml" />
+    <ui:Template name="Explore" src="Explore.uxml" />
+    <ui:Template name="Account" src="Account.uxml" />
+    <ui:Template name="Route" src="Route.uxml" />
+    <ui:Template name="Preview" src="Preview.uxml" />
+    <ui:Template name="Localize" src="Localize.uxml" />
+    <ui:Template name="ArNav" src="ArNav.uxml" />
+    <Style src="../Styles/Theme.uss" />
+    <Style src="../Styles/Icons.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="app" class="app" picking-mode="Ignore">
+        <ui:Instance template="ArNav" name="arnav" class="screen" picking-mode="Ignore" />
+        <ui:Instance template="Localize" name="localize" class="screen" picking-mode="Ignore" />
+        <ui:Instance template="Hub" name="hub" class="screen" />
+        <ui:Instance template="Explore" name="explore" class="screen" />
+        <ui:Instance template="Account" name="account" class="screen" />
+        <ui:Instance template="Route" name="route" class="screen" />
+        <ui:Instance template="Preview" name="preview" class="screen" />
+        <ui:Instance template="Welcome" name="welcome" class="screen" />
+
+        <ui:VisualElement name="dock" class="dock">
+            <ui:VisualElement name="tab-explore" class="dock__tab tap">
+                <ui:VisualElement name="tab-explore-icon" class="dock__icon i-tab-explore" />
+                <ui:Label text="Explore" class="dock__label" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tab-hub" class="dock__tab tap">
+                <ui:VisualElement name="tab-hub-icon" class="dock__icon i-tab-hub" />
+                <ui:Label text="Hub" class="dock__label" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tab-ar" class="dock__tab tap">
+                <ui:VisualElement class="dock__ar grad"><ui:VisualElement class="i-tab-ar" /></ui:VisualElement>
+                <ui:Label text="AR Nav" class="dock__label" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tab-account" class="dock__tab tap">
+                <ui:VisualElement name="tab-account-icon" class="dock__icon i-tab-account" />
+                <ui:Label text="Account" class="dock__label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="toast" class="toast" picking-mode="Ignore">
+            <ui:VisualElement class="toast__body" picking-mode="Ignore">
+                <ui:Label name="toast-text" text="" class="toast__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

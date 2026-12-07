@@ -1,0 +1,33 @@
+<svg width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="78" height="78" fill="#F5F5F5"/>
+<g id="campus_hub">
+<rect width="393" height="852" transform="translate(-281 -185)" fill="#F8F9FA"/>
+<g id="Featured Open House">
+<rect x="-261" y="-34" width="353" height="138" rx="24" fill="url(#paint0_linear_216_574)"/>
+<g id="Featured paper-plane graphic">
+<g id="Folded paper-plane &#226;&#128;&#162; warm white">
+<g id="Frame">
+<g id="floating-shadow">
+<path id="Vector" d="M40 69C47.732 69 54 67.6569 54 66C54 64.3431 47.732 63 40 63C32.268 63 26 64.3431 26 66C26 67.6569 32.268 69 40 69Z" fill="url(#paint1_radial_216_574)"/>
+</g>
+<g id="folded-plane">
+<path id="Vector_2" d="M66 12L27 52L31 39L66 12Z" fill="#FFC18C"/>
+<path id="Vector_3" d="M12 31L66 12L31 39L12 31Z" fill="#FFF9F1"/>
+<path id="Vector_4" d="M66 12L46 62L31 39L66 12Z" fill="#FFE2C4"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_216_574" x1="-285.876" y1="21.1074" x2="59.1193" y2="176.84" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E84E0F"/>
+<stop offset="1" stop-color="#F59E2D"/>
+</linearGradient>
+<radialGradient id="paint1_radial_216_574" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 66) scale(14 3)">
+<stop stop-color="#733A19" stop-opacity="0.16"/>
+<stop offset="1" stop-color="#733A19" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,38 @@
+<!-- Figma: campus_hub (216:1085). Event cards are built from SampleCampusData in HubScreen.cs. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="hub-root" class="screen screen--light">
+        <ui:VisualElement class="abs col" style="left: 16px; top: 60px; width: 361px;">
+            <ui:VisualElement class="row" style="height: 29px; justify-content: space-between;">
+                <ui:Label text="Campus Hub" class="w700" style="font-size: 23px; letter-spacing: -0.65px;" />
+                <ui:VisualElement name="hub-filter" class="row center tap" style="width: 30px; height: 29px; border-radius: 14.5px; background-color: #FFFFFF;">
+                    <ui:VisualElement class="i-icon-filter" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row" style="height: 40px; margin-top: 10px; border-radius: 16px; background-color: #F3F4F6; padding-left: 13px; padding-right: 13px;">
+                <ui:VisualElement class="i-icon-search" />
+                <ui:VisualElement class="grow" style="margin-left: 9px; height: 100%; justify-content: center;">
+                    <ui:TextField name="hub-search" class="field" />
+                    <ui:Label name="hub-search-ph" text="Search events, study spaces, or perks..." class="placeholder w400" style="font-size: 11.5px; color: #797583;" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="hub-featured" class="abs col grad tap" style="left: 20px; top: 151px; width: 353px; height: 138px; border-radius: 24px; padding: 14px 16px; overflow: hidden;">
+            <ui:VisualElement class="row center" style="width: 112px; height: 18px; border-radius: 9px; background-color: #FFFFFF;">
+                <ui:Label text="HAPPENING TODAY" class="w700" style="font-size: 8.5px; color: #C3420C; letter-spacing: 0.35px;" />
+            </ui:VisualElement>
+            <ui:Label text="KMUTT Open House 2026:&#10;Workshops &amp; Lab Tours" class="w700 c-white wrap" style="font-size: 17.5px; letter-spacing: -0.35px; width: 236px; margin-top: 8px; -unity-text-align: upper-left;" />
+            <ui:VisualElement name="hub-explore-events" class="row center tap" style="width: 124px; height: 27px; border-radius: 13.5px; background-color: #FFFFFF; margin-top: 8px;">
+                <ui:Label text="Explore Events →" class="w600" style="font-size: 10.5px; color: #C3420C;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="abs" style="left: 261px; top: 34px; width: 78px; height: 78px;" picking-mode="Ignore">
+                <ui:VisualElement class="abs i-plane-shadow" style="left: 25px; top: 64px;" />
+                <ui:VisualElement class="abs i-plane" style="left: 12px; top: 8px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="hub-filters" mode="Horizontal" class="abs" style="left: 20px; top: 301px; width: 353px; height: 30px;" />
+
+        <ui:ScrollView name="hub-events" mode="Vertical" class="abs" style="left: 20px; top: 343px; width: 353px; bottom: 99px;" />
+    </ui:VisualElement>
+</ui:UXML>

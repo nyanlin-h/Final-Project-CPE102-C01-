@@ -1,0 +1,97 @@
+<!-- Figma: active_indoor_ar (216:1646), ar_elevator_transition (216:1759), ar_destination_reached (216:1822).
+     One HUD with three modes, set by ArNavScreen.cs as root classes: mode-nav, mode-lift, mode-arrived.
+     Transparent: the live AR camera image and the 3D path are behind it. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="arnav-root" class="screen mode-nav" picking-mode="Ignore">
+        <ui:VisualElement class="abs i-grad-fade-down only-nav" style="left: 0; right: 0; top: 0; height: 190px; -unity-background-image-tint-color: rgba(35, 25, 66, 0.3);" picking-mode="Ignore" />
+
+        <!-- header -->
+        <ui:VisualElement class="abs glass" style="left: 16px; top: 60px; width: 361px; height: 64px; border-radius: 32px;">
+            <ui:VisualElement name="arnav-back" class="abs circle-btn tap" style="left: 11px; top: 11px;">
+                <ui:Label name="arnav-back-glyph" text="←" class="w500" style="font-size: 22px; -unity-text-align: middle-center;" />
+            </ui:VisualElement>
+            <ui:Label text="heading to" class="abs w500 c-muted not-arrived" style="left: 61px; top: 11px; font-size: 11px; height: 15px;" />
+            <ui:Label name="arnav-title" text="Room 1114 • Classroom" class="abs w700 ellipsis not-arrived" style="left: 61px; top: 28px; width: 232px; font-size: 15px; height: 20px;" />
+            <ui:Label text="&lt;color=#187447&gt;✓&lt;/color&gt; Arrived at Destination" enable-rich-text="true" class="abs w700 only-arrived" style="left: 52px; right: 52px; top: 0; bottom: 0; font-size: 15px; -unity-text-align: middle-center;" />
+            <ui:VisualElement class="abs row center grad" style="left: 304px; top: 11px; width: 44px; height: 40px; border-radius: 20px;">
+                <ui:Label name="arnav-floor" text="F11" class="w700 c-white" style="font-size: 13px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- instruction ("quest") pill -->
+        <ui:VisualElement class="abs row glass only-nav" style="left: 28px; top: 136px; width: 337px; height: 38px; border-radius: 19px; padding-left: 12px; padding-right: 14px;">
+            <ui:Label text="✦" class="w500 c-orange" style="font-size: 18px;" />
+            <ui:Label name="arnav-instruction" text="Follow the star trail" class="grow work ellipsis" style="font-size: 13px; margin-left: 7px;" />
+        </ui:VisualElement>
+
+        <!-- destination tag -->
+        <ui:VisualElement class="abs row only-nav" style="left: 16px; right: 16px; top: 268px; justify-content: flex-end;" picking-mode="Ignore">
+            <ui:VisualElement class="row glass" style="height: 40px; border-radius: 20px; padding-left: 12px; padding-right: 16px; max-width: 285px;">
+                <ui:Label text="✦" class="w500 c-orange" style="font-size: 17px;" />
+                <ui:Label name="arnav-tag" text="1114 • Classroom (18 m)" class="w600 ellipsis" style="font-size: 12px; margin-left: 7px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- status pills -->
+        <ui:VisualElement name="arnav-pills" class="abs row" style="left: 16px; right: 16px; height: 32px; justify-content: space-between;" picking-mode="Ignore">
+            <ui:VisualElement name="pill-via" class="row glass" style="height: 32px; border-radius: 16px; padding-left: 11px; padding-right: 14px;">
+                <ui:Label text="✦" class="w500 c-orange" style="font-size: 18px;" />
+                <ui:Label name="pill-via-label" text="via Lift E" class="w500" style="font-size: 12px; margin-left: 5px;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row glass" style="height: 32px; border-radius: 16px; padding-left: 12px; padding-right: 16px; margin-left: auto;">
+                <ui:VisualElement name="pill-tracking-dot" class="i-tracking-dot-green" />
+                <ui:Label name="pill-tracking-label" text="tracking stable" class="w500" style="font-size: 12px; margin-left: 8px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- lift card -->
+        <ui:VisualElement class="abs col glass only-lift" style="left: 16px; right: 16px; bottom: 172px; height: 192px; border-radius: 24px; padding: 18px 15px 23px 15px; justify-content: space-between;">
+            <ui:VisualElement class="row">
+                <ui:VisualElement class="row center grad" style="width: 38px; height: 38px; border-radius: 13px;">
+                    <ui:VisualElement class="i-icon-elevator" />
+                </ui:VisualElement>
+                <ui:Label name="lift-title" text="Reached Lift E (Floor 10)" class="grow w700 ellipsis" style="font-size: 18px; margin-left: 11px;" />
+            </ui:VisualElement>
+            <ui:Label name="lift-body" text="Take lift to Floor 11, then scan the Floor 11 poster to continue." class="work wrap" style="font-size: 13px; color: #6D6879; -unity-text-align: upper-left;" />
+            <ui:VisualElement name="lift-scan" class="btn-primary tap" style="width: 100%;">
+                <ui:Label name="lift-scan-label" text="Scan Floor 11 Poster →" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- progress bar -->
+        <ui:VisualElement class="abs glass not-arrived" style="left: 16px; right: 16px; bottom: 16px; height: 104px; border-radius: 24px;">
+            <ui:VisualElement class="abs row" style="left: 17px; top: 15px; height: 28px; align-items: flex-end;">
+                <ui:Label name="arnav-left" text="18 m left" class="w700" style="font-size: 18px;" />
+                <ui:Label name="arnav-eta" text=" • ~25 s" class="w400 c-muted" style="font-size: 14px; margin-bottom: 1px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="arnav-end" class="abs row center grad tap" style="left: 300px; top: 11px; width: 44px; height: 44px; border-radius: 22px;">
+                <ui:Label text="end" class="w700 c-white" style="font-size: 13px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="stepper" class="abs" style="left: 17px; top: 67px; width: 325px; height: 25px;">
+                <ui:VisualElement class="abs" style="left: 8px; top: 3px; width: 291px; height: 2px; border-radius: 1px; background-color: #E1DAD6;" />
+                <ui:VisualElement name="stepper-done" class="abs grad" style="left: 8px; top: 3px; width: 0; height: 2px; border-radius: 1px;" />
+                <ui:VisualElement name="stepper-marks" class="abs" style="left: 0; top: 0; right: 0; bottom: 0;" />
+                <ui:Label name="stepper-star" text="✦" class="abs w500 c-orange" style="left: 3px; top: -7px; font-size: 18px; height: 20px; text-shadow: 0 0 6px rgba(232, 78, 15, 0.45);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- arrival card -->
+        <ui:VisualElement class="abs col glass only-arrived" style="left: 16px; right: 16px; bottom: 16px; height: 202px; border-radius: 24px; padding: 22px 15px 23px 15px; justify-content: space-between;">
+            <ui:VisualElement class="row">
+                <ui:VisualElement class="row center grad" style="width: 42px; height: 42px; border-radius: 14px;">
+                    <ui:VisualElement class="i-icon-destination-target" />
+                </ui:VisualElement>
+                <ui:VisualElement class="grow col" style="margin-left: 12px;">
+                    <ui:Label name="arrived-title" text="Room 1114 — Classroom" class="w700 ellipsis" style="font-size: 16px; height: 21px;" />
+                    <ui:Label name="arrived-context" text="CB4 / S2 • Floor 11" class="work" style="font-size: 13px; color: #6D6879; margin-top: 4px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row center" style="width: 156px; height: 30px; border-radius: 15px; background-color: #EAF8EF;">
+                <ui:Label text="✓ You have arrived" class="w600" style="font-size: 12px; color: #187447;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="arrived-finish" class="btn-primary tap" style="width: 100%;">
+                <ui:Label text="Finish Navigation" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

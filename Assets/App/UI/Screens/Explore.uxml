@@ -1,0 +1,69 @@
+<!-- Figma: explore_map_home (216:2069). The campus map is the designer's example image; pins sit on fixed spots of that image. -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="explore-root" class="screen screen--light">
+        <ui:VisualElement class="abs i-photo-campus-map cover" style="left: 0; top: 0; width: 393px; height: 665px;" />
+
+        <ui:VisualElement class="abs" style="left: 0; top: 0; width: 393px; height: 610px;" picking-mode="Ignore">
+            <ui:VisualElement class="abs col" style="left: 236px; top: 230px; align-items: center;" picking-mode="Ignore">
+                <ui:VisualElement class="row pin-label">
+                    <ui:VisualElement class="i-dot-orange" />
+                    <ui:Label text="LX • Active" class="w700" style="font-size: 11px; margin-left: 6px;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 1.5px; height: 17px; background-color: rgba(232, 78, 15, 0.65);" />
+                <ui:VisualElement class="i-pin-anchor-orange" style="margin: -4px -5px -6px -5px;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="abs col" style="left: 39px; top: 437px; align-items: center;" picking-mode="Ignore">
+                <ui:VisualElement class="row pin-label">
+                    <ui:VisualElement class="i-dot-green" />
+                    <ui:Label text="Library • Quiet" class="w700" style="font-size: 11px; margin-left: 6px;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 1.5px; height: 17px; background-color: rgba(64, 138, 101, 0.65);" />
+                <ui:VisualElement class="i-pin-anchor-green" style="margin: -4px -5px -6px -5px;" />
+            </ui:VisualElement>
+            <ui:Label text="CB4 / S2" class="abs w600 map-label" style="left: 49px; top: 294px;" />
+            <ui:Label text="Learning Garden" class="abs w600 map-label" style="left: 230px; top: 373px;" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="explore-search" class="abs row tap" style="left: 16px; top: 60px; width: 361px; height: 54px; border-radius: 27px; background-color: #FFFFFF; padding-left: 16px; padding-right: 8px;">
+            <ui:VisualElement class="row center" style="width: 19px; height: 19px;">
+                <ui:VisualElement class="i-icon-search-round" />
+            </ui:VisualElement>
+            <ui:Label text="Search room, building, or booth..." class="grow w400 c-muted" style="font-size: 12px; margin-left: 10px;" />
+            <ui:VisualElement name="explore-scan" class="row center tap" style="width: 38px; height: 38px; border-radius: 19px; background-color: #FFF0E5;">
+                <ui:VisualElement class="i-icon-camera-scan-orange" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:ScrollView name="explore-filters" mode="Horizontal" class="abs" style="left: 16px; top: 126px; width: 361px; height: 32px;" />
+        <ui:VisualElement class="abs col" style="left: 0; right: 0; bottom: 0; height: 224px; background-color: #FFFFFF; border-top-left-radius: 32px; border-top-right-radius: 32px; padding: 32px 16px 100px 16px;">
+            <ui:VisualElement class="row" style="height: 22px;">
+                <ui:Label text="Quick Destinations" class="grow w700" style="font-size: 16px;" />
+                <ui:VisualElement class="row" style="background-color: #F8F9FA; border-radius: 11px; padding: 5px 8px;">
+                    <ui:Label text="Outdoor GPS Ready" class="w600 c-muted" style="font-size: 9px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row" style="height: 58px; margin-top: 12px;">
+                <ui:VisualElement name="quick-lx" class="quick-card grow tap">
+                    <ui:VisualElement class="row" style="height: 16px;">
+                        <ui:VisualElement class="row center" style="width: 16px; height: 16px;"><ui:VisualElement class="i-icon-building-dest" /></ui:VisualElement>
+                        <ui:Label text="LX Building" class="grow w700" style="font-size: 12px; margin-left: 6px;" />
+                        <ui:Label text="›" class="w400" style="font-size: 20px; color: #9B96A5;" />
+                    </ui:VisualElement>
+                    <ui:Label text="120 m • Exhibition &amp; Study" class="w500 c-muted" style="font-size: 9.5px; margin-top: 5px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="quick-library" class="quick-card tap" style="width: 175.5px; margin-left: 10px;">
+                    <ui:VisualElement class="row" style="height: 16px;">
+                        <ui:VisualElement class="row center" style="width: 16px; height: 16px;"><ui:VisualElement class="i-icon-building-dest" /></ui:VisualElement>
+                        <ui:Label text="Central Library" class="grow w700" style="font-size: 12px; margin-left: 6px;" />
+                        <ui:Label text="›" class="w400" style="font-size: 20px; color: #9B96A5;" />
+                    </ui:VisualElement>
+                    <ui:Label text="180 m • Quiet Zone" class="w500 c-muted" style="font-size: 9.5px; margin-top: 5px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="explore-banner" class="abs row center grad tap" style="left: 16px; right: 16px; bottom: 206px; height: 36px; border-radius: 18px; border-width: 3px; border-color: #FFFFFF;">
+            <ui:Label text="✦ Happening Today: KMUTT Open House 2026 →" class="w700 c-white" style="font-size: 11.5px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

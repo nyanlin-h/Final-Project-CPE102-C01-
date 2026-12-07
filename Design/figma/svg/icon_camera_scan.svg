@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Camera scan" clip-path="url(#clip0_0_18)">
+<path id="Vector" d="M4.66667 1.75H1.75V4.66667M9.33333 1.75H12.25V4.66667M12.25 9.33333V12.25H9.33333M4.66667 12.25H1.75V9.33333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M4.08333 5.25H5.83333L6.41667 4.08333H7.58333L8.16667 5.25H9.91667V9.91667H4.08333V5.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M8.16667 7.58333C8.16667 8.22767 7.64433 8.75 7 8.75C6.35567 8.75 5.83333 8.22767 5.83333 7.58333C5.83333 6.939 6.35567 6.41667 7 6.41667C7.64433 6.41667 8.16667 6.939 8.16667 7.58333Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_18">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

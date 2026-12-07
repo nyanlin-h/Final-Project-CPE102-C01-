@@ -1,0 +1,67 @@
+<!-- Figma: account_campus_pass (216:1919). The pass is the designer's SAMPLE card (no real student data). -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="account-root" class="screen screen--light">
+        <ui:VisualElement class="abs row" style="left: 16px; top: 60px; width: 361px; height: 34px;">
+            <ui:Label text="Account" class="grow w700" style="font-size: 26px;" />
+            <ui:VisualElement name="account-settings" class="row center tap" style="width: 23px; height: 23px;">
+                <ui:VisualElement class="i-icon-settings" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs col grad" style="left: 20px; top: 110px; width: 353px; height: 180px; border-radius: 24px; padding: 18px 20px; overflow: hidden;">
+            <ui:VisualElement class="abs i-pass-wave5" style="left: 150px; top: -178px;" />
+            <ui:VisualElement class="abs i-pass-wave4" style="left: 173px; top: -155px;" />
+            <ui:VisualElement class="abs i-pass-wave3" style="left: 196px; top: -132px;" />
+            <ui:VisualElement class="abs i-pass-wave2" style="left: 219px; top: -109px;" />
+            <ui:VisualElement class="abs i-pass-wave1" style="left: 242px; top: -86px;" />
+            <ui:VisualElement class="row" style="align-items: flex-start;">
+                <ui:VisualElement class="grow col">
+                    <ui:VisualElement class="row" style="align-self: flex-start; background-color: #FFFFFF; border-radius: 9px; padding: 4px 9px;">
+                        <ui:Label name="pass-tag" text="VERIFIED STUDENT" class="w700" style="font-size: 9px; color: #612643;" />
+                    </ui:VisualElement>
+                    <ui:Label text="KMUTT CAMPUS PASS · SAMPLE" class="w600 c-white" style="font-size: 9px; letter-spacing: 1px; opacity: 0.65; margin-top: 9px;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="i-pass-qr-sample" style="margin-left: 10px;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="col" style="margin-top: 13px;">
+                <ui:Label name="pass-name" text="John CPE" class="w700 c-white" style="font-size: 23px; height: 31px;" />
+                <ui:Label name="pass-id" text="65070501042 • Computer Engineering" class="w500 c-white" style="font-size: 10.5px; margin-top: 3px;" />
+                <ui:VisualElement class="row" style="margin-top: 3px;">
+                    <ui:VisualElement class="i-dot-white" />
+                    <ui:Label name="pass-access" text="Lab &amp; Library Access Active" class="w500 c-white" style="font-size: 10px; margin-left: 6px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="abs i-pass-kmutt-pixel-emblem" style="left: 275px; top: 110px;" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs col card" style="left: 20px; top: 308px; width: 353px; padding: 16px;">
+            <ui:VisualElement class="row">
+                <ui:Label name="saved-title" text="Saved Rooms (3)" class="grow w700" style="font-size: 15px; height: 20px;" />
+                <ui:Label name="saved-edit" text="Edit" class="w600 c-orange tap" style="font-size: 12px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="saved-list" class="col" style="margin-top: 5px;" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs col card" style="left: 20px; top: 552px; width: 353px; padding: 16px;">
+            <ui:Label text="Navigation &amp; accessibility" class="w700" style="font-size: 14px; height: 19px;" />
+            <ui:VisualElement class="row" style="height: 32px; margin-top: 10px;">
+                <ui:VisualElement class="row center" style="width: 19px; height: 19px;"><ui:VisualElement class="i-icon-stepfree" /></ui:VisualElement>
+                <ui:Label text="Default to Step-Free (Lift Only)" class="grow w500" style="font-size: 11.5px; margin-left: 9px;" />
+                <ui:VisualElement name="toggle-stepfree" class="switch switch--small switch--on tap"><ui:VisualElement class="switch__thumb" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row" style="height: 32px; margin-top: 10px;">
+                <ui:VisualElement class="row center" style="width: 19px; height: 19px;"><ui:VisualElement class="i-icon-star-trail" /></ui:VisualElement>
+                <ui:Label text="Genshin-Style Star Trail AR" class="grow w500" style="font-size: 11.5px; margin-left: 9px;" />
+                <ui:VisualElement name="toggle-startrail" class="switch switch--small switch--on tap"><ui:VisualElement class="switch__thumb" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="row" style="height: 32px; margin-top: 10px;">
+                <ui:VisualElement class="row center" style="width: 19px; height: 19px;"><ui:VisualElement class="i-icon-role" /></ui:VisualElement>
+                <ui:Label text="Preview Role Mode" class="grow w500" style="font-size: 11.5px; margin-left: 9px;" />
+                <ui:VisualElement name="role-selector" class="row tap" style="background-color: #F8F9FA; border-radius: 11px; padding: 5px 9px;">
+                    <ui:Label name="role-label" text="Student" class="w600" style="font-size: 10.5px;" />
+                    <ui:VisualElement class="row center" style="width: 12px; height: 12px; margin-left: 5px;"><ui:VisualElement class="i-icon-chevron-down" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

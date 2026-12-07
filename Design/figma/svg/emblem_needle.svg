@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="9.43798" height="17.1723" viewBox="0 0 9.43798 17.1723" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="compass-needle">
+<path id="Vector" d="M8.68899 0.216126C8.90899 -0.193874 9.51899 0.0261255 9.42899 0.486126L7.51899 10.6861L1.91899 6.48613L8.68899 0.216126Z" fill="url(#paint0_linear_0_20)"/>
+<path id="Vector_2" d="M1.91899 6.48613L7.51899 10.6861L0.748992 16.9561C0.528992 17.3661 -0.0810076 17.1461 0.00899237 16.6861L1.91899 6.48613Z" fill="#E84E0F"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_20" x1="-8.281" y1="25.5861" x2="16.719" y2="-4.41387" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E84E0F"/>
+<stop offset="1" stop-color="#F59E2D"/>
+</linearGradient>
+</defs>
+</svg>

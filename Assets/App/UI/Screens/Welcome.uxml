@@ -1,0 +1,45 @@
+<!-- Figma: welcome_role_selection (216:1862) -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="welcome-root" class="screen screen--light">
+        <ui:VisualElement class="abs i-photo-campus-morning cover" style="left: 16px; top: 46px; width: 361px; height: 215px; border-radius: 24px;" />
+        <ui:VisualElement class="abs i-app-emblem" style="left: 174.5px; top: 270px;" />
+
+        <ui:VisualElement class="abs col" style="left: 24px; top: 323px; width: 345px; align-items: center;">
+            <ui:Label text="KMUTT Navigator" class="w700" style="font-size: 26px; height: 36px;" />
+            <ui:Label text="Indoor &amp; Outdoor AR Campus Wayfinding" class="w400 c-muted" style="font-size: 11.5px; height: 16px; margin-top: 3px;" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs col" style="left: 24px; top: 414px; width: 345px;">
+            <ui:Label text="Choose how to explore" class="w600" style="font-size: 14px; height: 20px;" />
+
+            <ui:VisualElement name="role-student" class="role-card role-card--on tap" style="margin-top: 14px;">
+                <ui:VisualElement class="role-card__badge grad">
+                    <ui:VisualElement class="i-icon-grad-cap" />
+                </ui:VisualElement>
+                <ui:VisualElement class="grow col" style="margin-left: 12px;">
+                    <ui:Label text="KMUTT Student &amp; Staff" class="w700" style="font-size: 14px; height: 20px;" />
+                    <ui:Label text="Sign in with KMUTT Account for lab access &amp; perks" class="w400 c-muted wrap" style="font-size: 11px; margin-top: 5px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="chevron-student" class="i-icon-chevron-orange" style="margin-left: 12px;" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="role-guest" class="role-card tap" style="margin-top: 14px;">
+                <ui:VisualElement class="role-card__badge" style="background-color: #231942;">
+                    <ui:VisualElement class="i-icon-visitor-pass" />
+                </ui:VisualElement>
+                <ui:VisualElement class="grow col" style="margin-left: 12px;">
+                    <ui:Label text="Visitor &amp; TCAS Guest" class="w700" style="font-size: 14px; height: 20px;" />
+                    <ui:Label text="Instant access to campus map, events &amp; public zones" class="w400 c-muted wrap" style="font-size: 11px; margin-top: 5px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="chevron-guest" class="i-icon-chevron-grey" style="margin-left: 12px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="abs col" style="left: 16px; right: 16px; bottom: 24px; align-items: center;">
+            <ui:Label name="guest-link" text="Explore as Guest without Sign-In" class="w600 tap" style="font-size: 12px; height: 17px; margin-bottom: 18px;" />
+            <ui:VisualElement name="continue" class="btn-primary tap" style="width: 100%; height: 54px; border-radius: 18px;">
+                <ui:Label name="continue-label" text="Continue with KMUTT SSO" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

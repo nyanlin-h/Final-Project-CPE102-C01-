@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Pulsing calibration dot" cx="3" cy="3" r="3" fill="url(#paint0_linear_0_23)"/>
+<defs>
+<linearGradient id="paint0_linear_0_23" x1="-0.422819" y1="2.39597" x2="6.42282" y2="3.60403" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E84E0F"/>
+<stop offset="1" stop-color="#F59E2D"/>
+</linearGradient>
+</defs>
+</svg>

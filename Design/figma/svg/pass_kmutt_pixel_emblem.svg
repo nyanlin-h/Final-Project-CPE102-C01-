@@ -1,0 +1,48 @@
+<svg width="58" height="44" viewBox="0 0 58 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="58" height="44" fill="#F5F5F5"/>
+<g id="account_campus_pass">
+<rect width="393" height="852" transform="translate(-295 -220)" fill="#F8F9FA"/>
+<g id="KMUTT Orange Campus Pass &#226;&#128;&#162; Sample" filter="url(#filter0_d_216_574)">
+<rect x="-275" y="-110" width="353" height="180" rx="24" fill="url(#paint0_linear_216_574)"/>
+<g id="White pixel-dot KMUTT emblem">
+<g id="Illustrative white pixel-dot KMUTT sample emblem">
+<g id="Frame">
+<g id="pixel-academic-spark">
+<path id="Vector" d="M28 3H30V5H28V3ZM19 6H21V8H19V6ZM28 6H30V8H28V6ZM37 6H39V8H37V6ZM13 9H15V11H13V9ZM22 9H24V11H22V9ZM28 9H30V11H28V9ZM34 9H36V11H34V9ZM43 9H45V11H43V9ZM16 12H18V14H16V12ZM22 12H24V14H22V12ZM28 12H30V14H28V12ZM34 12H36V14H34V12ZM40 12H42V14H40V12ZM16 15H18V17H16V15ZM19 15H21V17H19V15ZM25 15H27V17H25V15ZM28 15H30V17H28V15ZM31 15H33V17H31V15ZM37 15H39V17H37V15ZM40 15H42V17H40V15ZM19 18H21V20H19V18ZM22 18H24V20H22V18ZM25 18H27V20H25V18ZM28 18H30V20H28V18ZM31 18H33V20H31V18ZM34 18H36V20H34V18ZM37 18H39V20H37V18ZM19 21H21V23H19V21ZM22 21H24V23H22V21ZM25 21H27V23H25V21ZM28 21H30V23H28V21ZM31 21H33V23H31V21ZM34 21H36V23H34V21ZM37 21H39V23H37V21Z" fill="white"/>
+</g>
+<g id="dot-matrix-k">
+<path id="Vector_2" d="M1 27H3V29H1V27ZM7 27H9V29H7V27ZM1 30H3V32H1V30ZM7 30H9V32H7V30ZM1 33H3V35H1V33ZM4 33H6V35H4V33ZM1 36H3V38H1V36ZM7 36H9V38H7V36ZM1 39H3V41H1V39ZM7 39H9V41H7V39Z" fill="white"/>
+</g>
+<g id="dot-matrix-m">
+<path id="Vector_3" d="M13 27H15V29H13V27ZM19 27H21V29H19V27ZM13 30H15V32H13V30ZM16 30H18V32H16V30ZM19 30H21V32H19V30ZM13 33H15V35H13V33ZM16 33H18V35H16V33ZM19 33H21V35H19V33ZM13 36H15V38H13V36ZM19 36H21V38H19V36ZM13 39H15V41H13V39ZM19 39H21V41H19V39Z" fill="white"/>
+</g>
+<g id="dot-matrix-u">
+<path id="Vector_4" d="M25 27H27V29H25V27ZM31 27H33V29H31V27ZM25 30H27V32H25V30ZM31 30H33V32H31V30ZM25 33H27V35H25V33ZM31 33H33V35H31V33ZM25 36H27V38H25V36ZM31 36H33V38H31V36ZM25 39H27V41H25V39ZM28 39H30V41H28V39ZM31 39H33V41H31V39Z" fill="white"/>
+</g>
+<g id="dot-matrix-t-first">
+<path id="Vector_5" d="M37 27H39V29H37V27ZM40 27H42V29H40V27ZM43 27H45V29H43V27ZM40 30H42V32H40V30ZM40 33H42V35H40V33ZM40 36H42V38H40V36ZM40 39H42V41H40V39Z" fill="white"/>
+</g>
+<g id="dot-matrix-t-second">
+<path id="Vector_6" d="M49 27H51V29H49V27ZM52 27H54V29H52V27ZM55 27H57V29H55V27ZM52 30H54V32H52V30ZM52 33H54V35H52V33ZM52 36H54V38H52V36ZM52 39H54V41H52V39Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_216_574" x="-293" y="-122" width="389" height="216" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="9"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.909804 0 0 0 0 0.305882 0 0 0 0 0.0588235 0 0 0 0.18 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_216_574"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_216_574" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_216_574" x1="-275" y1="-20" x2="78" y2="-20" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E84E0F"/>
+<stop offset="1" stop-color="#F59E2D"/>
+</linearGradient>
+</defs>
+</svg>

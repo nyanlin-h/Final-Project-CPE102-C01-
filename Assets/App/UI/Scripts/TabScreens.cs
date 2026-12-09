@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.UIElements.Experimental;
 
 namespace KMUTT.App
 {
@@ -131,6 +132,19 @@ namespace KMUTT.App
     {
         readonly System.Collections.Generic.List<VisualElement> chips = new();
 
+        // ---- drawer ----
+        const float PeekHeight = 224f;      // closed: the Figma sheet height
+        const float DragStartPx = 8f;       // finger travel before a press becomes a drag (taps still work)
+        const float FlingSpeed = 600f;      // panel units per second that count as a flick
+        const int SnapMs = 230;
+
+        VisualElement sheet, scrim, recs, recsList;
+        float closedY = 296f;               // translate when closed (sheet height − peek), updated from layout
+        float y;                            // current translate
+        bool open, pressed, dragging, swallowClick;
+        int pointerId = -1, snapGen;
+        float pressPointerY, pressSheetY, lastY, lastTime, velocity;
+
         protected override void Build()
         {
             var filters = Container.Q<ScrollView>("explore-filters").Tidy();
@@ -150,11 +164,132 @@ namespace KMUTT.App
             E("explore-banner").OnTap(() => App.Go(AppScreen.Hub, clearHistory: true));
             E("quick-lx").OnTap(() => App.Toast("Outdoor routes to LX arrive with campus GPS. Indoor AR covers CB4 / S2 floors 10–11."));
             E("quick-library").OnTap(() => App.Toast("Outdoor routes to the Library arrive with campus GPS."));
+
+            BuildDrawer();
         }
+
+        public override void OnShow() => RefreshRecommended();   // the drawer keeps its state, so Back from a room preview lands on the open list
 
         void Select(string f)
         {
             foreach (var c in chips) c.EnableInClassList("map-chip--on", (string)c.userData == f);
+        }
+
+        void RefreshRecommended()
+        {
+            recsList.Clear();
+            foreach (var (id, title, meta) in SampleCampusData.Recommended)
+            {
+                var node = id != null ? App.FindNode(id) : null;
+                if (node != null)
+                    recsList.Add(UiKit.PlaceRow(RoomText.Long(node.Label), meta, () => App.OpenPreview(node)));
+                else
+                    recsList.Add(UiKit.PlaceRow(title, meta, () => App.Toast($"{title} isn't on the indoor map yet."), chip: null));
+            }
+        }
+
+        // ---------- drawer: drag, flick or tap the handle ----------
+
+        void BuildDrawer()
+        {
+            sheet = E("explore-sheet");
+            scrim = E("explore-scrim");
+            recs = E("explore-recs");
+            recsList = E("explore-recs-list");
+
+            sheet.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                closedY = Mathf.Max(0f, sheet.resolvedStyle.height - PeekHeight);
+                if (!pressed) SetY(open ? 0f : closedY);
+            });
+            E("explore-sheet-handle").OnTap(() => SetOpen(!open));
+            scrim.OnTap(() => SetOpen(false));
+
+            sheet.RegisterCallback<PointerDownEvent>(OnDown);
+            sheet.RegisterCallback<PointerMoveEvent>(OnMove);
+            sheet.RegisterCallback<PointerUpEvent>(e => OnRelease(e.pointerId));
+            sheet.RegisterCallback<PointerCancelEvent>(e => OnRelease(e.pointerId));
+            sheet.RegisterCallback<PointerCaptureOutEvent>(_ => OnRelease(pointerId));
+            // A drag that ends over a card must not also tap the card: stop the click on its way down to it.
+            sheet.RegisterCallback<ClickEvent>(e =>
+            {
+                if (!swallowClick) return;
+                swallowClick = false;
+                e.StopPropagation();
+            }, TrickleDown.TrickleDown);
+
+            SetY(closedY);
+        }
+
+        void OnDown(PointerDownEvent e)
+        {
+            if (pressed) return;
+            pressed = true; dragging = false; swallowClick = false;
+            pointerId = e.pointerId;
+            pressPointerY = lastY = e.position.y;
+            pressSheetY = y;
+            lastTime = Time.unscaledTime;
+            velocity = 0f;
+            snapGen++;   // grab the sheet mid-animation
+        }
+
+        void OnMove(PointerMoveEvent e)
+        {
+            if (!pressed || e.pointerId != pointerId) return;
+            float dy = e.position.y - pressPointerY;
+            if (!dragging)
+            {
+                if (Mathf.Abs(dy) < DragStartPx) return;
+                dragging = true;
+                sheet.CapturePointer(pointerId);
+            }
+            float now = Time.unscaledTime, dt = now - lastTime;
+            if (dt > 0.0001f) velocity = Mathf.Lerp(velocity, (e.position.y - lastY) / dt, 0.6f);
+            lastY = e.position.y; lastTime = now;
+
+            float target = pressSheetY + dy;
+            if (target < 0f) target *= 0.3f;                                   // rubber band past fully open
+            else if (target > closedY) target = closedY + (target - closedY) * 0.3f;
+            SetY(target);
+        }
+
+        void OnRelease(int id)
+        {
+            if (!pressed || id != pointerId) return;
+            pressed = false;
+            if (sheet.HasPointerCapture(pointerId)) sheet.ReleasePointer(pointerId);
+            if (!dragging) { SetY(open ? 0f : closedY); return; }   // was a tap: the tap handlers decide
+            dragging = false;
+            swallowClick = true;
+            sheet.schedule.Execute(() => swallowClick = false).StartingIn(50);
+
+            bool toOpen = Mathf.Abs(velocity) > FlingSpeed ? velocity < 0f : y < closedY * 0.5f;
+            SetOpen(toOpen);
+        }
+
+        void SetOpen(bool value, bool animate = true)
+        {
+            open = value;
+            if (scrim != null) scrim.pickingMode = open ? PickingMode.Position : PickingMode.Ignore;
+            float to = open ? 0f : closedY;
+            int g = ++snapGen;
+            if (!animate || sheet == null) { SetY(to); return; }
+            float from = y;
+            sheet.experimental.animation.Start(0f, 1f, SnapMs, (_, t) =>
+            {
+                if (g == snapGen) SetY(Mathf.Lerp(from, to, t));
+            }).Ease(Easing.OutCubic);
+        }
+
+        void SetY(float value)
+        {
+            y = value;
+            if (sheet == null) return;
+            sheet.style.translate = new Translate(0, y);
+            float progress = closedY > 0f ? Mathf.Clamp01(1f - y / closedY) : 0f;
+            scrim.style.opacity = progress;
+            recs.style.opacity = progress;
+            recs.style.visibility = progress > 0.02f ? Visibility.Visible : Visibility.Hidden;   // no taps on the hidden list behind the tab bar
         }
     }
 
@@ -209,31 +344,16 @@ namespace KMUTT.App
             {
                 var node = App.FindNode(id);
                 if (node == null) continue;
-                savedList.Add(Row(RoomText.Long(node.Label), $"{App.buildingLabel} • Fl. {node.floorLevel}", () => App.OpenPreview(node)));
+                savedList.Add(UiKit.PlaceRow(RoomText.Long(node.Label), $"{App.buildingLabel} • Fl. {node.floorLevel}", () => App.OpenPreview(node)));
                 count++;
             }
             foreach (var (title, meta) in SampleCampusData.SavedOutdoor)
             {
                 if (count >= 3) break;
-                savedList.Add(Row(title, meta, () => App.Toast($"{title} isn't on the indoor map yet.")));
+                savedList.Add(UiKit.PlaceRow(title, meta, () => App.Toast($"{title} isn't on the indoor map yet.")));
                 count++;
             }
             savedTitle.text = $"Saved Rooms ({count})";
-        }
-
-        VisualElement Row(string title, string meta, System.Action open)
-        {
-            var row = UiKit.Box("saved-row", "tap");
-            var pin = UiKit.Box("saved-pin"); pin.Add(UiKit.Box("i-icon-saved-pin")); row.Add(pin);
-            var text = UiKit.Box("grow", "col"); text.style.marginLeft = 10;
-            text.Add(UiKit.Text(title, "w700 ellipsis", 12.5f));
-            var m = UiKit.Text(meta, "w400 c-muted", 10.5f); m.style.marginTop = 3; text.Add(m);
-            row.Add(text);
-            var chip = UiKit.Box("ar-chip");
-            chip.Add(UiKit.Text("AR →", "w700 c-orange", 10.5f));
-            row.Add(chip);
-            row.OnTap(open);
-            return row;
         }
     }
 }

@@ -22,6 +22,9 @@ namespace KMUTT.App
         public string buildingLabel = "CB4 / S2";
         [Tooltip("Show the welcome screen on every launch (handy for demos).")]
         public bool alwaysShowWelcome = true;
+        [Tooltip("Frames per second for the whole app. Unity's Android default is 30, which makes scrolling, dragging and transitions feel laggy. " +
+                 "The AR camera image still updates at its own rate (usually 30).")]
+        public int targetFrameRate = 60;
 
         public IRoomInfoSource roomInfo = new SampleRoomInfoSource();
         public RoutePlanner Planner { get; private set; }
@@ -29,6 +32,7 @@ namespace KMUTT.App
 
         readonly Dictionary<AppScreen, ScreenBase> screens = new();
         readonly Stack<AppScreen> history = new();
+        bool goingBack;
         public AppScreen Current { get; private set; } = AppScreen.Welcome;
 
         VisualElement dock, toast;
@@ -43,6 +47,11 @@ namespace KMUTT.App
         void Awake()
         {
             Screen.orientation = ScreenOrientation.Portrait;
+            // ARSession.matchFrameRate would lock every frame to the camera (30 fps), even on screens without AR.
+            var session = FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>();
+            if (session != null) session.matchFrameRateRequested = false;
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = targetFrameRate;
             if (nav == null) nav = FindFirstObjectByType<NavigationController>();
             Planner = new RoutePlanner(nav);
             if (nav != null) SetNavStepFree(StepFree);
@@ -86,7 +95,7 @@ namespace KMUTT.App
         {
             var container = Root.Q<VisualElement>(instanceName);
             if (container == null) { Debug.LogError($"[AppUI] Screen '{instanceName}' missing from App.uxml"); return; }
-            container.style.display = DisplayStyle.None;
+            ScreenTransition.HideNow(container);
             screen.Init(this, container);
             screens[id] = screen;
         }
@@ -101,14 +110,28 @@ namespace KMUTT.App
             if (clearHistory) history.Clear();
             else if (remember && id != Current) history.Push(Current);
 
-            if (screens.TryGetValue(Current, out var old) && Current != id) { old.OnHide(); old.Container.style.display = DisplayStyle.None; }
+            bool changed = Current != id;
+            var kind = goingBack ? ScreenTransition.Kind.Back
+                     : clearHistory ? ScreenTransition.Kind.Switch
+                     : ScreenTransition.Kind.Forward;
+            goingBack = false;
+
+            if (screens.TryGetValue(Current, out var old) && changed) { old.OnHide(); ScreenTransition.Out(old.Container); }
             Current = id;
             var s = screens[id];
-            s.Container.style.display = DisplayStyle.Flex;
+            if (changed || s.Container.style.display.value == DisplayStyle.None)
+            {
+                // Newest screen on top so it covers the one fading out; the dock and toast stay above every screen.
+                s.Container.BringToFront();
+                dock.BringToFront();
+                toast.BringToFront();
+                ScreenTransition.In(s.Container, kind);
+            }
             s.OnShow();
 
             bool tabbed = id is AppScreen.Hub or AppScreen.Explore or AppScreen.Account;
-            dock.Show(tabbed);
+            if (tabbed) ScreenTransition.In(dock, ScreenTransition.Kind.Fade);
+            else ScreenTransition.Out(dock);
             SetTab("explore", id == AppScreen.Explore);
             SetTab("hub", id == AppScreen.Hub);
             SetTab("account", id == AppScreen.Account);
@@ -117,6 +140,7 @@ namespace KMUTT.App
         public void Back()
         {
             var to = history.Count > 0 ? history.Pop() : AppScreen.Hub;
+            goingBack = true;
             Go(to, remember: false);
         }
 

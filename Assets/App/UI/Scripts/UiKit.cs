@@ -53,6 +53,25 @@ namespace KMUTT.App
 
         public static void SetSwitch(VisualElement sw, bool on) => sw?.EnableInClassList("switch--on", on);
 
+        /// <summary>A place in a list (saved rooms, recommendations): pin, title, meta line and an optional chip on the right.</summary>
+        public static VisualElement PlaceRow(string title, string meta, Action open, string chip = "AR →")
+        {
+            var row = Box("saved-row", "tap");
+            var pin = Box("saved-pin"); pin.Add(Box("i-icon-saved-pin")); row.Add(pin);
+            var text = Box("grow", "col"); text.style.marginLeft = 10;
+            text.Add(Text(title, "w700 ellipsis", 12.5f));
+            var m = Text(meta, "w400 c-muted ellipsis", 10.5f); m.style.marginTop = 3; text.Add(m);
+            row.Add(text);
+            if (chip != null)
+            {
+                var c = Box("ar-chip");
+                c.Add(Text(chip, "w700 c-orange", 10.5f));
+                row.Add(c);
+            }
+            row.OnTap(open);
+            return row;
+        }
+
         public static ScrollView Tidy(this ScrollView sv)
         {
             if (sv == null) return null;

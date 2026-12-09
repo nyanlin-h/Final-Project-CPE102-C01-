@@ -38,6 +38,12 @@
 .map-chip > .unity-label { font-size: 11px; color: #231942; -unity-font-definition: url("../Fonts/Inter-SemiBold_SDF.asset"); }
 .map-chip--on { background-color: #231942; }
 .map-chip--on > .unity-label { color: #FFFFFF; }
+/* explore drawer: height = 224 px peek (the Figma sheet) + the part revealed when pulled up */
+.sheet { left: 0; right: 0; bottom: 0; height: 520px; background-color: #FFFFFF; border-top-left-radius: 32px; border-top-right-radius: 32px; padding: 32px 16px 100px 16px; }
+.sheet__handle { left: 0; right: 0; top: 0; height: 30px; justify-content: center; align-items: center; }
+.sheet__grabber { width: 36px; height: 4px; border-radius: 2px; background-color: #D9D6DE; margin-top: 4px; }
+.sheet-scrim { left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(35, 25, 66, 0.35); opacity: 0; }
+.rec-pin { width: 28px; height: 32px; border-radius: 10px; justify-content: center; align-items: center; flex-shrink: 0; }
 .quick-card { height: 58px; padding: 10px 10px 8px 10px; border-radius: 16px; background-color: #F8F9FA; border-width: 1px; border-color: #F1F5F9; }
 
 /* account */

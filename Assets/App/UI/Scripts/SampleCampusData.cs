@@ -47,6 +47,18 @@ namespace KMUTT.App
                 title = "Engineering TCAS Portfolio Interview", when = "08:30 – 15:30 • Check-in required", category = "TCAS & Study" },
         };
 
+        /// <summary>
+        /// "Recommended for You" in the Explore drawer. nodeId = an indoor map room (opens its preview, title comes from the map);
+        /// null = a place that is not on the indoor map yet (title used as is).
+        /// </summary>
+        public static readonly (string nodeId, string title, string meta)[] Recommended =
+        {
+            ("F11_ROOM_1114", "Room 1114", "Quiet study • 25% full • Free until 16:00"),
+            ("F10_ROOM_1013", "Room 1013", "ESIC Robotics workshop • 09:00 – 16:00"),
+            ("F10_DEPARTMENT_HALL", "Department Hall", "Open House info desk • Fl. 10"),
+            (null, "Learning Garden", "Outdoor • Shaded seating near LX"),
+        };
+
         /// <summary>Saved places that are not on the indoor map (shown under the real saved rooms).</summary>
         public static readonly (string title, string meta)[] SavedOutdoor =
         {

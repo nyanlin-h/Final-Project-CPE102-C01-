@@ -65777,7 +65777,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 13072b067fb506b4db61c9046adce01a, type: 2}
+  - {fileID: 2100000, guid: 9fc8703420adc874e84502e17a59b265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -71278,7 +71278,7 @@ MonoBehaviour:
   - {fileID: 631671975}
   occluderMaterial: {fileID: 2100000, guid: 9fc8703420adc874e84502e17a59b265, type: 2}
   debugMaterial: {fileID: 2100000, guid: 13072b067fb506b4db61c9046adce01a, type: 2}
-  showDebugWalls: 1
+  showDebugWalls: 0
 --- !u!4 &1654113840
 Transform:
   m_ObjectHideFlags: 0
@@ -93759,7 +93759,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 13072b067fb506b4db61c9046adce01a, type: 2}
+  - {fileID: 2100000, guid: 9fc8703420adc874e84502e17a59b265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

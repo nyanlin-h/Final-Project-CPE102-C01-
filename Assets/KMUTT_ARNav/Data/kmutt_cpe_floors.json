@@ -2,7 +2,7 @@
  "source": "KMUTT CPE floor plans (F10 department plan, F11 evacuation plan), traced",
  "units": "meters",
  "metersPerPixel": 0.101,
- "note": "Scale is an estimate; F10 plan is schematic and was fitted onto the F11 CAD plan using the stair/lift cores. | anchors: 6 printed A4 calibration posters (positions estimated, confirm on site).",
+ "note": "Scale is an estimate; F10 plan is schematic and was fitted onto the F11 CAD plan using the stair/lift cores. | anchors: 6 printed A4 calibration posters (positions measured on site 2026-12-10 with A4 sheets).",
  "floors": [
   {
    "name": "Floor_10",
@@ -31858,18 +31858,18 @@
    "linkedNodeId": "F10_LIFTE",
    "label": "Floor 10 east lift lobby",
    "position": {
-    "x": 85.917,
-    "y": 1.5,
-    "z": 17.473
+    "x": 89.535,
+    "y": 1.559,
+    "z": 24.79
    },
    "normal": {
-    "x": 1.0,
+    "x": 0.0,
     "y": 0.0,
-    "z": 0.0
+    "z": -1.0
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   },
   {
    "anchorId": "Poster_F10_B",
@@ -31879,18 +31879,18 @@
    "linkedNodeId": "F10_LIFTW",
    "label": "Floor 10 west lift lobby",
    "position": {
-    "x": 12.26,
-    "y": 1.5,
-    "z": 27.876
+    "x": 7.659,
+    "y": 1.633,
+    "z": 20.46
    },
    "normal": {
-    "x": -1.0,
+    "x": 0.0,
     "y": 0.0,
-    "z": 0.0
+    "z": 1.0
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   },
   {
    "anchorId": "Poster_F10_C",
@@ -31900,18 +31900,18 @@
    "linkedNodeId": "",
    "label": "Floor 10 middle of the main corridor",
    "position": {
-    "x": 45.147,
-    "y": 1.5,
-    "z": 20.474
+    "x": 42.0,
+    "y": 1.633,
+    "z": 24.89
    },
    "normal": {
     "x": 0.0,
     "y": 0.0,
-    "z": 1.0
+    "z": -1.0
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   },
   {
    "anchorId": "Poster_F11_A",
@@ -31921,18 +31921,18 @@
    "linkedNodeId": "F11_LIFTE",
    "label": "Floor 11 east lift lobby",
    "position": {
-    "x": 87.264,
-    "y": 5.0,
-    "z": 18.964
+    "x": 88.925,
+    "y": 5.059,
+    "z": 25.09
    },
    "normal": {
     "x": 0.0,
     "y": 0.0,
-    "z": 1.0
+    "z": -1.0
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   },
   {
    "anchorId": "Poster_F11_B",
@@ -31942,18 +31942,18 @@
    "linkedNodeId": "F11_LIFTW",
    "label": "Floor 11 west lift lobby",
    "position": {
-    "x": 11.817,
-    "y": 5.0,
-    "z": 25.679
+    "x": 8.569,
+    "y": 5.133,
+    "z": 20.36
    },
    "normal": {
     "x": 0.0,
     "y": 0.0,
-    "z": -1.0
+    "z": 1.0
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   },
   {
    "anchorId": "Poster_F11_C",
@@ -31963,9 +31963,9 @@
    "linkedNodeId": "",
    "label": "Floor 11 middle of the main corridor",
    "position": {
-    "x": 45.45,
-    "y": 5.0,
-    "z": 20.475
+    "x": 44.38,
+    "y": 5.133,
+    "z": 20.46
    },
    "normal": {
     "x": 0.0,
@@ -31974,7 +31974,7 @@
    },
    "widthMeters": 0.21,
    "imageRollDegrees": 0.0,
-   "confirmed": false
+   "confirmed": true
   }
  ]
 }

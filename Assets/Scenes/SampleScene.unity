@@ -7718,6 +7718,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &198378728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 198378729}
+  - component: {fileID: 198378730}
+  m_Layer: 0
+  m_Name: Poster_F10_A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &198378729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198378728}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 89.535, y: 1.559, z: 24.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &198378730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198378728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_A
+  referenceImageName: KMUTT_F10_A
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: F10_LIFTE
+  label: Floor 10 east lift lobby
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &199340414
 GameObject:
   m_ObjectHideFlags: 0
@@ -8508,6 +8561,7 @@ MonoBehaviour:
   nav: {fileID: 0}
   buildingLabel: CB4 / S2
   alwaysShowWelcome: 1
+  targetFrameRate: 60
 --- !u!114 &223893819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8822,59 +8876,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &234770162
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 234770163}
-  - component: {fileID: 234770164}
-  m_Layer: 0
-  m_Name: Poster_F11_C
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &234770163
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 234770162}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 45.45, y: 1.5, z: 20.475}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &234770164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 234770162}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F11_C
-  referenceImageName: KMUTT_F11_C
-  kind: 2
-  floorLevel: 11
-  linkedNodeId: 
-  label: Floor 11 middle of the main corridor
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &239700614
 GameObject:
   m_ObjectHideFlags: 0
@@ -24458,59 +24459,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &625861168
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 625861169}
-  - component: {fileID: 625861170}
-  m_Layer: 0
-  m_Name: Poster_F11_B
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &625861169
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 625861168}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 11.817, y: 1.5, z: 25.679}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &625861170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 625861168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F11_B
-  referenceImageName: KMUTT_F11_B
-  kind: 2
-  floorLevel: 11
-  linkedNodeId: F11_LIFTW
-  label: Floor 11 west lift lobby
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &626914096
 GameObject:
   m_ObjectHideFlags: 0
@@ -25523,59 +25471,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &660063268
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 660063269}
-  - component: {fileID: 660063270}
-  m_Layer: 0
-  m_Name: Poster_F10_B
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &660063269
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660063268}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 12.26, y: 1.5, z: 27.876}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &660063270
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660063268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F10_B
-  referenceImageName: KMUTT_F10_B
-  kind: 2
-  floorLevel: 10
-  linkedNodeId: F10_LIFTW
-  label: Floor 10 west lift lobby
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &660835538
 GameObject:
   m_ObjectHideFlags: 0
@@ -28266,6 +28161,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &736780244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 736780245}
+  - component: {fileID: 736780246}
+  m_Layer: 0
+  m_Name: Poster_F11_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &736780245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736780244}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 44.38, y: 1.6329999, z: 20.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922593098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &736780246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736780244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F11_C
+  referenceImageName: KMUTT_F11_C
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: 
+  label: Floor 11 middle of the main corridor
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &739199178
 GameObject:
   m_ObjectHideFlags: 0
@@ -35470,6 +35418,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &908336795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 908336796}
+  - component: {fileID: 908336797}
+  m_Layer: 0
+  m_Name: Poster_F10_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &908336796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908336795}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 42, y: 1.633, z: 24.89}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &908336797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908336795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_C
+  referenceImageName: KMUTT_F10_C
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: 
+  label: Floor 10 middle of the main corridor
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &911648190
 GameObject:
   m_ObjectHideFlags: 0
@@ -39816,59 +39817,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1017275481
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1017275482}
-  - component: {fileID: 1017275483}
-  m_Layer: 0
-  m_Name: Poster_F11_A
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1017275482
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1017275481}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 87.264, y: 1.5, z: 18.964}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1922593098}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1017275483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1017275481}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F11_A
-  referenceImageName: KMUTT_F11_A
-  kind: 2
-  floorLevel: 11
-  linkedNodeId: F11_LIFTE
-  label: Floor 11 east lift lobby
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1017856313
 GameObject:
   m_ObjectHideFlags: 0
@@ -40262,6 +40210,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1026313460
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1026313461}
+  - component: {fileID: 1026313462}
+  m_Layer: 0
+  m_Name: Poster_F11_B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1026313461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026313460}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 8.569, y: 1.6329999, z: 20.36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922593098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1026313462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026313460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F11_B
+  referenceImageName: KMUTT_F11_B
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: F11_LIFTW
+  label: Floor 11 west lift lobby
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &1027365524
 GameObject:
   m_ObjectHideFlags: 0
@@ -40657,6 +40658,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1034609383
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1034609384}
+  - component: {fileID: 1034609385}
+  m_Layer: 0
+  m_Name: Poster_F10_B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1034609384
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034609383}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 7.659, y: 1.633, z: 20.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1305138388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1034609385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034609383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F10_B
+  referenceImageName: KMUTT_F10_B
+  kind: 2
+  floorLevel: 10
+  linkedNodeId: F10_LIFTW
+  label: Floor 10 west lift lobby
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &1034923324
 GameObject:
   m_ObjectHideFlags: 0
@@ -48199,59 +48253,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1198386891
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1198386892}
-  - component: {fileID: 1198386893}
-  m_Layer: 0
-  m_Name: Poster_F10_C
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1198386892
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1198386891}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 45.147, y: 1.5, z: 20.474}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1198386893
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1198386891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F10_C
-  referenceImageName: KMUTT_F10_C
-  kind: 2
-  floorLevel: 10
-  linkedNodeId: 
-  label: Floor 10 middle of the main corridor
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1199200519
 GameObject:
   m_ObjectHideFlags: 0
@@ -53448,9 +53449,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1430393132}
-  - {fileID: 660063269}
-  - {fileID: 1198386892}
+  - {fileID: 198378729}
+  - {fileID: 1034609384}
+  - {fileID: 908336796}
   m_Father: {fileID: 1734511438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1306383934
@@ -58647,59 +58648,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1456014443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1430393131
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1430393132}
-  - component: {fileID: 1430393133}
-  m_Layer: 0
-  m_Name: Poster_F10_A
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1430393132
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1430393131}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 85.917, y: 1.5, z: 17.473}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1305138388}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1430393133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1430393131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anchorId: Poster_F10_A
-  referenceImageName: KMUTT_F10_A
-  kind: 2
-  floorLevel: 10
-  linkedNodeId: F10_LIFTE
-  label: Floor 10 east lift lobby
-  widthMeters: 0.21
-  confirmed: 0
-  imageRollDegrees: 0
 --- !u!1 &1430441438
 GameObject:
   m_ObjectHideFlags: 0
@@ -61233,6 +61181,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443364217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1467690092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1467690093}
+  - component: {fileID: 1467690094}
+  m_Layer: 0
+  m_Name: Poster_F11_A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1467690093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467690092}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 88.925, y: 1.559, z: 25.09}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1922593098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1467690094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467690092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206f5f1f03290f143917bf83424e726b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorId: Poster_F11_A
+  referenceImageName: KMUTT_F11_A
+  kind: 2
+  floorLevel: 11
+  linkedNodeId: F11_LIFTE
+  label: Floor 11 east lift lobby
+  widthMeters: 0.21
+  confirmed: 1
+  imageRollDegrees: 0
 --- !u!1 &1471294348
 GameObject:
   m_ObjectHideFlags: 0
@@ -81874,9 +81875,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1017275482}
-  - {fileID: 625861169}
-  - {fileID: 234770163}
+  - {fileID: 1467690093}
+  - {fileID: 1026313461}
+  - {fileID: 736780245}
   m_Father: {fileID: 631671976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1922725193

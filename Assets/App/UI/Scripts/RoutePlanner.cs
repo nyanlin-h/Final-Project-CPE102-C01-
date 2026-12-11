@@ -21,13 +21,12 @@ namespace KMUTT.App
     }
 
     /// <summary>
-    /// Read-only route preview for the UI. Uses the map team's public A* (same graph and options as NavigationController),
+    /// Read-only route preview for the UI. Uses NavigationController.PlanRoute (same graph, options and door end points as the AR view),
     /// so the numbers match the route the AR view will draw. It never changes navigation state.
     /// </summary>
     public class RoutePlanner
     {
         readonly NavigationController nav;
-        AStarPathfinder astar;
 
         public RoutePlanner(NavigationController nav) { this.nav = nav; }
 
@@ -37,14 +36,12 @@ namespace KMUTT.App
         {
             var plan = new RoutePlan { destFloor = dest != null ? dest.floorLevel : 0, startFloor = nav != null ? nav.CurrentFloor : 0 };
             if (!CanPlan || dest == null) return plan;
-            astar ??= new AStarPathfinder(nav.Graph);
-
             Vector3 user = nav.map.WorldToMap(nav.arCamera.transform.position);
             int start = nav.Graph.NearestNode(user, nav.CurrentFloor);
-            int goal = nav.Graph.IndexOf(dest);
-            if (start < 0 || goal < 0) return plan;
+            if (start < 0) return plan;
 
-            var r = astar.FindPath(start, goal, nav.options);
+            // Same planner as the AR view, so the preview also ends at the door (not the room centre).
+            var r = nav.PlanRoute(start, dest, out _);
             if (!r.found) return plan;
             plan.found = true;
 

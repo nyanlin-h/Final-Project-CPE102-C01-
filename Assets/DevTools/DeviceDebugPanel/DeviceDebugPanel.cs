@@ -14,7 +14,9 @@ namespace KMUTT.DevTools
     ///   * see AR / alignment / navigation state and the live instruction text,
     ///   * align the map without posters: stand on a known spot, pick it, tap "Align here",
     ///     then nudge rotation/position until the arrows follow the real corridor,
-    ///   * pick a destination and start / cancel navigation.
+    ///   * pick a destination and start / cancel navigation,
+    ///   * fix where a route ends: stand at the real door (or the spot a hall route should stop), tap "Route ends here".
+    ///     The route updates at once, and the map-space point is copied so it can be put into kmutt_cpe_floors.json.
     ///
     /// Spawned automatically in development builds on device. Delete this folder once the real UI lands.
     /// </summary>
@@ -27,7 +29,7 @@ namespace KMUTT.DevTools
         BuildingMap map;
         Camera cam;
 
-        enum Tab { Status, Align, Go }
+        enum Tab { Status, Align, Go, Door }
         Tab tab = Tab.Status;
         bool collapsed;
         int alignPage, destPage;
@@ -37,6 +39,9 @@ namespace KMUTT.DevTools
         NavNode alignedOn;
 
         string instruction = "", located = "";
+        // nodeId -> door points marked on site this session (map space)
+        readonly Dictionary<string, List<Vector3>> marked = new Dictionary<string, List<Vector3>>();
+        string copiedNote = "";
         float distance = -1f;
         NavState navState = NavState.Idle;
 
@@ -111,6 +116,7 @@ namespace KMUTT.DevTools
             if (GUILayout.Toggle(tab == Tab.Status, "Status", button, GUILayout.Height(40))) tab = Tab.Status;
             if (GUILayout.Toggle(tab == Tab.Align, "Align", button, GUILayout.Height(40))) tab = Tab.Align;
             if (GUILayout.Toggle(tab == Tab.Go, "Go", button, GUILayout.Height(40))) tab = Tab.Go;
+            if (GUILayout.Toggle(tab == Tab.Door, "Door", button, GUILayout.Height(40))) tab = Tab.Door;
             if (GUILayout.Button("Hide ▴", button, GUILayout.Height(40), GUILayout.Width(80))) collapsed = true;
             GUILayout.EndHorizontal();
             GUILayout.Space(6);
@@ -120,6 +126,7 @@ namespace KMUTT.DevTools
                 case Tab.Status: DrawStatus(); break;
                 case Tab.Align: DrawAlign(); break;
                 case Tab.Go: DrawGo(); break;
+                case Tab.Door: DrawDoor(); break;
             }
             GUILayout.EndArea();
 
@@ -152,7 +159,7 @@ namespace KMUTT.DevTools
 
         void DrawAlign()
         {
-            GUILayout.Label("Stand on a spot you can identify, face along the corridor, tap it. Then nudge until the arrows match.", label);
+            GUILayout.Label("Stand on the spot, face the map's +Z direction (across the main corridor, towards the wall Floor 10's poster C is on), tap it. Then nudge until the arrows match.", label);
             NavNode picked = PagedList(alignSpots, ref alignPage);
             if (picked != null)
             {
@@ -186,6 +193,73 @@ namespace KMUTT.DevTools
             if (GUILayout.Button("Cancel navigation", button, GUILayout.Height(40))) { nav.Cancel(); instruction = ""; distance = -1f; }
             GUI.enabled = true;
         }
+
+        // ---------------------------------------------------------------- door / end-point marking
+
+        void DrawDoor()
+        {
+            var dest = nav.Destination;
+            if (dest == null)
+            {
+                GUILayout.Label("1) Scan the nearest poster.  2) Go tab: start navigating to the room.  3) Walk to its real door " +
+                                "(for a hall: the spot where the route should stop) and come back here.", label);
+            }
+            else
+            {
+                GUILayout.Label($"Destination: {dest.Label}", header);
+                GUILayout.Label(aligner.LastSign != null && alignedOn == null
+                    ? $"Aligned from poster {aligner.LastSign.referenceImageName}"
+                    : "Not aligned from a poster: scan the nearest poster first, or the point will be off", label);
+                GUILayout.Label(dest.entrances.Count == 0 ? "Route now ends at: the room centre"
+                                                          : $"Route now ends at: {Fmt(dest.entrances[0])}{(dest.entrances.Count > 1 ? $" (+{dest.entrances.Count - 1} more)" : "")}", label);
+
+                GUI.enabled = aligner.IsAligned && cam != null;
+                if (GUILayout.Button("Route ends HERE (replace door)", button, GUILayout.Height(44))) MarkDoor(dest, replace: true);
+                if (GUILayout.Button("Add a second door HERE", button, GUILayout.Height(40))) MarkDoor(dest, replace: false);
+                GUI.enabled = true;
+            }
+
+            GUI.enabled = marked.Count > 0;
+            if (GUILayout.Button($"Copy all marked doors ({marked.Count} rooms)", button, GUILayout.Height(40))) CopyMarked();
+            GUI.enabled = true;
+            if (!string.IsNullOrEmpty(copiedNote)) GUILayout.Label(copiedNote, label);
+        }
+
+        void MarkDoor(NavNode dest, bool replace)
+        {
+            Vector3 p = map.WorldToMap(cam.transform.position);
+            var floor = map.GetFloor(dest.floorLevel);
+            p.y = floor != null ? floor.baseY : 0f;   // stored on the floor, in map space (Floor 11 = 3.5)
+
+            if (replace) dest.entrances.Clear();
+            dest.entrances.Add(p);
+            if (!marked.TryGetValue(dest.nodeId, out var list) || replace) marked[dest.nodeId] = list = new List<Vector3>();
+            list.Add(p);
+            Debug.Log($"[DebugPanel] Door for {dest.nodeId} at {Fmt(p)}");
+
+            nav.StartNavigation(dest);   // re-plan at once so the new end point can be checked on the spot
+            CopyMarked();
+        }
+
+        /// <summary>Copies lines that can be pasted to the map team, or into the room's "entrances" in kmutt_cpe_floors.json.</summary>
+        void CopyMarked()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var kv in marked)
+            {
+                sb.Append(kv.Key).Append(" \"entrances\": [");
+                for (int i = 0; i < kv.Value.Count; i++)
+                {
+                    var v = kv.Value[i];
+                    sb.Append(i > 0 ? ", " : "").Append(System.FormattableString.Invariant($"{{\"x\": {v.x:0.000}, \"y\": {v.y:0.0}, \"z\": {v.z:0.000}}}"));
+                }
+                sb.Append("]\n");
+            }
+            GUIUtility.systemCopyBuffer = sb.ToString();
+            copiedNote = "Copied. Paste it in a chat or note:\n" + sb;
+        }
+
+        static string Fmt(Vector3 v) => $"x {v.x:0.0}, z {v.z:0.0}";
 
         /// <summary>Page through nodes with Prev/Next (IMGUI scroll views don't drag-scroll on touch screens).</summary>
         NavNode PagedList(List<NavNode> nodes, ref int page)

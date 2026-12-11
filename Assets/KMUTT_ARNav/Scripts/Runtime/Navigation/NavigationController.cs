@@ -30,8 +30,6 @@ namespace KMUTT.ARNav
         public float arriveRadius = 1.5f;
         [Tooltip("Rooms with entrances: the route ends at the door, and you have arrived within this distance of it.")]
         public float doorArriveRadius = 2.5f;
-        [Tooltip("How close the route must pass an entrance point for the route to be cut there.")]
-        public float entranceSnap = 1.5f;
         public float transitionReachRadius = 1.8f;
         public float offRouteDistance = 2.5f;
         public float offRouteSeconds = 2f;
@@ -192,7 +190,7 @@ namespace KMUTT.ARNav
             int start = Graph.NearestNode(user, CurrentFloor);
             if (start < 0) { SetState(NavState.NoRoute); Say($"No walkable nodes on floor {CurrentFloor}"); return; }
 
-            route = pathfinder.FindPath(start, destIndex, options);
+            route = PlanRoute(start, Destination, out endsAtDoor);
             if (!route.found)
             {
                 visualizer.Hide();
@@ -200,7 +198,6 @@ namespace KMUTT.ARNav
                 Say(options.avoidStairs ? "No step-free route found" : "No route found");
                 return;
             }
-            endsAtDoor = TrimAtEntrance(route.segments[route.segments.Count - 1]);
             segmentIndex = 0;
             ShowSegment(user);
             SetState(NavState.Navigating);
@@ -209,29 +206,40 @@ namespace KMUTT.ARNav
         bool endsAtDoor;
 
         /// <summary>
-        /// Rooms are stored at their centre, but people stop at the door. If the destination has entrance points,
-        /// cut the last segment at the first entrance the route passes, so distance and arrival refer to the door.
+        /// Route from graph node <paramref name="start"/> to <paramref name="dest"/>.
+        /// Destinations with entrance points (doors, or the spot where a hall route should stop) are routed to the
+        /// entrance that is cheapest to reach, and the route ends exactly on it. Other destinations end at their node.
+        /// Used by the AR view and by the app's route preview, so both always show the same route.
         /// </summary>
-        bool TrimAtEntrance(PathSegment seg)
+        public PathResult PlanRoute(int start, NavNode dest, out bool endsAtEntrance)
         {
-            var ents = Destination != null ? Destination.entrances : null;
-            if (ents == null || ents.Count == 0 || seg.mapPoints.Count < 2) return false;
-            var pts = seg.mapPoints;
-            for (int i = 0; i < pts.Count - 1; i++)
+            endsAtEntrance = false;
+            int goal = Graph.IndexOf(dest);
+            if (start < 0 || goal < 0) return new PathResult();
+            var ents = dest.entrances;
+            if (ents == null || ents.Count == 0) return pathfinder.FindPath(start, goal, options);
+
+            PathResult best = null;
+            Vector3 bestDoor = default;
+            float bestCost = float.MaxValue;
+            foreach (var e in ents)
             {
-                Vector3 a = pts[i], b = pts[i + 1];
-                foreach (var e in ents)
-                {
-                    // closest point on segment a-b to the entrance (XZ)
-                    Vector2 A = new Vector2(a.x, a.z), B = new Vector2(b.x, b.z), E = new Vector2(e.x, e.z);
-                    Vector2 ab = B - A; float t = ab.sqrMagnitude < 1e-6f ? 0f : Mathf.Clamp01(Vector2.Dot(E - A, ab) / ab.sqrMagnitude);
-                    if (Vector2.Distance(A + ab * t, E) > entranceSnap) continue;
-                    pts.RemoveRange(i + 1, pts.Count - (i + 1));
-                    pts.Add(new Vector3(e.x, a.y, e.z));
-                    return true;
-                }
+                int near = Graph.NearestNode(e, dest.floorLevel);
+                if (near < 0) continue;
+                var r = pathfinder.FindPath(start, near, options);
+                if (!r.found) continue;
+                Vector3 np = Graph.positions[near];
+                float cost = r.totalCost + Vector2.Distance(new Vector2(np.x, np.z), new Vector2(e.x, e.z));
+                if (cost < bestCost) { bestCost = cost; best = r; bestDoor = e; }
             }
-            return false;
+            if (best == null) return pathfinder.FindPath(start, goal, options);   // no usable entrance: go to the room itself
+
+            var last = best.segments[best.segments.Count - 1];
+            float y = last.mapPoints[last.mapPoints.Count - 1].y;
+            last.mapPoints.Add(new Vector3(bestDoor.x, y, bestDoor.z));
+            best.totalCost = bestCost;
+            endsAtEntrance = true;
+            return best;
         }
 
         /// <summary>"on your left" / "on your right" / "ahead", from the door towards the room centre.</summary>
@@ -241,6 +249,7 @@ namespace KMUTT.ARNav
             Vector3 toRoom = map.WorldToMap(Destination.transform.position) - userMap; toRoom.y = 0;
             Vector3 fwd = map.transform.InverseTransformDirection(arCamera.transform.forward); fwd.y = 0;
             if (toRoom.sqrMagnitude < 1e-4f || fwd.sqrMagnitude < 1e-4f) return "";
+            if (toRoom.sqrMagnitude > 144f) return "";   // more than 12 m away (e.g. Department Hall centre): "left/right" would mislead
             float a = Vector3.SignedAngle(fwd, toRoom, Vector3.up);
             if (Mathf.Abs(a) < 40f) return " ahead of you";
             if (Mathf.Abs(a) > 140f) return " behind you";
@@ -307,7 +316,8 @@ namespace KMUTT.ARNav
             if (last && toEnd < (endsAtDoor ? doorArriveRadius : arriveRadius))
             {
                 SetState(NavState.Arrived);
-                Say(endsAtDoor ? $"You have arrived. {Destination.Label} is{RoomSide(user)}" : $"You have arrived at {Destination.Label}");
+                string side = endsAtDoor ? RoomSide(user) : "";
+                Say(side.Length > 0 ? $"You have arrived. {Destination.Label} is{side}" : $"You have arrived at {Destination.Label}");
                 visualizer.Hide();
                 return;
             }

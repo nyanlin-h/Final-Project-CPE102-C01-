@@ -40,6 +40,7 @@ namespace KMUTT.ARNav
         public bool isDestination;
         public string transitionGroup;
         public bool auto;            // true = corridor/room waypoint, false = room / stairs / lift
+        public List<Vector3> entrances = new List<Vector3>();   // rooms: points just outside each door (map space)
     }
 
     [Serializable]

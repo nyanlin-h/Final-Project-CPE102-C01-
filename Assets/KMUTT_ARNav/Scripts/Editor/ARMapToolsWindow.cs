@@ -347,6 +347,7 @@ namespace KMUTT.ARNav.EditorTools
                 n.transitionGroup = d.transitionGroup;
                 n.type = System.Enum.TryParse(d.type, out NavNodeType t) ? t : NavNodeType.Waypoint;
                 n.importedFromPlan = true;
+                n.entrances = d.entrances != null ? new List<Vector3>(d.entrances) : new List<Vector3>();
                 created[i] = n;
             }
             int linkCount = 0;

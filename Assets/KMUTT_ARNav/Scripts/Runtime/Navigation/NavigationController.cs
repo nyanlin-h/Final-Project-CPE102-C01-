@@ -28,6 +28,10 @@ namespace KMUTT.ARNav
 
         [Header("Behaviour")]
         public float arriveRadius = 1.5f;
+        [Tooltip("Rooms with entrances: the route ends at the door, and you have arrived within this distance of it.")]
+        public float doorArriveRadius = 2.5f;
+        [Tooltip("How close the route must pass an entrance point for the route to be cut there.")]
+        public float entranceSnap = 1.5f;
         public float transitionReachRadius = 1.8f;
         public float offRouteDistance = 2.5f;
         public float offRouteSeconds = 2f;
@@ -196,9 +200,51 @@ namespace KMUTT.ARNav
                 Say(options.avoidStairs ? "No step-free route found" : "No route found");
                 return;
             }
+            endsAtDoor = TrimAtEntrance(route.segments[route.segments.Count - 1]);
             segmentIndex = 0;
             ShowSegment(user);
             SetState(NavState.Navigating);
+        }
+
+        bool endsAtDoor;
+
+        /// <summary>
+        /// Rooms are stored at their centre, but people stop at the door. If the destination has entrance points,
+        /// cut the last segment at the first entrance the route passes, so distance and arrival refer to the door.
+        /// </summary>
+        bool TrimAtEntrance(PathSegment seg)
+        {
+            var ents = Destination != null ? Destination.entrances : null;
+            if (ents == null || ents.Count == 0 || seg.mapPoints.Count < 2) return false;
+            var pts = seg.mapPoints;
+            for (int i = 0; i < pts.Count - 1; i++)
+            {
+                Vector3 a = pts[i], b = pts[i + 1];
+                foreach (var e in ents)
+                {
+                    // closest point on segment a-b to the entrance (XZ)
+                    Vector2 A = new Vector2(a.x, a.z), B = new Vector2(b.x, b.z), E = new Vector2(e.x, e.z);
+                    Vector2 ab = B - A; float t = ab.sqrMagnitude < 1e-6f ? 0f : Mathf.Clamp01(Vector2.Dot(E - A, ab) / ab.sqrMagnitude);
+                    if (Vector2.Distance(A + ab * t, E) > entranceSnap) continue;
+                    pts.RemoveRange(i + 1, pts.Count - (i + 1));
+                    pts.Add(new Vector3(e.x, a.y, e.z));
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>"on your left" / "on your right" / "ahead", from the door towards the room centre.</summary>
+        string RoomSide(Vector3 userMap)
+        {
+            if (Destination == null || arCamera == null) return "";
+            Vector3 toRoom = map.WorldToMap(Destination.transform.position) - userMap; toRoom.y = 0;
+            Vector3 fwd = map.transform.InverseTransformDirection(arCamera.transform.forward); fwd.y = 0;
+            if (toRoom.sqrMagnitude < 1e-4f || fwd.sqrMagnitude < 1e-4f) return "";
+            float a = Vector3.SignedAngle(fwd, toRoom, Vector3.up);
+            if (Mathf.Abs(a) < 40f) return " ahead of you";
+            if (Mathf.Abs(a) > 140f) return " behind you";
+            return a > 0 ? " on your right" : " on your left";
         }
 
         void ShowSegment(Vector3 userMap)
@@ -258,10 +304,10 @@ namespace KMUTT.ARNav
             Vector3 end = activePolyline[activePolyline.Count - 1];
             float toEnd = Vector2.Distance(new Vector2(user.x, user.z), new Vector2(end.x, end.z));
 
-            if (last && toEnd < arriveRadius)
+            if (last && toEnd < (endsAtDoor ? doorArriveRadius : arriveRadius))
             {
                 SetState(NavState.Arrived);
-                Say($"You have arrived at {Destination.Label}");
+                Say(endsAtDoor ? $"You have arrived. {Destination.Label} is{RoomSide(user)}" : $"You have arrived at {Destination.Label}");
                 visualizer.Hide();
                 return;
             }

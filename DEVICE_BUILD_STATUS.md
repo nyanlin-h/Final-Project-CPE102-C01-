@@ -18,8 +18,8 @@
 | Map pinned with an ARAnchor | ✅ Works | `MapAligner` now uses `ARAnchorManager.TryAddAnchorAsync` (commit `9adb3e4`) |
 | Manual alignment and navigation through the debug panel | ✅ Runs | Not yet checked against the real corridors |
 | On-site test in the building | ⏳ Not yet | Next milestone (§7) |
-| Poster positions in the map | ⏳ Estimated | All 6 markers exist (A = east lift lobby, B = west lift lobby, C = middle of the main corridor, 1.5 m above the floor), but the spots are guesses until the real ones are measured (§7) |
-| Permission to hang posters | ⏳ Not yet | Needed from the department before anything goes on the walls |
+| Poster positions in the map | ✅ Measured | All 6 markers moved to the spots measured on site on 10 Dec (map team, commit `eafbab8`), `"confirmed": true` in the JSON. Centres are 1.56–1.63 m above the floor |
+| Permission to hang posters | ✅ Done | All 6 posters are up, with the department's permission |
 | Room-sign image tracking | ❌ Dropped | ARCore rejects the sign photos (§3.1). `KMUTT_SignLibrary` was deleted in `9adb3e4` |
 | iOS | ⚠️ Settings only | Player settings and the ARKit loader are set up, but nobody on the team has a Mac, so it is untested |
 | Real app UI | ⏳ Waiting | Will come from a designer (Figma). Until then the debug panel (§5) stands in for it |
@@ -48,7 +48,7 @@ PR #3 edited nothing under `Assets/KMUTT_ARNav/` (README §4: that folder belong
 | Change | Where |
 |---|---|
 | The 25 room-sign/directory anchors replaced by the 6 poster anchors (kind `Poster`) | `Assets/KMUTT_ARNav/Data/kmutt_cpe_floors.json` (`anchors` list), imported into `SampleScene.unity` under `Floor_xx/Anchors` |
-| Picture of the estimated poster spots | `Assets/KMUTT_ARNav/Data/poster_positions.png` |
+| Picture of the poster spots (measured 10 Dec) | `Assets/KMUTT_ARNav/Data/poster_positions.png` |
 | `KMUTT_SignLibrary` deleted | `Assets/KMUTT_ARNav/` |
 | Anchor created with `TryAddAnchorAsync`; the map moves at once and is parented to the anchor when ARCore confirms it | `Scripts/Runtime/AR/MapAligner.cs` |
 | **Import Poster Anchors** button | `Scripts/Editor/ARMapToolsWindow.cs` |
@@ -143,7 +143,7 @@ It only uses `NavigationController` and `MapAligner`'s public API (`AlignStandin
 
 ## 6. Known risks and open issues
 
-1. **Poster positions are estimates.** If a poster hangs somewhere other than its marker, the map will be placed wrongly by that same offset. Marker axes: +Y points out of the wall towards the viewer, +Z points to the top of the poster.
+1. **Poster positions were measured by hand** (10 Dec, with A4 sheets). Any measuring error shows up directly: if a poster hangs somewhere other than its marker, the map will be placed wrongly by that same offset. Marker axes: +Y points out of the wall towards the viewer, +Z points to the top of the poster.
 2. **Printing scale matters.** The library says each poster is 0.21 m wide. If it is printed with "fit to page" or margins, the map will be placed at the wrong distance. Measure a print with a ruler: it must be 21.0 cm wide.
 3. **Drift between posters is unknown.** Between posters only ARCore tracking carries the user. Long corridors, plain walls or bad light may make the arrows slide.
 4. **Only tested on a monitor.** Glare from printed posters under corridor lights, or the posters being too far or at an angle, has not been tested yet.
@@ -158,8 +158,8 @@ Done since 5 Dec: markers for all 6 posters, `KMUTT_SignLibrary` removed, `TryAd
 
 ### 7.1 Needs permission or a decision first
 
-- [ ] **Ask the department for permission** to put 6 A4 posters on the walls of floors 10 and 11 (3 per floor).
-- [ ] **Agree the exact spots** with them. The current plan is the east lift lobby, the west lift lobby and the middle of the main corridor on each floor (`Data/poster_positions.png`). Spots should have even light, no glass in front, and be visible from the corridor.
+- [x] **Ask the department for permission** to put 6 A4 posters on the walls of floors 10 and 11 (3 per floor).
+- [x] **Agree the exact spots** with them. The current plan is the east lift lobby, the west lift lobby and the middle of the main corridor on each floor (`Data/poster_positions.png`). Spots should have even light, no glass in front, and be visible from the corridor.
 
 ### 7.2 Can be done now, without permission
 
@@ -169,9 +169,9 @@ Done since 5 Dec: markers for all 6 posters, `KMUTT_SignLibrary` removed, `TryAd
 
 ### 7.3 After permission
 
-- [ ] Print all 6 at 100% on A4 (matte paper if possible, to avoid glare) and put them up at the agreed spots, centre 1.5 m above the floor.
-- [ ] Measure each real position (distance from a known corner, door or lift, and height) and the direction the wall faces.
-- [ ] Map team: put the measurements into the JSON `anchors` list, set `"confirmed": true`, press **Import Poster Anchors**, and commit.
+- [x] Print all 6 at 100% on A4 (matte paper if possible, to avoid glare) and put them up at the agreed spots, centre 1.5 m above the floor.
+- [x] Measure each real position (distance from a known corner, door or lift, and height) and the direction the wall faces.
+- [x] Map team: put the measurements into the JSON `anchors` list, set `"confirmed": true`, press **Import Poster Anchors**, and commit (done in `eafbab8`, 10 Dec).
 - [ ] Rebuild and run the full on-site test: scan a poster, navigate to a room, including a floor change (F10 ↔ F11) and walking past the other posters.
 
 ### 7.4 Separate work

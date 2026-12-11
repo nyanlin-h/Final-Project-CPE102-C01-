@@ -1,0 +1,304 @@
+From da0eae6e4cd99d6bd85a571b8abfe8f1bbc089fd Mon Sep 17 00:00:00 2001
+From: MayThuThuKhaing9 <tlymaythuthukhaing890@gmail.com>
+Date: Sat, 12 Dec 2026 01:51:49 +0700
+Subject: [PATCH] Routes go straight to door points; Door tab to mark real door
+ positions on site
+
+Rooms with entrance points are now routed to the cheapest door and end on it,
+instead of routing to the room centre and cutting at the first door passed.
+This also lets an open area (Department Hall) end at a chosen spot.
+RoutePlanner uses the same planner so the preview matches the AR route.
+
+Debug panel: new Door tab. While navigating, stand at the real door and tap
+'Route ends HERE': the route updates at once and the map-space point is
+copied for kmutt_cpe_floors.json.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JNfdNiFQ5Se5t6wexinoQR
+---
+ Assets/App/UI/Scripts/RoutePlanner.cs         | 11 +--
+ .../DeviceDebugPanel/DeviceDebugPanel.cs      | 80 ++++++++++++++++++-
+ .../Navigation/NavigationController.cs        | 58 ++++++++------
+ 3 files changed, 115 insertions(+), 34 deletions(-)
+
+diff --git a/Assets/App/UI/Scripts/RoutePlanner.cs b/Assets/App/UI/Scripts/RoutePlanner.cs
+index e49ded9..24e2727 100644
+--- a/Assets/App/UI/Scripts/RoutePlanner.cs
++++ b/Assets/App/UI/Scripts/RoutePlanner.cs
+@@ -21,13 +21,12 @@ namespace KMUTT.App
+     }
+ 
+     /// <summary>
+-    /// Read-only route preview for the UI. Uses the map team's public A* (same graph and options as NavigationController),
++    /// Read-only route preview for the UI. Uses NavigationController.PlanRoute (same graph, options and door end points as the AR view),
+     /// so the numbers match the route the AR view will draw. It never changes navigation state.
+     /// </summary>
+     public class RoutePlanner
+     {
+         readonly NavigationController nav;
+-        AStarPathfinder astar;
+ 
+         public RoutePlanner(NavigationController nav) { this.nav = nav; }
+ 
+@@ -37,14 +36,12 @@ namespace KMUTT.App
+         {
+             var plan = new RoutePlan { destFloor = dest != null ? dest.floorLevel : 0, startFloor = nav != null ? nav.CurrentFloor : 0 };
+             if (!CanPlan || dest == null) return plan;
+-            astar ??= new AStarPathfinder(nav.Graph);
+-
+             Vector3 user = nav.map.WorldToMap(nav.arCamera.transform.position);
+             int start = nav.Graph.NearestNode(user, nav.CurrentFloor);
+-            int goal = nav.Graph.IndexOf(dest);
+-            if (start < 0 || goal < 0) return plan;
++            if (start < 0) return plan;
+ 
+-            var r = astar.FindPath(start, goal, nav.options);
++            // Same planner as the AR view, so the preview also ends at the door (not the room centre).
++            var r = nav.PlanRoute(start, dest, out _);
+             if (!r.found) return plan;
+             plan.found = true;
+ 
+diff --git a/Assets/DevTools/DeviceDebugPanel/DeviceDebugPanel.cs b/Assets/DevTools/DeviceDebugPanel/DeviceDebugPanel.cs
+index f9e5512..171d3e6 100644
+--- a/Assets/DevTools/DeviceDebugPanel/DeviceDebugPanel.cs
++++ b/Assets/DevTools/DeviceDebugPanel/DeviceDebugPanel.cs
+@@ -14,7 +14,9 @@ namespace KMUTT.DevTools
+     ///   * see AR / alignment / navigation state and the live instruction text,
+     ///   * align the map without posters: stand on a known spot, pick it, tap "Align here",
+     ///     then nudge rotation/position until the arrows follow the real corridor,
+-    ///   * pick a destination and start / cancel navigation.
++    ///   * pick a destination and start / cancel navigation,
++    ///   * fix where a route ends: stand at the real door (or the spot a hall route should stop), tap "Route ends here".
++    ///     The route updates at once, and the map-space point is copied so it can be put into kmutt_cpe_floors.json.
+     ///
+     /// Spawned automatically in development builds on device. Delete this folder once the real UI lands.
+     /// </summary>
+@@ -27,7 +29,7 @@ namespace KMUTT.DevTools
+         BuildingMap map;
+         Camera cam;
+ 
+-        enum Tab { Status, Align, Go }
++        enum Tab { Status, Align, Go, Door }
+         Tab tab = Tab.Status;
+         bool collapsed;
+         int alignPage, destPage;
+@@ -37,6 +39,9 @@ namespace KMUTT.DevTools
+         NavNode alignedOn;
+ 
+         string instruction = "", located = "";
++        // nodeId -> door points marked on site this session (map space)
++        readonly Dictionary<string, List<Vector3>> marked = new Dictionary<string, List<Vector3>>();
++        string copiedNote = "";
+         float distance = -1f;
+         NavState navState = NavState.Idle;
+ 
+@@ -111,6 +116,7 @@ namespace KMUTT.DevTools
+             if (GUILayout.Toggle(tab == Tab.Status, "Status", button, GUILayout.Height(40))) tab = Tab.Status;
+             if (GUILayout.Toggle(tab == Tab.Align, "Align", button, GUILayout.Height(40))) tab = Tab.Align;
+             if (GUILayout.Toggle(tab == Tab.Go, "Go", button, GUILayout.Height(40))) tab = Tab.Go;
++            if (GUILayout.Toggle(tab == Tab.Door, "Door", button, GUILayout.Height(40))) tab = Tab.Door;
+             if (GUILayout.Button("Hide ▴", button, GUILayout.Height(40), GUILayout.Width(80))) collapsed = true;
+             GUILayout.EndHorizontal();
+             GUILayout.Space(6);
+@@ -120,6 +126,7 @@ namespace KMUTT.DevTools
+                 case Tab.Status: DrawStatus(); break;
+                 case Tab.Align: DrawAlign(); break;
+                 case Tab.Go: DrawGo(); break;
++                case Tab.Door: DrawDoor(); break;
+             }
+             GUILayout.EndArea();
+ 
+@@ -152,7 +159,7 @@ namespace KMUTT.DevTools
+ 
+         void DrawAlign()
+         {
+-            GUILayout.Label("Stand on a spot you can identify, face along the corridor, tap it. Then nudge until the arrows match.", label);
++            GUILayout.Label("Stand on the spot, face the map's +Z direction (across the main corridor, towards the wall Floor 10's poster C is on), tap it. Then nudge until the arrows match.", label);
+             NavNode picked = PagedList(alignSpots, ref alignPage);
+             if (picked != null)
+             {
+@@ -187,6 +194,73 @@ namespace KMUTT.DevTools
+             GUI.enabled = true;
+         }
+ 
++        // ---------------------------------------------------------------- door / end-point marking
++
++        void DrawDoor()
++        {
++            var dest = nav.Destination;
++            if (dest == null)
++            {
++                GUILayout.Label("1) Scan the nearest poster.  2) Go tab: start navigating to the room.  3) Walk to its real door " +
++                                "(for a hall: the spot where the route should stop) and come back here.", label);
++            }
++            else
++            {
++                GUILayout.Label($"Destination: {dest.Label}", header);
++                GUILayout.Label(aligner.LastSign != null && alignedOn == null
++                    ? $"Aligned from poster {aligner.LastSign.referenceImageName}"
++                    : "Not aligned from a poster: scan the nearest poster first, or the point will be off", label);
++                GUILayout.Label(dest.entrances.Count == 0 ? "Route now ends at: the room centre"
++                                                          : $"Route now ends at: {Fmt(dest.entrances[0])}{(dest.entrances.Count > 1 ? $" (+{dest.entrances.Count - 1} more)" : "")}", label);
++
++                GUI.enabled = aligner.IsAligned && cam != null;
++                if (GUILayout.Button("Route ends HERE (replace door)", button, GUILayout.Height(44))) MarkDoor(dest, replace: true);
++                if (GUILayout.Button("Add a second door HERE", button, GUILayout.Height(40))) MarkDoor(dest, replace: false);
++                GUI.enabled = true;
++            }
++
++            GUI.enabled = marked.Count > 0;
++            if (GUILayout.Button($"Copy all marked doors ({marked.Count} rooms)", button, GUILayout.Height(40))) CopyMarked();
++            GUI.enabled = true;
++            if (!string.IsNullOrEmpty(copiedNote)) GUILayout.Label(copiedNote, label);
++        }
++
++        void MarkDoor(NavNode dest, bool replace)
++        {
++            Vector3 p = map.WorldToMap(cam.transform.position);
++            var floor = map.GetFloor(dest.floorLevel);
++            p.y = floor != null ? floor.baseY : 0f;   // stored on the floor, in map space (Floor 11 = 3.5)
++
++            if (replace) dest.entrances.Clear();
++            dest.entrances.Add(p);
++            if (!marked.TryGetValue(dest.nodeId, out var list) || replace) marked[dest.nodeId] = list = new List<Vector3>();
++            list.Add(p);
++            Debug.Log($"[DebugPanel] Door for {dest.nodeId} at {Fmt(p)}");
++
++            nav.StartNavigation(dest);   // re-plan at once so the new end point can be checked on the spot
++            CopyMarked();
++        }
++
++        /// <summary>Copies lines that can be pasted to the map team, or into the room's "entrances" in kmutt_cpe_floors.json.</summary>
++        void CopyMarked()
++        {
++            var sb = new System.Text.StringBuilder();
++            foreach (var kv in marked)
++            {
++                sb.Append(kv.Key).Append(" \"entrances\": [");
++                for (int i = 0; i < kv.Value.Count; i++)
++                {
++                    var v = kv.Value[i];
++                    sb.Append(i > 0 ? ", " : "").Append(System.FormattableString.Invariant($"{{\"x\": {v.x:0.000}, \"y\": {v.y:0.0}, \"z\": {v.z:0.000}}}"));
++                }
++                sb.Append("]\n");
++            }
++            GUIUtility.systemCopyBuffer = sb.ToString();
++            copiedNote = "Copied. Paste it in a chat or note:\n" + sb;
++        }
++
++        static string Fmt(Vector3 v) => $"x {v.x:0.0}, z {v.z:0.0}";
++
+         /// <summary>Page through nodes with Prev/Next (IMGUI scroll views don't drag-scroll on touch screens).</summary>
+         NavNode PagedList(List<NavNode> nodes, ref int page)
+         {
+diff --git a/Assets/KMUTT_ARNav/Scripts/Runtime/Navigation/NavigationController.cs b/Assets/KMUTT_ARNav/Scripts/Runtime/Navigation/NavigationController.cs
+index 8b3e396..0f4ed31 100644
+--- a/Assets/KMUTT_ARNav/Scripts/Runtime/Navigation/NavigationController.cs
++++ b/Assets/KMUTT_ARNav/Scripts/Runtime/Navigation/NavigationController.cs
+@@ -30,8 +30,6 @@ namespace KMUTT.ARNav
+         public float arriveRadius = 1.5f;
+         [Tooltip("Rooms with entrances: the route ends at the door, and you have arrived within this distance of it.")]
+         public float doorArriveRadius = 2.5f;
+-        [Tooltip("How close the route must pass an entrance point for the route to be cut there.")]
+-        public float entranceSnap = 1.5f;
+         public float transitionReachRadius = 1.8f;
+         public float offRouteDistance = 2.5f;
+         public float offRouteSeconds = 2f;
+@@ -192,7 +190,7 @@ namespace KMUTT.ARNav
+             int start = Graph.NearestNode(user, CurrentFloor);
+             if (start < 0) { SetState(NavState.NoRoute); Say($"No walkable nodes on floor {CurrentFloor}"); return; }
+ 
+-            route = pathfinder.FindPath(start, destIndex, options);
++            route = PlanRoute(start, Destination, out endsAtDoor);
+             if (!route.found)
+             {
+                 visualizer.Hide();
+@@ -200,7 +198,6 @@ namespace KMUTT.ARNav
+                 Say(options.avoidStairs ? "No step-free route found" : "No route found");
+                 return;
+             }
+-            endsAtDoor = TrimAtEntrance(route.segments[route.segments.Count - 1]);
+             segmentIndex = 0;
+             ShowSegment(user);
+             SetState(NavState.Navigating);
+@@ -209,29 +206,40 @@ namespace KMUTT.ARNav
+         bool endsAtDoor;
+ 
+         /// <summary>
+-        /// Rooms are stored at their centre, but people stop at the door. If the destination has entrance points,
+-        /// cut the last segment at the first entrance the route passes, so distance and arrival refer to the door.
++        /// Route from graph node <paramref name="start"/> to <paramref name="dest"/>.
++        /// Destinations with entrance points (doors, or the spot where a hall route should stop) are routed to the
++        /// entrance that is cheapest to reach, and the route ends exactly on it. Other destinations end at their node.
++        /// Used by the AR view and by the app's route preview, so both always show the same route.
+         /// </summary>
+-        bool TrimAtEntrance(PathSegment seg)
++        public PathResult PlanRoute(int start, NavNode dest, out bool endsAtEntrance)
+         {
+-            var ents = Destination != null ? Destination.entrances : null;
+-            if (ents == null || ents.Count == 0 || seg.mapPoints.Count < 2) return false;
+-            var pts = seg.mapPoints;
+-            for (int i = 0; i < pts.Count - 1; i++)
++            endsAtEntrance = false;
++            int goal = Graph.IndexOf(dest);
++            if (start < 0 || goal < 0) return new PathResult();
++            var ents = dest.entrances;
++            if (ents == null || ents.Count == 0) return pathfinder.FindPath(start, goal, options);
++
++            PathResult best = null;
++            Vector3 bestDoor = default;
++            float bestCost = float.MaxValue;
++            foreach (var e in ents)
+             {
+-                Vector3 a = pts[i], b = pts[i + 1];
+-                foreach (var e in ents)
+-                {
+-                    // closest point on segment a-b to the entrance (XZ)
+-                    Vector2 A = new Vector2(a.x, a.z), B = new Vector2(b.x, b.z), E = new Vector2(e.x, e.z);
+-                    Vector2 ab = B - A; float t = ab.sqrMagnitude < 1e-6f ? 0f : Mathf.Clamp01(Vector2.Dot(E - A, ab) / ab.sqrMagnitude);
+-                    if (Vector2.Distance(A + ab * t, E) > entranceSnap) continue;
+-                    pts.RemoveRange(i + 1, pts.Count - (i + 1));
+-                    pts.Add(new Vector3(e.x, a.y, e.z));
+-                    return true;
+-                }
++                int near = Graph.NearestNode(e, dest.floorLevel);
++                if (near < 0) continue;
++                var r = pathfinder.FindPath(start, near, options);
++                if (!r.found) continue;
++                Vector3 np = Graph.positions[near];
++                float cost = r.totalCost + Vector2.Distance(new Vector2(np.x, np.z), new Vector2(e.x, e.z));
++                if (cost < bestCost) { bestCost = cost; best = r; bestDoor = e; }
+             }
+-            return false;
++            if (best == null) return pathfinder.FindPath(start, goal, options);   // no usable entrance: go to the room itself
++
++            var last = best.segments[best.segments.Count - 1];
++            float y = last.mapPoints[last.mapPoints.Count - 1].y;
++            last.mapPoints.Add(new Vector3(bestDoor.x, y, bestDoor.z));
++            best.totalCost = bestCost;
++            endsAtEntrance = true;
++            return best;
+         }
+ 
+         /// <summary>"on your left" / "on your right" / "ahead", from the door towards the room centre.</summary>
+@@ -241,6 +249,7 @@ namespace KMUTT.ARNav
+             Vector3 toRoom = map.WorldToMap(Destination.transform.position) - userMap; toRoom.y = 0;
+             Vector3 fwd = map.transform.InverseTransformDirection(arCamera.transform.forward); fwd.y = 0;
+             if (toRoom.sqrMagnitude < 1e-4f || fwd.sqrMagnitude < 1e-4f) return "";
++            if (toRoom.sqrMagnitude > 144f) return "";   // more than 12 m away (e.g. Department Hall centre): "left/right" would mislead
+             float a = Vector3.SignedAngle(fwd, toRoom, Vector3.up);
+             if (Mathf.Abs(a) < 40f) return " ahead of you";
+             if (Mathf.Abs(a) > 140f) return " behind you";
+@@ -307,7 +316,8 @@ namespace KMUTT.ARNav
+             if (last && toEnd < (endsAtDoor ? doorArriveRadius : arriveRadius))
+             {
+                 SetState(NavState.Arrived);
+-                Say(endsAtDoor ? $"You have arrived. {Destination.Label} is{RoomSide(user)}" : $"You have arrived at {Destination.Label}");
++                string side = endsAtDoor ? RoomSide(user) : "";
++                Say(side.Length > 0 ? $"You have arrived. {Destination.Label} is{side}" : $"You have arrived at {Destination.Label}");
+                 visualizer.Hide();
+                 return;
+             }
+-- 
+2.43.0
+

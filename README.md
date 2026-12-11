@@ -138,13 +138,13 @@ The app re-aligns itself when the camera sees one of **6 printed A4 posters** (3
 (1) re-aligns the map to the building, which corrects drift, (2) knows the user's floor and position,
 and (3) announces *"You are at Floor 10 east lift lobby. Go straight 12 m, then turn left"*. Between posters, ARCore/ARKit tracking carries the user.
 
-| Poster | Image name | Where (estimated - confirm on site) |
+| Poster | Image name | Where (measured on site 10 Dec) |
 |---|---|---|
 | `Poster_F10_A` / `Poster_F11_A` | `KMUTT_F10_A` / `KMUTT_F11_A` | East lift lobby |
 | `Poster_F10_B` / `Poster_F11_B` | `KMUTT_F10_B` / `KMUTT_F11_B` | West lift lobby |
 | `Poster_F10_C` / `Poster_F11_C` | `KMUTT_F10_C` / `KMUTT_F11_C` | Middle of the main corridor |
 
-* Positions are in the JSON `anchors` list, picture: `Data/poster_positions.png`. Centre 1.5 m above the floor, on the nearest wall.
+* Positions are in the JSON `anchors` list, picture: `Data/poster_positions.png`. Centres 1.56–1.63 m above the floor (measured).
   After measuring the real spots, move the poster objects under `Floor_xx/Anchors` (or edit the JSON and press **Import Poster Anchors**).
 * Images and `KMUTT_PosterLibrary` are in `Assets/App/Posters` (see `DEVICE_BUILD_STATUS.md`). Print at 100% on A4 (0.21 × 0.297 m).
 * **Room signs are not used.** ARCore rejected all of them ("not enough keypoints": flat blue areas, near-identical layout, glossy glass),

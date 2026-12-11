@@ -25,7 +25,7 @@ For comparison, the room-sign photos in `Assets/KMUTT_ARNav/` score **0–40** a
 
 ## Before a poster actually aligns the map on site
 
-The app needs to know where each poster hangs in the building. Right now the markers `Poster_F10_A` and `Poster_F11_A` (under `BuildingMap` in the scene) are at **placeholder positions**, and B and C have no marker yet. After hanging a poster, measure its spot and move or add its marker. Coordinate with the map team, who own the map.
+The app needs to know where each poster hangs in the building. All 6 markers (under `BuildingMap` in the scene) were moved to the measured spots on 10 Dec (commit `eafbab8`). If a poster is moved or re-hung, measure it again and ask the map team, who own the map, to update its marker.
 
 ## Files
 

@@ -26,7 +26,8 @@ namespace KMUTT.ARNav
             new Stop { nodeId = "F10_CORRIDOR_MIDDLE", displayName = "Corridor Middle", posterToScan = "KMUTT_F10_C" },
             new Stop { nodeId = "F10_ROOM_1013", displayName = "Room 1013", posterToScan = "" },
             new Stop { nodeId = "F10_ROOM_1017", displayName = "Room 1017", posterToScan = "" },
-            new Stop { nodeId = "F10_EAST_ELEVATOR", displayName = "East Elevator", posterToScan = "KMUTT_F10_A" }
+            new Stop { nodeId = "F10_EAST_ELEVATOR", displayName = "East Elevator", posterToScan = "KMUTT_F10_A" },
+            new Stop { nodeId = "F11_ROOM_1113", displayName = "Room 1113 (Floor 11)", posterToScan = "" }
         };
 
         [Header("Runtime behaviour")]

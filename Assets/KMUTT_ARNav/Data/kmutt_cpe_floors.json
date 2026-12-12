@@ -27323,20 +27323,14 @@
    "type": "Room",
    "floor": 10,
    "position": {
-    "x": 56.422,
+    "x": 42.0,
     "y": 0.0,
-    "z": 23.5
+    "z": 22.9
    },
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
-   "entrances": [
-    {
-     "x": 56.422,
-     "y": 0.0,
-     "z": 24.532
-    }
-   ]
+   "entrances": []
   }
  ],
  "links": [
@@ -33681,16 +33675,16 @@
    "b": 317
   },
   {
-   "a": 605,
-   "b": 1510
+   "a": 1510,
+   "b": 510
   },
   {
-   "a": 34,
-   "b": 1510
+   "a": 1510,
+   "b": 74
   },
   {
-   "a": 606,
-   "b": 1510
+   "a": 1510,
+   "b": 511
   }
  ],
  "anchors": [
@@ -33744,7 +33738,7 @@
    "linkedNodeId": "F10_CORRIDOR_MIDDLE",
    "label": "Floor 10 middle of the main corridor",
    "position": {
-    "x": 56.422,
+    "x": 42.0,
     "y": 1.633,
     "z": 24.89
    },

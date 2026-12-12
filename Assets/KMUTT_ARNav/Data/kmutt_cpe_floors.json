@@ -15573,7 +15573,7 @@
     "z": 26.967
    },
    "isDestination": false,
-   "transitionGroup": "StairE",
+   "transitionGroup": "",
    "auto": false,
    "entrances": []
   },
@@ -15613,9 +15613,9 @@
    "type": "Elevator",
    "floor": 10,
    "position": {
-    "x": 87.567,
+    "x": 73.341,
     "y": 0.0,
-    "z": 17.473
+    "z": 21.543
    },
    "isDestination": false,
    "transitionGroup": "LiftE",
@@ -27302,18 +27302,18 @@
    "type": "Room",
    "floor": 10,
    "position": {
-    "x": 89.5,
+    "x": 73.341,
     "y": 0.0,
-    "z": 23.6
+    "z": 21.543
    },
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
    "entrances": [
     {
-     "x": 87.763,
+     "x": 73.341,
      "y": 0.0,
-     "z": 22.143
+     "z": 21.543
     }
    ]
   },
@@ -27330,7 +27330,13 @@
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
-   "entrances": []
+   "entrances": [
+    {
+     "x": 44.0,
+     "y": 0.0,
+     "z": 23.5
+    }
+   ]
   }
  ],
  "links": [
@@ -30393,10 +30399,6 @@
   {
    "a": 742,
    "b": 443
-  },
-  {
-   "a": 743,
-   "b": 9
   },
   {
    "a": 1425,
@@ -33663,18 +33665,6 @@
    "b": 806
   },
   {
-   "a": 1509,
-   "b": 316
-  },
-  {
-   "a": 1509,
-   "b": 315
-  },
-  {
-   "a": 1509,
-   "b": 317
-  },
-  {
    "a": 1510,
    "b": 510
   },
@@ -33685,6 +33675,30 @@
   {
    "a": 1510,
    "b": 511
+  },
+  {
+   "a": 188,
+   "b": 1509
+  },
+  {
+   "a": 189,
+   "b": 1509
+  },
+  {
+   "a": 187,
+   "b": 1509
+  },
+  {
+   "a": 188,
+   "b": 743
+  },
+  {
+   "a": 189,
+   "b": 743
+  },
+  {
+   "a": 187,
+   "b": 743
   }
  ],
  "anchors": [
@@ -33696,9 +33710,9 @@
    "linkedNodeId": "F10_LIFTE",
    "label": "Floor 10 east lift lobby",
    "position": {
-    "x": 89.535,
+    "x": 75.113,
     "y": 1.559,
-    "z": 24.79
+    "z": 24.19
    },
    "normal": {
     "x": 0.0,

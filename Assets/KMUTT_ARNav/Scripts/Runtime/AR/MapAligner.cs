@@ -61,6 +61,21 @@ namespace KMUTT.ARNav
         [Header("Manual alignment")]
         public float fallbackEyeHeight = 1.4f;
 
+        [Header("Diagnostics / safety (added 12 Dec)")]
+        [Tooltip("Once locked on a poster, ignore a DIFFERENT poster name that shows up at the same physical spot (a look-alike or mis-match of the same sheet).")]
+        public bool ignoreSameSpotOtherName = true;
+        public float sameSpotRadius = 1.0f;
+        /// <summary>Last alignment events, newest last. Shown in the Debug Status tab.</summary>
+        public readonly List<string> AlignLog = new List<string>();
+        Vector3 lastLockImgPos; string lastLockName; float lastIgnoreLog; string pendingName = "manual";
+
+        void LogAlign(string msg)
+        {
+            AlignLog.Add($"{Time.time:0}s {msg}");
+            if (AlignLog.Count > 8) AlignLog.RemoveAt(0);
+            Debug.Log($"[MapAligner] {msg}");
+        }
+
         public bool IsAligned { get; private set; }
         public int LastAlignedFloor { get; private set; } = int.MinValue;
         public event Action<int> Aligned;              // floor level of the target used
@@ -125,6 +140,14 @@ namespace KMUTT.ARNav
             if (target == null || target.markerInMap == null) return;
             if (arCamera != null && Vector3.Distance(arCamera.transform.position, img.transform.position) > maxScanDistance) return;
 
+            // Same physical spot, different name: keep the first lock, do not let a look-alike override it.
+            if (IsAligned && ignoreSameSpotOtherName && lastLockName != null && target.referenceImageName != lastLockName &&
+                Vector3.Distance(img.transform.position, lastLockImgPos) < sameSpotRadius)
+            {
+                if (Time.time - lastIgnoreLog > 2f) { lastIgnoreLog = Time.time; LogAlign($"IGNORED {target.referenceImageName}: same spot as {lastLockName}"); }
+                return;
+            }
+
             // Gating: once aligned, a sign must appear roughly where the map says it is.
             if (IsAligned)
             {
@@ -162,6 +185,9 @@ namespace KMUTT.ARNav
 
             bool smallChange = IsAligned && Vector3.Distance(mean, map.transform.position) < minCorrection &&
                                Quaternion.Angle(meanRot, map.transform.rotation) < 1f;
+            pendingName = target.referenceImageName;
+            lastLockName = target.referenceImageName;
+            lastLockImgPos = img.transform.position;
             if (!smallChange) ApplyPose(mean, meanRot, target.floorLevel);
 
             LastSign = target;
@@ -213,6 +239,7 @@ namespace KMUTT.ARNav
             Vector3 feet = arCamera.transform.position;
             feet.y = FloorHeightBelowCamera();
             Vector3 pos = feet - rot * nodeLocal;
+            pendingName = "manual"; lastLockName = null;
             ApplyPose(pos, rot, node.floorLevel);
         }
 
@@ -250,7 +277,7 @@ namespace KMUTT.ARNav
             IsAligned = true;
             LastAlignedFloor = floorLevel;
             Aligned?.Invoke(floorLevel);
-            Debug.Log($"[MapAligner] Map aligned via floor {floorLevel} at {pos}, yaw {rot.eulerAngles.y:F1}°");
+            LogAlign($"ALIGN {pendingName} F{floorLevel} map@({pos.x:0.0},{pos.z:0.0}) yaw {rot.eulerAngles.y:0}");
 
             AttachAnchorAsync(new Pose(pos, rot), floorLevel, ++poseVersion);
         }
@@ -295,6 +322,8 @@ namespace KMUTT.ARNav
         public void ResetAlignment()
         {
             IsAligned = false;
+            lastLockName = null;
+            LogAlign("RESET");
             poseVersion++;
             map.transform.SetParent(null, true);
             RemoveCurrentAnchor();

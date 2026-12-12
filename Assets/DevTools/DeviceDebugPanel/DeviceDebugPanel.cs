@@ -155,6 +155,8 @@ namespace KMUTT.DevTools
                 GUILayout.Label($"Camera in map: x {m.x:0.0}  y {m.y:0.0}  z {m.z:0.0}", label);
             }
             GUILayout.Label($"FPS: {1f / Mathf.Max(Time.smoothDeltaTime, 1e-4f):0}", label);
+            int from = Mathf.Max(0, aligner.AlignLog.Count - 4);
+            for (int i = from; i < aligner.AlignLog.Count; i++) GUILayout.Label(aligner.AlignLog[i], label);
         }
 
         void DrawAlign()

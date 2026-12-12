@@ -9,6 +9,8 @@ namespace KMUTT.App
     {
         public bool found;
         public float meters;
+        /// <summary>Meters from the user to the lift/stairs (the end of the first floor's walk); equals <see cref="meters"/> on a single-floor route.</summary>
+        public float firstLegMeters;
         public int startFloor;
         public int destFloor;
         /// <summary>"Lift E", "Stairs SE"... or null on a single-floor route.</summary>
@@ -51,8 +53,14 @@ namespace KMUTT.App
                 Vector3 first = r.segments[0].mapPoints[0];
                 m += Vector2.Distance(new Vector2(user.x, user.z), new Vector2(first.x, first.z));
             }
-            foreach (var seg in r.segments) m += Polyline.Length(seg.mapPoints);
+            float firstLeg = -1f;
+            foreach (var seg in r.segments)
+            {
+                m += Polyline.Length(seg.mapPoints);
+                if (firstLeg < 0f && seg.exitTransition != EdgeKind.Walk) firstLeg = m;
+            }
             plan.meters = m;
+            plan.firstLegMeters = firstLeg < 0f ? m : firstLeg;
 
             foreach (var seg in r.segments)
             {

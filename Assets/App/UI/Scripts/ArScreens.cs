@@ -13,6 +13,8 @@ namespace KMUTT.App
     public class LocalizeScreen : ScreenBase
     {
         public AppScreen ReturnTo = AppScreen.Route;
+        /// <summary>Optional "Detecting: ..." text for this visit, e.g. which floor's poster to scan after a lift ride.</summary>
+        public string Hint;
 
         VisualElement halo, laser, manualSheet;
         ScrollView manualList;
@@ -53,7 +55,7 @@ namespace KMUTT.App
             locked = false;
             manualSheet.AddToClassList("hidden");
             status.text = "Calibrating Indoor Position...";
-            detect.text = "Detecting: point at a KMUTT poster";
+            detect.text = string.IsNullOrEmpty(Hint) ? "Detecting: point at a KMUTT poster" : Hint;
             pulse.Resume(); sweep.Resume();
 
             var aligner = Nav != null ? Nav.aligner : null;
@@ -90,6 +92,9 @@ namespace KMUTT.App
         void OnSign(CalibrationTarget t)
         {
             if (!Visible || locked || t == null) return;
+            // MapAligner announces a poster once its samples are averaged. If the map was already in the right place
+            // it skips the correction and Aligned never fires, so treat the announcement as the lock.
+            if (subscribed != null && subscribed.IsAligned) { OnAligned(t.floorLevel); return; }
             string name = t.sign != null && !string.IsNullOrEmpty(t.sign.label) ? t.sign.label : t.referenceImageName;
             detect.text = $"Detecting: {name} • Fl. {t.floorLevel}...";
         }
@@ -147,6 +152,10 @@ namespace KMUTT.App
         RoutePlan plan;
         float totalMeters = -1f, lastRemaining = -1f;
         string arrivedSide = ""; // "on your left"... from the map's arrival sentence, for rooms that end at the door
+        // From the map's "Take the elevator up to floor 11, then scan the floor 11 poster" (said when the lift/stairs is reached).
+        int liftTo = int.MinValue; bool liftIsStairs; string liftDir = "";
+        bool passedLift;           // the lift/stairs part of the route is done (or under way)
+        float secondLegMeters = -1f; // longest remaining distance seen after the lift, for the stepper
         readonly List<(float at, Label label)> milestones = new();
         const float TrackWidth = 291f, TrackLeft = 8f;
 
@@ -166,7 +175,7 @@ namespace KMUTT.App
             });
             E("arnav-end").OnTap(() => { App.EndNavigation(AppScreen.Route); App.Toast("Navigation ended."); });
             E("arrived-finish").OnTap(() => App.EndNavigation(AppScreen.Hub));
-            E("lift-scan").OnTap(() => App.OpenScan(AppScreen.ArNav));
+            E("lift-scan").OnTap(() => App.OpenScan(AppScreen.ArNav, $"Detecting: point at the Floor {LiftTargetFloor} poster"));
 
             tick = Container.schedule.Execute(Tick).Every(500);
             tick.Pause();
@@ -189,6 +198,7 @@ namespace KMUTT.App
                 plan = App.Planner.Plan(dest);
                 totalMeters = plan.found ? plan.meters : -1f;
                 lastRemaining = totalMeters;
+                ResetLift();
                 BuildStepper(dest);
             }
             if (dest != null)
@@ -219,7 +229,8 @@ namespace KMUTT.App
 
         void OnState(NavState s)
         {
-            if (s == NavState.Idle) { plan = null; arrivedSide = ""; } // the next route gets a fresh stepper
+            if (s == NavState.Idle) { plan = null; arrivedSide = ""; ResetLift(); } // the next route gets a fresh stepper
+            if (s == NavState.FloorTransition) passedLift = true;
             if (App.Current != AppScreen.ArNav) return;
             string mode = s switch
             {
@@ -236,17 +247,9 @@ namespace KMUTT.App
             switch (s)
             {
                 case NavState.FloorTransition:
-                    {
-                        int to = Nav.Destination != null ? Nav.Destination.floorLevel : Nav.CurrentFloor;
-                        string via = plan?.transitionName ?? "the lift";
-                        bool lift = plan == null || plan.transitionKind == EdgeKind.Elevator;
-                        liftTitle.text = $"Reached {via} (Floor {Nav.CurrentFloor})";
-                        liftBody.text = lift
-                            ? $"Take the lift to Floor {to}, then scan the Floor {to} poster to continue."
-                            : $"Take the stairs to Floor {to}, then scan the Floor {to} poster to continue.";
-                        liftScanLabel.text = $"Scan Floor {to} Poster →";
-                        break;
-                    }
+                    UpdateLiftCard();
+                    if (HasLiftStep) SetProgress(milestones[1].at); // the star waits at the lift, like the design
+                    break;
                 case NavState.NeedsCalibration:
                     App.OpenScan(AppScreen.ArNav);
                     break;
@@ -269,7 +272,50 @@ namespace KMUTT.App
             int secs = Mathf.CeilToInt(remaining / RoutePlan.WalkSpeed);
             eta.text = secs >= 90 ? $" • ~{Mathf.CeilToInt(secs / 60f)} min" : $" • ~{Mathf.Max(1, secs)} s";
             if (Nav.Destination != null) tag.text = $"{RoomText.Short(Nav.Destination.Label)}{NameSuffix(Nav.Destination.Label)} ({remaining:0} m)";
-            if (totalMeters > 0) SetProgress(1f - remaining / totalMeters);
+            SetProgress(RouteProgress(remaining));
+        }
+
+        bool HasLiftStep => plan != null && plan.transitionName != null && milestones.Count >= 4;
+
+        /// <summary>
+        /// Stepper position. Milestones are evenly spaced (start, lift, next floor, room), so each walk fills its own part:
+        /// the first floor's walk runs from the start to the lift, the second from the next floor to the room.
+        /// </summary>
+        float RouteProgress(float remaining)
+        {
+            if (!HasLiftStep) return totalMeters > 0 ? 1f - remaining / totalMeters : 0f;
+            if (Nav.State == NavState.FloorTransition) return milestones[1].at;
+            bool onNextFloor = passedLift || (plan.startFloor != plan.destFloor && Nav.CurrentFloor == plan.destFloor);
+            if (!onNextFloor)
+            {
+                float after = Mathf.Max(0f, plan.meters - plan.firstLegMeters);
+                float legLeft = Mathf.Max(0f, remaining - after);
+                return milestones[1].at * Mathf.Clamp01(1f - legLeft / Mathf.Max(0.01f, plan.firstLegMeters));
+            }
+            if (secondLegMeters < remaining) secondLegMeters = remaining;
+            float atFloor = milestones[2].at;
+            return atFloor + (1f - atFloor) * (secondLegMeters > 0 ? 1f - remaining / secondLegMeters : 0f);
+        }
+
+        void ResetLift()
+        {
+            liftTo = int.MinValue; liftIsStairs = false; liftDir = "";
+            passedLift = false; secondLegMeters = -1f;
+        }
+
+        int LiftTargetFloor => liftTo != int.MinValue ? liftTo
+            : Nav != null && Nav.Destination != null ? Nav.Destination.floorLevel : Nav != null ? Nav.CurrentFloor : 0;
+
+        /// <summary>Figma ar_elevator_transition card. Posters are what the app scans, so the button says "Poster" (the design says "Sign").</summary>
+        void UpdateLiftCard()
+        {
+            bool stairs = liftTo != int.MinValue ? liftIsStairs : plan != null && plan.transitionKind == EdgeKind.Stairs;
+            int to = LiftTargetFloor;
+            string via = plan?.transitionName ?? (stairs ? "the stairs" : "the lift");
+            string dir = liftDir.Length > 0 ? liftDir + " " : "";
+            liftTitle.text = $"Reached {via} (Floor {Nav.CurrentFloor})";
+            liftBody.text = $"Take the {(stairs ? "stairs" : "lift")} {dir}to Floor {to}, then scan the Floor {to} poster to continue.";
+            liftScanLabel.text = $"Scan Floor {to} Poster →";
         }
 
         /// <summary>
@@ -278,7 +324,18 @@ namespace KMUTT.App
         /// </summary>
         void OnInstruction(string msg)
         {
-            if (msg == null || !msg.StartsWith("You have arrived. ")) return;
+            if (msg == null) return;
+            // Said right after the state turns FloorTransition: it names the real next floor (the route may have more than one).
+            var lift = System.Text.RegularExpressions.Regex.Match(msg, @"^Take the (elevator|stairs) (up|down) to floor (-?\d+)");
+            if (lift.Success)
+            {
+                liftIsStairs = lift.Groups[1].Value == "stairs";
+                liftDir = lift.Groups[2].Value;
+                liftTo = int.Parse(lift.Groups[3].Value);
+                if (App.Current == AppScreen.ArNav && Nav.State == NavState.FloorTransition) UpdateLiftCard();
+                return;
+            }
+            if (!msg.StartsWith("You have arrived. ")) return;
             foreach (var side in new[] { "on your left", "on your right", "ahead of you", "behind you" })
                 if (msg.EndsWith(" " + side)) { arrivedSide = side; break; }
             if (Nav.Destination != null) SetArrivedContext(Nav.Destination);

@@ -177,9 +177,11 @@ namespace KMUTT.App
         }
 
         /// <summary>Camera scan to find which floor and spot the user is on. Returns to <paramref name="after"/> when locked.</summary>
-        public void OpenScan(AppScreen after)
+        public void OpenScan(AppScreen after, string hint = null)
         {
-            Get<LocalizeScreen>(AppScreen.Localize).ReturnTo = after;
+            var scan = Get<LocalizeScreen>(AppScreen.Localize);
+            scan.ReturnTo = after;
+            scan.Hint = hint;
             Go(AppScreen.Localize);
         }
 

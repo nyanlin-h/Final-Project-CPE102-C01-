@@ -15346,7 +15346,13 @@
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
-   "entrances": []
+   "entrances": [
+    {
+     "x": 58.801,
+     "y": 0.0,
+     "z": 21.37
+    }
+   ]
   },
   {
    "nodeId": "F10_ROOM_1017",
@@ -15465,7 +15471,7 @@
   },
   {
    "nodeId": "F10_ROOM_1012",
-   "displayName": "Room 1012 - A² Lab",
+   "displayName": "Room 1012 - A\u00b2 Lab",
    "type": "Room",
    "floor": 10,
    "position": {
@@ -27303,7 +27309,13 @@
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
-   "entrances": []
+   "entrances": [
+    {
+     "x": 87.763,
+     "y": 0.0,
+     "z": 22.143
+    }
+   ]
   },
   {
    "nodeId": "F10_CORRIDOR_MIDDLE",
@@ -27311,14 +27323,20 @@
    "type": "Room",
    "floor": 10,
    "position": {
-    "x": 42.0,
+    "x": 56.422,
     "y": 0.0,
-    "z": 22.9
+    "z": 23.5
    },
    "isDestination": true,
    "transitionGroup": "",
    "auto": false,
-   "entrances": []
+   "entrances": [
+    {
+     "x": 56.422,
+     "y": 0.0,
+     "z": 24.532
+    }
+   ]
   }
  ],
  "links": [
@@ -33663,16 +33681,16 @@
    "b": 317
   },
   {
-   "a": 1510,
-   "b": 510
+   "a": 605,
+   "b": 1510
   },
   {
-   "a": 1510,
-   "b": 74
+   "a": 34,
+   "b": 1510
   },
   {
-   "a": 1510,
-   "b": 511
+   "a": 606,
+   "b": 1510
   }
  ],
  "anchors": [
@@ -33726,7 +33744,7 @@
    "linkedNodeId": "F10_CORRIDOR_MIDDLE",
    "label": "Floor 10 middle of the main corridor",
    "position": {
-    "x": 42.0,
+    "x": 56.422,
     "y": 1.633,
     "z": 24.89
    },

@@ -27289,6 +27289,36 @@
    "transitionGroup": "LiftE",
    "auto": false,
    "entrances": []
+  },
+  {
+   "nodeId": "F10_EAST_ELEVATOR",
+   "displayName": "East Elevator",
+   "type": "Room",
+   "floor": 10,
+   "position": {
+    "x": 89.5,
+    "y": 0.0,
+    "z": 23.6
+   },
+   "isDestination": true,
+   "transitionGroup": "",
+   "auto": false,
+   "entrances": []
+  },
+  {
+   "nodeId": "F10_CORRIDOR_MIDDLE",
+   "displayName": "Corridor Middle",
+   "type": "Room",
+   "floor": 10,
+   "position": {
+    "x": 42.0,
+    "y": 0.0,
+    "z": 22.9
+   },
+   "isDestination": true,
+   "transitionGroup": "",
+   "auto": false,
+   "entrances": []
   }
  ],
  "links": [
@@ -33619,6 +33649,30 @@
   {
    "a": 1508,
    "b": 806
+  },
+  {
+   "a": 1509,
+   "b": 316
+  },
+  {
+   "a": 1509,
+   "b": 315
+  },
+  {
+   "a": 1509,
+   "b": 317
+  },
+  {
+   "a": 1510,
+   "b": 510
+  },
+  {
+   "a": 1510,
+   "b": 74
+  },
+  {
+   "a": 1510,
+   "b": 511
   }
  ],
  "anchors": [
@@ -33669,7 +33723,7 @@
    "referenceImageName": "KMUTT_F10_C",
    "kind": "Poster",
    "floor": 10,
-   "linkedNodeId": "",
+   "linkedNodeId": "F10_CORRIDOR_MIDDLE",
    "label": "Floor 10 middle of the main corridor",
    "position": {
     "x": 42.0,

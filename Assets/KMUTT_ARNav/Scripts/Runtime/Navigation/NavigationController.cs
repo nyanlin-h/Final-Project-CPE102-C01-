@@ -104,7 +104,9 @@ namespace KMUTT.ARNav
                 Say($"You have arrived at {Destination.Label}");
                 return;
             }
-            // OnAligned has already re-planned from here; describe the next step.
+            // If the scan needed no map correction, OnAligned did not run: re-plan here.
+            if (State == NavState.FloorTransition && route != null && t.floorLevel != route.segments[segmentIndex].floorLevel) Replan();
+            // Otherwise OnAligned has already re-planned from here; describe the next step.
             Say($"You are at {where}. {NextManeuver()}");
         }
 
@@ -156,6 +158,7 @@ namespace KMUTT.ARNav
         {
             if (destination == null) { Debug.LogWarning("[Nav] Unknown destination"); return; }
             Destination = destination;
+            if (aligner != null) aligner.floorChangeTarget = int.MinValue;
             destIndex = Graph.IndexOf(destination);
             if (aligner != null && !aligner.IsAligned) { SetState(NavState.NeedsCalibration); Say("Point your camera at the nearest room sign to start"); return; }
             Replan();
@@ -164,6 +167,7 @@ namespace KMUTT.ARNav
         public void Cancel()
         {
             Destination = null; destIndex = -1; route = null;
+            if (aligner != null) aligner.floorChangeTarget = int.MinValue;
             visualizer.Hide();
             SetState(NavState.Idle);
         }
@@ -280,7 +284,8 @@ namespace KMUTT.ARNav
         void Update()
         {
             if (route == null || !route.found || arCamera == null) return;
-            if (State != NavState.Navigating && State != NavState.FloorTransition) return;
+            // While going up/down, arrows stay hidden; only a poster scan (OnAligned) re-plans.
+            if (State != NavState.Navigating) return;
 
             Vector3 user = UserMap();
             int floorNow = DetectFloor(user);
@@ -325,9 +330,12 @@ namespace KMUTT.ARNav
             if (!last && toEnd < transitionReachRadius && State != NavState.FloorTransition)
             {
                 SetState(NavState.FloorTransition);
+                visualizer.Hide();
+                if (aligner != null) aligner.floorChangeTarget = seg.nextFloorLevel;
                 string how = seg.exitTransition == EdgeKind.Elevator ? "Take the elevator" : "Take the stairs";
                 string dir = seg.nextFloorLevel > seg.floorLevel ? "up" : "down";
-                Say($"{how} {dir} to floor {seg.nextFloorLevel}");
+                Say($"{how} {dir} to floor {seg.nextFloorLevel}, then scan the floor {seg.nextFloorLevel} poster");
+                return;
             }
 
             // --- Off-route re-planning ---

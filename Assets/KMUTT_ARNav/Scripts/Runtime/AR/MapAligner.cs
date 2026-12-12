@@ -65,6 +65,8 @@ namespace KMUTT.ARNav
         [Tooltip("Once locked on a poster, ignore a DIFFERENT poster name that shows up at the same physical spot (a look-alike or mis-match of the same sheet).")]
         public bool ignoreSameSpotOtherName = true;
         public float sameSpotRadius = 1.0f;
+        /// <summary>Set by NavigationController at the lift/stairs: a poster on this floor is allowed even at the same spot.</summary>
+        [NonSerialized] public int floorChangeTarget = int.MinValue;
         /// <summary>Last alignment events, newest last. Shown in the Debug Status tab.</summary>
         public readonly List<string> AlignLog = new List<string>();
         Vector3 lastLockImgPos; string lastLockName; float lastIgnoreLog; string pendingName = "manual";
@@ -141,7 +143,9 @@ namespace KMUTT.ARNav
             if (arCamera != null && Vector3.Distance(arCamera.transform.position, img.transform.position) > maxScanDistance) return;
 
             // Same physical spot, different name: keep the first lock, do not let a look-alike override it.
-            if (IsAligned && ignoreSameSpotOtherName && lastLockName != null && target.referenceImageName != lastLockName &&
+            // Exception: after a lift ride ARCore may not notice the height change, so the next floor's poster looks like the same spot.
+            bool expectedNewFloor = target.floorLevel == floorChangeTarget && target.floorLevel != LastAlignedFloor;
+            if (!expectedNewFloor && IsAligned && ignoreSameSpotOtherName && lastLockName != null && target.referenceImageName != lastLockName &&
                 Vector3.Distance(img.transform.position, lastLockImgPos) < sameSpotRadius)
             {
                 if (Time.time - lastIgnoreLog > 2f) { lastIgnoreLog = Time.time; LogAlign($"IGNORED {target.referenceImageName}: same spot as {lastLockName}"); }

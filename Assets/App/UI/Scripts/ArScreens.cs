@@ -146,6 +146,7 @@ namespace KMUTT.App
 
         RoutePlan plan;
         float totalMeters = -1f, lastRemaining = -1f;
+        string arrivedSide = ""; // "on your left"... from the map's arrival sentence, for rooms that end at the door
         readonly List<(float at, Label label)> milestones = new();
         const float TrackWidth = 291f, TrackLeft = 8f;
 
@@ -179,6 +180,7 @@ namespace KMUTT.App
                 Unbind();
                 Nav.onStateChanged.AddListener(OnState);
                 Nav.onDistanceRemaining.AddListener(OnDistance);
+                Nav.onInstruction.AddListener(OnInstruction);
                 subscribed = Nav;
             }
             var dest = Nav.Destination;
@@ -193,7 +195,7 @@ namespace KMUTT.App
             {
                 title.text = RoomText.Dot(dest.Label);
                 arrivedTitle.text = RoomText.Long(dest.Label);
-                arrivedContext.text = $"{App.buildingLabel} • Floor {dest.floorLevel}";
+                SetArrivedContext(dest);
             }
             pillVia.Show(plan != null && plan.transitionName != null);
             if (plan?.transitionName != null) L("pill-via-label").text = $"via {plan.transitionName}";
@@ -210,13 +212,14 @@ namespace KMUTT.App
             if (subscribed == null) return;
             subscribed.onStateChanged.RemoveListener(OnState);
             subscribed.onDistanceRemaining.RemoveListener(OnDistance);
+            subscribed.onInstruction.RemoveListener(OnInstruction);
             subscribed = null;
             plan = null;
         }
 
         void OnState(NavState s)
         {
-            if (s == NavState.Idle) plan = null; // the next route gets a fresh stepper
+            if (s == NavState.Idle) { plan = null; arrivedSide = ""; } // the next route gets a fresh stepper
             if (App.Current != AppScreen.ArNav) return;
             string mode = s switch
             {
@@ -267,6 +270,24 @@ namespace KMUTT.App
             eta.text = secs >= 90 ? $" • ~{Mathf.CeilToInt(secs / 60f)} min" : $" • ~{Mathf.Max(1, secs)} s";
             if (Nav.Destination != null) tag.text = $"{RoomText.Short(Nav.Destination.Label)}{NameSuffix(Nav.Destination.Label)} ({remaining:0} m)";
             if (totalMeters > 0) SetProgress(1f - remaining / totalMeters);
+        }
+
+        /// <summary>
+        /// Rooms with doors end in the corridor, and the map says "You have arrived. Room 1114 - Classroom is on your left".
+        /// Keep the side so the arrived card can say which way the door is.
+        /// </summary>
+        void OnInstruction(string msg)
+        {
+            if (msg == null || !msg.StartsWith("You have arrived. ")) return;
+            foreach (var side in new[] { "on your left", "on your right", "ahead of you", "behind you" })
+                if (msg.EndsWith(" " + side)) { arrivedSide = side; break; }
+            if (Nav.Destination != null) SetArrivedContext(Nav.Destination);
+        }
+
+        void SetArrivedContext(NavNode dest)
+        {
+            arrivedContext.text = $"{App.buildingLabel} • Floor {dest.floorLevel}"
+                + (string.IsNullOrEmpty(arrivedSide) ? "" : $" • {char.ToUpper(arrivedSide[0])}{arrivedSide.Substring(1)}");
         }
 
         static string NameSuffix(string label)

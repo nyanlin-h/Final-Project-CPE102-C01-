@@ -2,7 +2,7 @@
 
 > **Who this is for:** teammates, and any AI assistant helping them. Read this before touching the AR / build setup.
 > **Branch:** `main` (phone setup from PR #3; poster anchors from commit `9adb3e4`)
-> **Last updated:** 6 Dec 2026
+> **Last updated:** 12 Dec 2026
 > **Map / navigation docs:** see `README.md`. This file only covers getting the app running on a phone.
 
 ---
@@ -18,11 +18,12 @@
 | Map pinned with an ARAnchor | ✅ Works | `MapAligner` now uses `ARAnchorManager.TryAddAnchorAsync` (commit `9adb3e4`) |
 | Manual alignment and navigation through the debug panel | ✅ Runs | Not yet checked against the real corridors |
 | On-site test in the building | ⏳ Not yet | Next milestone (§7) |
+| Routes end at the room door | ✅ In the code | 23 rooms have door points; the route goes to the nearest door and the arrived card says which side the room is on (map team `b48d59e` and `bd1e207`, §2.3). Door positions can be corrected on site with the debug panel's Door tab (§5). Not yet walked on site |
 | Poster positions in the map | ✅ Measured | All 6 markers moved to the spots measured on site on 10 Dec (map team, commit `eafbab8`), `"confirmed": true` in the JSON. Centres are 1.56–1.63 m above the floor |
 | Permission to hang posters | ✅ Done | All 6 posters are up, with the department's permission |
 | Room-sign image tracking | ❌ Dropped | ARCore rejects the sign photos (§3.1). `KMUTT_SignLibrary` was deleted in `9adb3e4` |
 | iOS | ⚠️ Settings only | Player settings and the ARKit loader are set up, but nobody on the team has a Mac, so it is untested |
-| Real app UI | ⏳ Waiting | Will come from a designer (Figma). Until then the debug panel (§5) stands in for it |
+| Real app UI | ✅ In the app | Figma design built with UI Toolkit in `Assets/App/UI/` (`4f5d317`, `7ed7172`). The debug panel (§5) is still in development builds |
 | Backend / API | ⏳ Separate work | Handled by another teammate, not on this branch |
 
 ---
@@ -53,6 +54,22 @@ PR #3 edited nothing under `Assets/KMUTT_ARNav/` (README §4: that folder belong
 | Anchor created with `TryAddAnchorAsync`; the map moves at once and is parented to the anchor when ARCore confirms it | `Scripts/Runtime/AR/MapAligner.cs` |
 | **Import Poster Anchors** button | `Scripts/Editor/ARMapToolsWindow.cs` |
 | Poster table and rules | `README.md`, "Virtual anchors (printed posters)" |
+
+### 2.3 Routes end at the room door (map team `b48d59e` and `bd1e207` / PR #6, 12 Dec)
+
+Rooms are stored at their centre, which is 5–11 m inside the room (about 9 m in the middle case). Now the route stops at the door instead.
+
+| Change | Where |
+|---|---|
+| `entrances` list on each room (points in the corridor just outside each door); 23 rooms have them. Picture: `Data/room_entrances.png` | `kmutt_cpe_floors.json`, `NavNode.entrances`, re-imported into `SampleScene.unity` |
+| `PlanRoute` routes to whichever door is cheapest to reach and ends exactly on it (rooms without entrances still end at the room node). You have arrived within `doorArriveRadius` 2.5 m of the door, and the message becomes *"You have arrived. Room 1114 - Classroom is on your left"*. The side is left out when the room centre is more than 12 m away (e.g. a hall) | `NavigationController.cs` |
+| App: the Route/Preview distance and ETA, and the AR progress total, come from the same `nav.PlanRoute`, so they match the AR route (before `b48d59e` they were about 9 m too long) | `Assets/App/UI/Scripts/RoutePlanner.cs` |
+| Debug panel **Door** tab: mark a room's real door on site (§5) | `Assets/DevTools/DeviceDebugPanel/DeviceDebugPanel.cs` |
+| App: the arrived card shows the side from that message (`CB4 / S2 • Floor 11 • On your left`) | `Assets/App/UI/Scripts/ArScreens.cs` |
+
+Checked in the Editor on 12 Dec: all 23 rooms from 3 starting points (69 routes) end on a door point, and every door point is within 0.5 m of a walkable node, so the last straight step never crosses a wall.
+
+If the Editor had `SampleScene` open before you pulled `b48d59e`, reload it from disk (File → Open Scene) before saving. The open copy has no door points, and saving it would delete them.
 
 ---
 
@@ -131,13 +148,14 @@ The first IL2CPP build is heavy. On a 16 GB machine with other apps open, one bu
 
 - **Status tab:** AR session state, whether the map is aligned (and how: image or manual), navigation state and destination, distance left, the phone's position in map coordinates, and FPS.
 - **Align tab:** for testing without posters.
-  1. Stand on a spot you can identify (a room door, lift or stairs), face along the corridor, and tap that spot in the list.
+  1. Stand on a spot you can identify (a room door, lift or stairs), face the map's +Z direction (across the main corridor, towards the wall Floor 10's poster C is on), and tap that spot in the list.
   2. Use **rotate** (±5°, ±45°, around where you stand) and **shift** (±0.25 m, relative to where you look) until the arrows follow the real corridor.
   3. "Reset alignment" clears it.
 - **Go tab:** pick a destination, or cancel navigation. After a nudge, the route is re-planned automatically.
+- **Door tab:** fix where a route ends. Scan the nearest poster, start navigating to the room (Go tab), walk to its real door (for a hall, the spot where the route should stop), then tap **Route ends HERE** (or **Add a second door HERE**). The route re-plans at once so you can check it. The points are copied to the clipboard as `"entrances": [...]` lines; send them to the map team for `kmutt_cpe_floors.json`. Changes on the phone are lost when the app closes.
 - The current instruction text is shown at the bottom. "Hide" collapses the panel.
 
-It only uses `NavigationController` and `MapAligner`'s public API (`AlignStandingOnNode`, `ResetAlignment`, `StartNavigation`, `Cancel`, the UnityEvents), as README §9 asks. The nudge buttons move the `BuildingMap` transform directly.
+It only uses `NavigationController` and `MapAligner`'s public API (`AlignStandingOnNode`, `ResetAlignment`, `StartNavigation`, `Cancel`, `LastSign`, the UnityEvents), as README §9 asks. The nudge buttons move the `BuildingMap` transform directly, and the Door tab edits the destination's `entrances` list in memory.
 
 ---
 
@@ -172,11 +190,12 @@ Done since 5 Dec: markers for all 6 posters, `KMUTT_SignLibrary` removed, `TryAd
 - [x] Print all 6 at 100% on A4 (matte paper if possible, to avoid glare) and put them up at the agreed spots, centre 1.5 m above the floor.
 - [x] Measure each real position (distance from a known corner, door or lift, and height) and the direction the wall faces.
 - [x] Map team: put the measurements into the JSON `anchors` list, set `"confirmed": true`, press **Import Poster Anchors**, and commit (done in `eafbab8`, 10 Dec).
-- [ ] Rebuild and run the full on-site test: scan a poster, navigate to a room, including a floor change (F10 ↔ F11) and walking past the other posters.
+- [ ] Run the full on-site test: scan a poster, navigate to a room, including a floor change (F10 ↔ F11) and walking past the other posters. Check that the route stops at the right door and that the arrived card names the correct side.
 
 ### 7.4 Separate work
 
-- [ ] Real UI from the Figma design: build it in `Assets/App/` against README §9, then delete `Assets/DevTools/DeviceDebugPanel/`.
+- [x] Real UI from the Figma design, built in `Assets/App/` against README §9.
+- [ ] Delete `Assets/DevTools/DeviceDebugPanel/` once on-site testing no longer needs it.
 - [ ] Backend / API integration.
 - [ ] iOS build once someone has access to a Mac.
 - [ ] Optional: OCR fallback (§3.3), only if posters are not allowed.

@@ -188,6 +188,7 @@ and (3) announces *"You are at Floor 10 east lift lobby. Go straight 12 m, then 
 * A* expands the node with the lowest $f(n) = g(n) + h(n)$, where $g$ is the cost so far and $h$ is the straight-line 3D distance to the target.
   This always finds the cheapest route.
 * **Step-free mode** skips all stairs links, so routes use lifts.
+* Rooms with `entrances` (points just outside each door) are routed to the **door that is cheapest to reach** and end on it, not at the room centre. You have arrived within 2.5 m of that door, and the app says which side the room is on (unless the room centre is more than 12 m away).
 * The route is split per floor. The app shows only the current floor's arrows and says *"Take the stairs up to floor 11"* at the change.
 * While walking: if you go off the route for more than 2 s, or your height says you're on a new floor, the route is recalculated.
 

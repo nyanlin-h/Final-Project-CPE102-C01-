@@ -26838,19 +26838,9 @@
    "auto": false,
    "entrances": [
     {
-     "x": 60.196,
+     "x": 58.304,
      "y": 3.5,
-     "z": 21.195
-    },
-    {
-     "x": 66.761,
-     "y": 3.5,
-     "z": 21.094
-    },
-    {
-     "x": 65.448,
-     "y": 3.5,
-     "z": 4.553
+     "z": 21.1
     }
    ]
   },
@@ -27029,19 +27019,9 @@
    "auto": false,
    "entrances": [
     {
-     "x": 38.784,
+     "x": 37.772,
      "y": 3.5,
-     "z": 24.348
-    },
-    {
-     "x": 45.45,
-     "y": 3.5,
-     "z": 24.355
-    },
-    {
-     "x": 47.666,
-     "y": 3.5,
-     "z": 41.814
+     "z": 23.194
     }
    ]
   },
@@ -27287,9 +27267,9 @@
    "type": "Elevator",
    "floor": 11,
    "position": {
-    "x": 87.264,
+    "x": 72.991,
     "y": 3.5,
-    "z": 19.594
+    "z": 21.995
    },
    "isDestination": false,
    "transitionGroup": "LiftE",
@@ -27335,6 +27315,48 @@
      "x": 44.0,
      "y": 0.0,
      "z": 23.5
+    }
+   ]
+  },
+  {
+   "nodeId": "F11_EAST_ELEVATOR",
+   "displayName": "Floor 11 East Elevator",
+   "type": "Room",
+   "floor": 11,
+   "position": {
+    "x": 72.991,
+    "y": 3.5,
+    "z": 21.995
+   },
+   "isDestination": true,
+   "transitionGroup": "",
+   "auto": false,
+   "entrances": [
+    {
+     "x": 72.991,
+     "y": 3.5,
+     "z": 21.995
+    }
+   ]
+  },
+  {
+   "nodeId": "F11_CORRIDOR_MIDDLE",
+   "displayName": "Floor 11 Corridor Middle",
+   "type": "Room",
+   "floor": 11,
+   "position": {
+    "x": 44.38,
+    "y": 3.5,
+    "z": 21.66
+   },
+   "isDestination": true,
+   "transitionGroup": "",
+   "auto": false,
+   "entrances": [
+    {
+     "x": 44.38,
+     "y": 3.5,
+     "z": 21.66
     }
    ]
   }
@@ -33661,10 +33683,6 @@
    "b": 854
   },
   {
-   "a": 1508,
-   "b": 806
-  },
-  {
    "a": 1510,
    "b": 510
   },
@@ -33699,6 +33717,42 @@
   {
    "a": 187,
    "b": 743
+  },
+  {
+   "a": 1355,
+   "b": 1512
+  },
+  {
+   "a": 1356,
+   "b": 1512
+  },
+  {
+   "a": 855,
+   "b": 1512
+  },
+  {
+   "a": 1298,
+   "b": 1511
+  },
+  {
+   "a": 758,
+   "b": 1511
+  },
+  {
+   "a": 926,
+   "b": 1511
+  },
+  {
+   "a": 1298,
+   "b": 1508
+  },
+  {
+   "a": 758,
+   "b": 1508
+  },
+  {
+   "a": 926,
+   "b": 1508
   }
  ],
  "anchors": [
@@ -33773,9 +33827,9 @@
    "linkedNodeId": "F11_LIFTE",
    "label": "Floor 11 east lift lobby",
    "position": {
-    "x": 88.925,
+    "x": 72.991,
     "y": 5.059,
-    "z": 25.09
+    "z": 23.195
    },
    "normal": {
     "x": 0.0,
@@ -33812,7 +33866,7 @@
    "referenceImageName": "KMUTT_F11_C",
    "kind": "Poster",
    "floor": 11,
-   "linkedNodeId": "",
+   "linkedNodeId": "F11_CORRIDOR_MIDDLE",
    "label": "Floor 11 middle of the main corridor",
    "position": {
     "x": 44.38,
